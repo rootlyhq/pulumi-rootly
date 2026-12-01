@@ -67,7 +67,7 @@ jobs:
         repo: pulumi/pulumictl
         tag: v0.0.50
     - name: Install Pulumi CLI
-      uses: pulumi/actions@96c7761824268174e0d2a4e8c7d75671eebd24a7 # v7.1.0
+      uses: pulumi/actions@0ce33695f880624d4f27bd6db25e680c7df4d551 # v7.2.0
       with:
         pulumi-version: 3.277.0
     - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
