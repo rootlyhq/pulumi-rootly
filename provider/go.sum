@@ -3887,10 +3887,10 @@ github.com/pulumi/pulumi-terraform-bridge/v3 v3.143.1-0.20261119164743-5b598a3ef
 github.com/pulumi/pulumi-terraform-bridge/v3 v3.143.1-0.20261119164743-5b598a3ef53c/go.mod h1:TElAR8f/0IbEWnAjh5IQAvMRKTit+A/uWfSO66pMHIU=
 github.com/pulumi/pulumi-yaml v1.38.14 h1:OvimOxftgohzMa9V0GggwmW4K05/Ecf5JSPksX9+ZWM=
 github.com/pulumi/pulumi-yaml v1.38.14/go.mod h1:OESoA1UbCJCeqW8hnEDng1+RE1nvCqtUSKBDCS4xKxM=
-github.com/pulumi/pulumi/pkg/v3 v3.277.0 h1:dzhb2VsqmVTVoFwHyRG5s9eK/wH8byt+96d6888j+p0=
-github.com/pulumi/pulumi/pkg/v3 v3.277.0/go.mod h1:smRlDtGHw5PQX8JCyU2uz1RH35nQmiNtX6IwKx4MgPA=
-github.com/pulumi/pulumi/sdk/v3 v3.277.0 h1:RtkvbNSWGfWMCKpzTPuTzcdFF9hifstkSw7gPVwUPZ0=
-github.com/pulumi/pulumi/sdk/v3 v3.277.0/go.mod h1:19B7NrlAk0Cw7kN0uzoQPa5Sn90xSxEqOVu2WWLuQFo=
+github.com/pulumi/pulumi/pkg/v3 v3.278.0 h1:LDxN7qHziHmQqRcEx3PCESDAh88ZbpvXqsRlASCl1CU=
+github.com/pulumi/pulumi/pkg/v3 v3.278.0/go.mod h1:/h2Nw8w0JuWCxDP+icRDtG1LcrfRFR4yu8+KdlW/ALY=
+github.com/pulumi/pulumi/sdk/v3 v3.278.0 h1:3g6PvXmGc+0xA77g6pCCeT0iRltc8/pycwIDs7t2quo=
+github.com/pulumi/pulumi/sdk/v3 v3.278.0/go.mod h1:19B7NrlAk0Cw7kN0uzoQPa5Sn90xSxEqOVu2WWLuQFo=
 github.com/pulumi/terraform-diff-reader v0.0.2 h1:kTE4nEXU3/SYXESvAIem+wyHMI3abqkI3OhJ0G04LLI=
 github.com/pulumi/terraform-diff-reader v0.0.2/go.mod h1:sZ9FUzGO+yM41hsQHs/yIcj/Y993qMdBxBU5mpDmAfQ=
 github.com/pulumi/terraform-plugin-sdk/v2 v2.0.0-20260318212141-5525259d096b h1:efoz3DmFhw7EPJ3JxVfWYwpg5Dl6QTLvzMV0a7Y7mlo=
