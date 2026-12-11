@@ -37,6 +37,8 @@ type IncidentRoleTask struct {
 	// The description of incident task
 	Description    pulumi.StringOutput `pulumi:"description"`
 	IncidentRoleId pulumi.StringOutput `pulumi:"incidentRoleId"`
+	// Position of the incident task
+	Position pulumi.IntOutput `pulumi:"position"`
 	// The priority of the incident task. Value must be one of `high`, `medium`, `low`.
 	Priority pulumi.StringPtrOutput `pulumi:"priority"`
 	// The task of the incident task
@@ -82,6 +84,8 @@ type incidentRoleTaskState struct {
 	// The description of incident task
 	Description    *string `pulumi:"description"`
 	IncidentRoleId *string `pulumi:"incidentRoleId"`
+	// Position of the incident task
+	Position *int `pulumi:"position"`
 	// The priority of the incident task. Value must be one of `high`, `medium`, `low`.
 	Priority *string `pulumi:"priority"`
 	// The task of the incident task
@@ -92,6 +96,8 @@ type IncidentRoleTaskState struct {
 	// The description of incident task
 	Description    pulumi.StringPtrInput
 	IncidentRoleId pulumi.StringPtrInput
+	// Position of the incident task
+	Position pulumi.IntPtrInput
 	// The priority of the incident task. Value must be one of `high`, `medium`, `low`.
 	Priority pulumi.StringPtrInput
 	// The task of the incident task
@@ -112,6 +118,8 @@ type incidentRoleTaskArgs struct {
 	// The description of incident task
 	Description    *string `pulumi:"description"`
 	IncidentRoleId string  `pulumi:"incidentRoleId"`
+	// Position of the incident task
+	Position *int `pulumi:"position"`
 	// The priority of the incident task. Value must be one of `high`, `medium`, `low`.
 	Priority *string `pulumi:"priority"`
 	// The task of the incident task
@@ -123,6 +131,8 @@ type IncidentRoleTaskArgs struct {
 	// The description of incident task
 	Description    pulumi.StringPtrInput
 	IncidentRoleId pulumi.StringInput
+	// Position of the incident task
+	Position pulumi.IntPtrInput
 	// The priority of the incident task. Value must be one of `high`, `medium`, `low`.
 	Priority pulumi.StringPtrInput
 	// The task of the incident task
@@ -223,6 +233,11 @@ func (o IncidentRoleTaskOutput) Description() pulumi.StringOutput {
 
 func (o IncidentRoleTaskOutput) IncidentRoleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IncidentRoleTask) pulumi.StringOutput { return v.IncidentRoleId }).(pulumi.StringOutput)
+}
+
+// Position of the incident task
+func (o IncidentRoleTaskOutput) Position() pulumi.IntOutput {
+	return o.ApplyT(func(v *IncidentRoleTask) pulumi.IntOutput { return v.Position }).(pulumi.IntOutput)
 }
 
 // The priority of the incident task. Value must be one of `high`, `medium`, `low`.

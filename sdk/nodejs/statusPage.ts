@@ -65,9 +65,21 @@ export class StatusPage extends pulumi.CustomResource {
     }
 
     /**
+     * Allow users to receive notifications via email. Value must be one of true or false
+     */
+    declare public readonly allowEmailSubscribers: pulumi.Output<boolean>;
+    /**
+     * Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
+     */
+    declare public readonly allowRssAtomFeeds: pulumi.Output<boolean>;
+    /**
      * Allow search engines to include your public status page in search results. Value must be one of true or false
      */
     declare public readonly allowSearchEngineIndex: pulumi.Output<boolean>;
+    /**
+     * Allow users to receive notifications via SMS. Value must be one of true or false
+     */
+    declare public readonly allowSmsSubscribers: pulumi.Output<boolean>;
     /**
      * Enable authentication (deprecated - use authenticationMethod instead). Value must be one of true or false
      */
@@ -205,7 +217,10 @@ export class StatusPage extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as StatusPageState | undefined;
+            resourceInputs["allowEmailSubscribers"] = state?.allowEmailSubscribers;
+            resourceInputs["allowRssAtomFeeds"] = state?.allowRssAtomFeeds;
             resourceInputs["allowSearchEngineIndex"] = state?.allowSearchEngineIndex;
+            resourceInputs["allowSmsSubscribers"] = state?.allowSmsSubscribers;
             resourceInputs["authenticationEnabled"] = state?.authenticationEnabled;
             resourceInputs["authenticationMethod"] = state?.authenticationMethod;
             resourceInputs["authenticationPassword"] = state?.authenticationPassword;
@@ -242,7 +257,10 @@ export class StatusPage extends pulumi.CustomResource {
             if (args?.title === undefined && !opts.urn) {
                 throw new Error("Missing required property 'title'");
             }
+            resourceInputs["allowEmailSubscribers"] = args?.allowEmailSubscribers;
+            resourceInputs["allowRssAtomFeeds"] = args?.allowRssAtomFeeds;
             resourceInputs["allowSearchEngineIndex"] = args?.allowSearchEngineIndex;
+            resourceInputs["allowSmsSubscribers"] = args?.allowSmsSubscribers;
             resourceInputs["authenticationEnabled"] = args?.authenticationEnabled;
             resourceInputs["authenticationMethod"] = args?.authenticationMethod;
             resourceInputs["authenticationPassword"] = args?.authenticationPassword ? pulumi.secret(args.authenticationPassword) : undefined;
@@ -287,9 +305,21 @@ export class StatusPage extends pulumi.CustomResource {
  */
 export interface StatusPageState {
     /**
+     * Allow users to receive notifications via email. Value must be one of true or false
+     */
+    allowEmailSubscribers?: pulumi.Input<boolean | undefined>;
+    /**
+     * Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
+     */
+    allowRssAtomFeeds?: pulumi.Input<boolean | undefined>;
+    /**
      * Allow search engines to include your public status page in search results. Value must be one of true or false
      */
     allowSearchEngineIndex?: pulumi.Input<boolean | undefined>;
+    /**
+     * Allow users to receive notifications via SMS. Value must be one of true or false
+     */
+    allowSmsSubscribers?: pulumi.Input<boolean | undefined>;
     /**
      * Enable authentication (deprecated - use authenticationMethod instead). Value must be one of true or false
      */
@@ -420,9 +450,21 @@ export interface StatusPageState {
  */
 export interface StatusPageArgs {
     /**
+     * Allow users to receive notifications via email. Value must be one of true or false
+     */
+    allowEmailSubscribers?: pulumi.Input<boolean | undefined>;
+    /**
+     * Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
+     */
+    allowRssAtomFeeds?: pulumi.Input<boolean | undefined>;
+    /**
      * Allow search engines to include your public status page in search results. Value must be one of true or false
      */
     allowSearchEngineIndex?: pulumi.Input<boolean | undefined>;
+    /**
+     * Allow users to receive notifications via SMS. Value must be one of true or false
+     */
+    allowSmsSubscribers?: pulumi.Input<boolean | undefined>;
     /**
      * Enable authentication (deprecated - use authenticationMethod instead). Value must be one of true or false
      */

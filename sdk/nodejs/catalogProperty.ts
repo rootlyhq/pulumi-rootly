@@ -70,6 +70,10 @@ export class CatalogProperty extends pulumi.CustomResource {
      */
     declare public readonly catalogType: pulumi.Output<string | undefined>;
     /**
+     * Helper text shown under the property when filling in a catalog entry.
+     */
+    declare public readonly description: pulumi.Output<string>;
+    /**
      * Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
      */
     declare public readonly kind: pulumi.Output<string | undefined>;
@@ -106,6 +110,7 @@ export class CatalogProperty extends pulumi.CustomResource {
             const state = argsOrState as CatalogPropertyState | undefined;
             resourceInputs["catalogId"] = state?.catalogId;
             resourceInputs["catalogType"] = state?.catalogType;
+            resourceInputs["description"] = state?.description;
             resourceInputs["kind"] = state?.kind;
             resourceInputs["kindCatalogId"] = state?.kindCatalogId;
             resourceInputs["multiple"] = state?.multiple;
@@ -116,6 +121,7 @@ export class CatalogProperty extends pulumi.CustomResource {
             const args = argsOrState as CatalogPropertyArgs | undefined;
             resourceInputs["catalogId"] = args?.catalogId;
             resourceInputs["catalogType"] = args?.catalogType;
+            resourceInputs["description"] = args?.description;
             resourceInputs["kind"] = args?.kind;
             resourceInputs["kindCatalogId"] = args?.kindCatalogId;
             resourceInputs["multiple"] = args?.multiple;
@@ -137,6 +143,10 @@ export interface CatalogPropertyState {
      * The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
      */
     catalogType?: pulumi.Input<string | undefined>;
+    /**
+     * Helper text shown under the property when filling in a catalog entry.
+     */
+    description?: pulumi.Input<string | undefined>;
     /**
      * Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
      */
@@ -169,6 +179,10 @@ export interface CatalogPropertyArgs {
      * The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
      */
     catalogType?: pulumi.Input<string | undefined>;
+    /**
+     * Helper text shown under the property when filling in a catalog entry.
+     */
+    description?: pulumi.Input<string | undefined>;
     /**
      * Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
      */

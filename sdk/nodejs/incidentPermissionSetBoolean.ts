@@ -2,9 +2,13 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * ## Example Usage
+ *
  * ## Import
  *
  * rootly.IncidentPermissionSetBoolean can be imported using the `import` command.
@@ -72,6 +76,10 @@ export class IncidentPermissionSetBoolean extends pulumi.CustomResource {
      * Value must be one of true or false
      */
     declare public readonly private: pulumi.Output<boolean>;
+    /**
+     * Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+     */
+    declare public readonly severityParams: pulumi.Output<outputs.IncidentPermissionSetBooleanSeverityParams>;
 
     /**
      * Create a IncidentPermissionSetBoolean resource with the given unique name, arguments, and options.
@@ -90,6 +98,7 @@ export class IncidentPermissionSetBoolean extends pulumi.CustomResource {
             resourceInputs["incidentPermissionSetId"] = state?.incidentPermissionSetId;
             resourceInputs["kind"] = state?.kind;
             resourceInputs["private"] = state?.private;
+            resourceInputs["severityParams"] = state?.severityParams;
         } else {
             const args = argsOrState as IncidentPermissionSetBooleanArgs | undefined;
             if (args?.incidentPermissionSetId === undefined && !opts.urn) {
@@ -99,6 +108,7 @@ export class IncidentPermissionSetBoolean extends pulumi.CustomResource {
             resourceInputs["incidentPermissionSetId"] = args?.incidentPermissionSetId;
             resourceInputs["kind"] = args?.kind;
             resourceInputs["private"] = args?.private;
+            resourceInputs["severityParams"] = args?.severityParams;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(IncidentPermissionSetBoolean.__pulumiType, name, resourceInputs, opts);
@@ -119,6 +129,10 @@ export interface IncidentPermissionSetBooleanState {
      * Value must be one of true or false
      */
     private?: pulumi.Input<boolean | undefined>;
+    /**
+     * Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+     */
+    severityParams?: pulumi.Input<inputs.IncidentPermissionSetBooleanSeverityParams | undefined>;
 }
 
 /**
@@ -135,4 +149,8 @@ export interface IncidentPermissionSetBooleanArgs {
      * Value must be one of true or false
      */
     private?: pulumi.Input<boolean | undefined>;
+    /**
+     * Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+     */
+    severityParams?: pulumi.Input<inputs.IncidentPermissionSetBooleanSeverityParams | undefined>;
 }

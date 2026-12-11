@@ -2,9 +2,13 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
+ * ## Example Usage
+ *
  * ## Import
  *
  * rootly.IncidentPermissionSetResource can be imported using the `import` command.
@@ -73,6 +77,10 @@ export class IncidentPermissionSetResource extends pulumi.CustomResource {
     declare public readonly private: pulumi.Output<boolean>;
     declare public readonly resourceId: pulumi.Output<string>;
     declare public readonly resourceType: pulumi.Output<string>;
+    /**
+     * Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+     */
+    declare public readonly severityParams: pulumi.Output<outputs.IncidentPermissionSetResourceSeverityParams>;
 
     /**
      * Create a IncidentPermissionSetResource resource with the given unique name, arguments, and options.
@@ -92,6 +100,7 @@ export class IncidentPermissionSetResource extends pulumi.CustomResource {
             resourceInputs["private"] = state?.private;
             resourceInputs["resourceId"] = state?.resourceId;
             resourceInputs["resourceType"] = state?.resourceType;
+            resourceInputs["severityParams"] = state?.severityParams;
         } else {
             const args = argsOrState as IncidentPermissionSetResourceArgs | undefined;
             if (args?.incidentPermissionSetId === undefined && !opts.urn) {
@@ -102,6 +111,7 @@ export class IncidentPermissionSetResource extends pulumi.CustomResource {
             resourceInputs["private"] = args?.private;
             resourceInputs["resourceId"] = args?.resourceId;
             resourceInputs["resourceType"] = args?.resourceType;
+            resourceInputs["severityParams"] = args?.severityParams;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(IncidentPermissionSetResource.__pulumiType, name, resourceInputs, opts);
@@ -123,6 +133,10 @@ export interface IncidentPermissionSetResourceState {
     private?: pulumi.Input<boolean | undefined>;
     resourceId?: pulumi.Input<string | undefined>;
     resourceType?: pulumi.Input<string | undefined>;
+    /**
+     * Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+     */
+    severityParams?: pulumi.Input<inputs.IncidentPermissionSetResourceSeverityParams | undefined>;
 }
 
 /**
@@ -140,4 +154,8 @@ export interface IncidentPermissionSetResourceArgs {
     private?: pulumi.Input<boolean | undefined>;
     resourceId?: pulumi.Input<string | undefined>;
     resourceType?: pulumi.Input<string | undefined>;
+    /**
+     * Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+     */
+    severityParams?: pulumi.Input<inputs.IncidentPermissionSetResourceSeverityParams | undefined>;
 }
