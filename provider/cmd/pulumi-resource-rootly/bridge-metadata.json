@@ -569,11 +569,35 @@
             },
             "rootly_incident_permission_set_boolean": {
                 "current": "rootly:index/incidentPermissionSetBoolean:IncidentPermissionSetBoolean",
-                "majorVersion": 4
+                "majorVersion": 4,
+                "fields": {
+                    "severity_params": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "severity_ids": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
             },
             "rootly_incident_permission_set_resource": {
                 "current": "rootly:index/incidentPermissionSetResource:IncidentPermissionSetResource",
-                "majorVersion": 4
+                "majorVersion": 4,
+                "fields": {
+                    "severity_params": {
+                        "maxItemsOne": true,
+                        "elem": {
+                            "fields": {
+                                "severity_ids": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
             },
             "rootly_incident_role": {
                 "current": "rootly:index/incidentRole:IncidentRole",
@@ -1279,6 +1303,9 @@
                                             }
                                         }
                                     }
+                                },
+                                "alert_source_ids": {
+                                    "maxItemsOne": false
                                 },
                                 "alert_sources": {
                                     "maxItemsOne": false

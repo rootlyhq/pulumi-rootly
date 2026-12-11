@@ -34,8 +34,14 @@ import (
 type StatusPage struct {
 	pulumi.CustomResourceState
 
+	// Allow users to receive notifications via email. Value must be one of true or false
+	AllowEmailSubscribers pulumi.BoolOutput `pulumi:"allowEmailSubscribers"`
+	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
+	AllowRssAtomFeeds pulumi.BoolOutput `pulumi:"allowRssAtomFeeds"`
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
 	AllowSearchEngineIndex pulumi.BoolOutput `pulumi:"allowSearchEngineIndex"`
+	// Allow users to receive notifications via SMS. Value must be one of true or false
+	AllowSmsSubscribers pulumi.BoolOutput `pulumi:"allowSmsSubscribers"`
 	// Enable authentication (deprecated - use authenticationMethod instead). Value must be one of true or false
 	AuthenticationEnabled pulumi.BoolOutput `pulumi:"authenticationEnabled"`
 	// Authentication method. Value must be one of `none`, `password`, `saml`.
@@ -141,8 +147,14 @@ func GetStatusPage(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering StatusPage resources.
 type statusPageState struct {
+	// Allow users to receive notifications via email. Value must be one of true or false
+	AllowEmailSubscribers *bool `pulumi:"allowEmailSubscribers"`
+	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
+	AllowRssAtomFeeds *bool `pulumi:"allowRssAtomFeeds"`
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
 	AllowSearchEngineIndex *bool `pulumi:"allowSearchEngineIndex"`
+	// Allow users to receive notifications via SMS. Value must be one of true or false
+	AllowSmsSubscribers *bool `pulumi:"allowSmsSubscribers"`
 	// Enable authentication (deprecated - use authenticationMethod instead). Value must be one of true or false
 	AuthenticationEnabled *bool `pulumi:"authenticationEnabled"`
 	// Authentication method. Value must be one of `none`, `password`, `saml`.
@@ -209,8 +221,14 @@ type statusPageState struct {
 }
 
 type StatusPageState struct {
+	// Allow users to receive notifications via email. Value must be one of true or false
+	AllowEmailSubscribers pulumi.BoolPtrInput
+	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
+	AllowRssAtomFeeds pulumi.BoolPtrInput
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
 	AllowSearchEngineIndex pulumi.BoolPtrInput
+	// Allow users to receive notifications via SMS. Value must be one of true or false
+	AllowSmsSubscribers pulumi.BoolPtrInput
 	// Enable authentication (deprecated - use authenticationMethod instead). Value must be one of true or false
 	AuthenticationEnabled pulumi.BoolPtrInput
 	// Authentication method. Value must be one of `none`, `password`, `saml`.
@@ -287,8 +305,14 @@ func StatusPageExists(ctx *pulumi.Context,
 }
 
 type statusPageArgs struct {
+	// Allow users to receive notifications via email. Value must be one of true or false
+	AllowEmailSubscribers *bool `pulumi:"allowEmailSubscribers"`
+	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
+	AllowRssAtomFeeds *bool `pulumi:"allowRssAtomFeeds"`
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
 	AllowSearchEngineIndex *bool `pulumi:"allowSearchEngineIndex"`
+	// Allow users to receive notifications via SMS. Value must be one of true or false
+	AllowSmsSubscribers *bool `pulumi:"allowSmsSubscribers"`
 	// Enable authentication (deprecated - use authenticationMethod instead). Value must be one of true or false
 	AuthenticationEnabled *bool `pulumi:"authenticationEnabled"`
 	// Authentication method. Value must be one of `none`, `password`, `saml`.
@@ -354,8 +378,14 @@ type statusPageArgs struct {
 
 // The set of arguments for constructing a StatusPage resource.
 type StatusPageArgs struct {
+	// Allow users to receive notifications via email. Value must be one of true or false
+	AllowEmailSubscribers pulumi.BoolPtrInput
+	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
+	AllowRssAtomFeeds pulumi.BoolPtrInput
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
 	AllowSearchEngineIndex pulumi.BoolPtrInput
+	// Allow users to receive notifications via SMS. Value must be one of true or false
+	AllowSmsSubscribers pulumi.BoolPtrInput
 	// Enable authentication (deprecated - use authenticationMethod instead). Value must be one of true or false
 	AuthenticationEnabled pulumi.BoolPtrInput
 	// Authentication method. Value must be one of `none`, `password`, `saml`.
@@ -506,9 +536,24 @@ func (o StatusPageOutput) ToStatusPageOutputWithContext(ctx context.Context) Sta
 	return o
 }
 
+// Allow users to receive notifications via email. Value must be one of true or false
+func (o StatusPageOutput) AllowEmailSubscribers() pulumi.BoolOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.AllowEmailSubscribers }).(pulumi.BoolOutput)
+}
+
+// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
+func (o StatusPageOutput) AllowRssAtomFeeds() pulumi.BoolOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.AllowRssAtomFeeds }).(pulumi.BoolOutput)
+}
+
 // Allow search engines to include your public status page in search results. Value must be one of true or false
 func (o StatusPageOutput) AllowSearchEngineIndex() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.AllowSearchEngineIndex }).(pulumi.BoolOutput)
+}
+
+// Allow users to receive notifications via SMS. Value must be one of true or false
+func (o StatusPageOutput) AllowSmsSubscribers() pulumi.BoolOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.AllowSmsSubscribers }).(pulumi.BoolOutput)
 }
 
 // Enable authentication (deprecated - use authenticationMethod instead). Value must be one of true or false

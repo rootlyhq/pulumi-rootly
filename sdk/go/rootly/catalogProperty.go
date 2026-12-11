@@ -36,6 +36,8 @@ type CatalogProperty struct {
 	CatalogId pulumi.StringOutput `pulumi:"catalogId"`
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType pulumi.StringPtrOutput `pulumi:"catalogType"`
+	// Helper text shown under the property when filling in a catalog entry.
+	Description pulumi.StringOutput `pulumi:"description"`
 	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
 	// Restricts values to items of specified catalog.
@@ -82,6 +84,8 @@ type catalogPropertyState struct {
 	CatalogId *string `pulumi:"catalogId"`
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType *string `pulumi:"catalogType"`
+	// Helper text shown under the property when filling in a catalog entry.
+	Description *string `pulumi:"description"`
 	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
 	Kind *string `pulumi:"kind"`
 	// Restricts values to items of specified catalog.
@@ -99,6 +103,8 @@ type CatalogPropertyState struct {
 	CatalogId pulumi.StringPtrInput
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType pulumi.StringPtrInput
+	// Helper text shown under the property when filling in a catalog entry.
+	Description pulumi.StringPtrInput
 	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
 	Kind pulumi.StringPtrInput
 	// Restricts values to items of specified catalog.
@@ -126,6 +132,8 @@ type catalogPropertyArgs struct {
 	CatalogId *string `pulumi:"catalogId"`
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType *string `pulumi:"catalogType"`
+	// Helper text shown under the property when filling in a catalog entry.
+	Description *string `pulumi:"description"`
 	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
 	Kind *string `pulumi:"kind"`
 	// Restricts values to items of specified catalog.
@@ -144,6 +152,8 @@ type CatalogPropertyArgs struct {
 	CatalogId pulumi.StringPtrInput
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType pulumi.StringPtrInput
+	// Helper text shown under the property when filling in a catalog entry.
+	Description pulumi.StringPtrInput
 	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
 	Kind pulumi.StringPtrInput
 	// Restricts values to items of specified catalog.
@@ -251,6 +261,11 @@ func (o CatalogPropertyOutput) CatalogId() pulumi.StringOutput {
 // The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 func (o CatalogPropertyOutput) CatalogType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CatalogProperty) pulumi.StringPtrOutput { return v.CatalogType }).(pulumi.StringPtrOutput)
+}
+
+// Helper text shown under the property when filling in a catalog entry.
+func (o CatalogPropertyOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v *CatalogProperty) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
 // Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
