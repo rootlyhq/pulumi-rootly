@@ -12,6 +12,8 @@ import (
 	"github.com/rootlyhq/pulumi-rootly/sdk/v4/go/rootly/internal"
 )
 
+// ## Example Usage
+//
 // ## Import
 //
 // IncidentPermissionSetResource can be imported using the `import` command.
@@ -39,6 +41,8 @@ type IncidentPermissionSetResource struct {
 	Private      pulumi.BoolOutput   `pulumi:"private"`
 	ResourceId   pulumi.StringOutput `pulumi:"resourceId"`
 	ResourceType pulumi.StringOutput `pulumi:"resourceType"`
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams IncidentPermissionSetResourceSeverityParamsOutput `pulumi:"severityParams"`
 }
 
 // NewIncidentPermissionSetResource registers a new resource with the given unique name, arguments, and options.
@@ -81,6 +85,8 @@ type incidentPermissionSetResourceState struct {
 	Private      *bool   `pulumi:"private"`
 	ResourceId   *string `pulumi:"resourceId"`
 	ResourceType *string `pulumi:"resourceType"`
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams *IncidentPermissionSetResourceSeverityParams `pulumi:"severityParams"`
 }
 
 type IncidentPermissionSetResourceState struct {
@@ -91,6 +97,8 @@ type IncidentPermissionSetResourceState struct {
 	Private      pulumi.BoolPtrInput
 	ResourceId   pulumi.StringPtrInput
 	ResourceType pulumi.StringPtrInput
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams IncidentPermissionSetResourceSeverityParamsPtrInput
 }
 
 func (IncidentPermissionSetResourceState) ElementType() reflect.Type {
@@ -111,6 +119,8 @@ type incidentPermissionSetResourceArgs struct {
 	Private      *bool   `pulumi:"private"`
 	ResourceId   *string `pulumi:"resourceId"`
 	ResourceType *string `pulumi:"resourceType"`
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams *IncidentPermissionSetResourceSeverityParams `pulumi:"severityParams"`
 }
 
 // The set of arguments for constructing a IncidentPermissionSetResource resource.
@@ -122,6 +132,8 @@ type IncidentPermissionSetResourceArgs struct {
 	Private      pulumi.BoolPtrInput
 	ResourceId   pulumi.StringPtrInput
 	ResourceType pulumi.StringPtrInput
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams IncidentPermissionSetResourceSeverityParamsPtrInput
 }
 
 func (IncidentPermissionSetResourceArgs) ElementType() reflect.Type {
@@ -231,6 +243,13 @@ func (o IncidentPermissionSetResourceOutput) ResourceId() pulumi.StringOutput {
 
 func (o IncidentPermissionSetResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *IncidentPermissionSetResource) pulumi.StringOutput { return v.ResourceType }).(pulumi.StringOutput)
+}
+
+// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+func (o IncidentPermissionSetResourceOutput) SeverityParams() IncidentPermissionSetResourceSeverityParamsOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetResource) IncidentPermissionSetResourceSeverityParamsOutput {
+		return v.SeverityParams
+	}).(IncidentPermissionSetResourceSeverityParamsOutput)
 }
 
 type IncidentPermissionSetResourceArrayOutput struct{ *pulumi.OutputState }
