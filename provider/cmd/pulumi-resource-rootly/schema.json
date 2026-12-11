@@ -1690,6 +1690,54 @@
                 }
             }
         },
+        "rootly:index/IncidentPermissionSetBooleanSeverityParams:IncidentPermissionSetBooleanSeverityParams": {
+            "properties": {
+                "appliesToUnassigned": {
+                    "type": "boolean",
+                    "description": "Whether permissions are enabled for incident without severity. Value must be one of true or false\n"
+                },
+                "createEnabled": {
+                    "type": "boolean",
+                    "description": "Whether permissions are enabled when creating incident. Value must be one of true or false\n"
+                },
+                "fullyEnabled": {
+                    "type": "boolean",
+                    "description": "Whether permissions are enabled for any severity incident. Value must be one of true or false\n"
+                },
+                "severityIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Severity ids that determine if an incident is permitted based on matching severity\n"
+                }
+            },
+            "type": "object"
+        },
+        "rootly:index/IncidentPermissionSetResourceSeverityParams:IncidentPermissionSetResourceSeverityParams": {
+            "properties": {
+                "appliesToUnassigned": {
+                    "type": "boolean",
+                    "description": "Whether permissions are enabled for incident without severity. Value must be one of true or false\n"
+                },
+                "createEnabled": {
+                    "type": "boolean",
+                    "description": "Whether permissions are enabled when creating incident. Value must be one of true or false\n"
+                },
+                "fullyEnabled": {
+                    "type": "boolean",
+                    "description": "Whether permissions are enabled for any severity incident. Value must be one of true or false\n"
+                },
+                "severityIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Severity ids that determine if an incident is permitted based on matching severity\n"
+                }
+            },
+            "type": "object"
+        },
         "rootly:index/IncidentTypeProperty:IncidentTypeProperty": {
             "properties": {
                 "catalogPropertyId": {
@@ -2531,6 +2579,10 @@
                     "type": "string",
                     "description": "Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.\n"
                 },
+                "alertConditionSourceId": {
+                    "type": "string",
+                    "description": "Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.\n"
+                },
                 "alertConditionSourceUseRegexp": {
                     "type": "boolean",
                     "description": "Value must be one of true or false\n"
@@ -2571,6 +2623,13 @@
                 "alertQueryPayload": {
                     "type": "string",
                     "description": "You can use jsonpath syntax. eg: $.incident.teams[*]\n"
+                },
+                "alertSourceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "IDs of the alert sources the alert must come from. Use\u003cspan pulumi-lang-nodejs=\" alertSources \" pulumi-lang-dotnet=\" AlertSources \" pulumi-lang-go=\" alertSources \" pulumi-lang-python=\" alert_sources \" pulumi-lang-yaml=\" alertSources \" pulumi-lang-java=\" alertSources \" pulumi-lang-hcl=\" alert_sources \"\u003e alertSources \u003c/span\u003eto match on source type instead.\n"
                 },
                 "alertSources": {
                     "type": "array",
@@ -2615,6 +2674,7 @@
                         "alertPayloadConditions",
                         "alertPayloads",
                         "alertQueryPayload",
+                        "alertSourceIds",
                         "alertSources",
                         "alertStatuses",
                         "alertUrgencyIds",
@@ -2822,7 +2882,8 @@
                 },
                 "incidentPostMortemConditionCause": {
                     "type": "string",
-                    "description": "[DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.\n"
+                    "description": "Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.\n",
+                    "deprecationMessage": "Use\u003cspan pulumi-lang-nodejs=\" incidentConditionCause \" pulumi-lang-dotnet=\" IncidentConditionCause \" pulumi-lang-go=\" incidentConditionCause \" pulumi-lang-python=\" incident_condition_cause \" pulumi-lang-yaml=\" incidentConditionCause \" pulumi-lang-java=\" incidentConditionCause \" pulumi-lang-hcl=\" incident_condition_cause \"\u003e incidentConditionCause \u003c/span\u003einstead"
                 },
                 "incidentStatuses": {
                     "type": "array",
@@ -2866,6 +2927,7 @@
                         "incidentInactivityDuration",
                         "incidentKinds",
                         "incidentLabels",
+                        "incidentPostMortemConditionCause",
                         "incidentStatuses",
                         "incidentVisibilities",
                         "triggers"
@@ -3011,7 +3073,8 @@
                 },
                 "incidentPostMortemConditionCause": {
                     "type": "string",
-                    "description": "[DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.\n"
+                    "description": "Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.\n",
+                    "deprecationMessage": "Use\u003cspan pulumi-lang-nodejs=\" incidentConditionCause \" pulumi-lang-dotnet=\" IncidentConditionCause \" pulumi-lang-go=\" incidentConditionCause \" pulumi-lang-python=\" incident_condition_cause \" pulumi-lang-yaml=\" incidentConditionCause \" pulumi-lang-java=\" incidentConditionCause \" pulumi-lang-hcl=\" incident_condition_cause \"\u003e incidentConditionCause \u003c/span\u003einstead"
                 },
                 "incidentPostMortemConditionStatus": {
                     "type": "string",
@@ -3066,6 +3129,7 @@
                         "incidentInactivityDuration",
                         "incidentKinds",
                         "incidentLabels",
+                        "incidentPostMortemConditionCause",
                         "incidentPostMortemStatuses",
                         "incidentStatuses",
                         "incidentVisibilities",
@@ -5598,6 +5662,14 @@
                 "content": {
                     "type": "string",
                     "description": "Custom page content with liquid templating support. When provided, only this content will be rendered (no default sections)\n"
+                },
+                "includeFollowUps": {
+                    "type": "boolean",
+                    "description": "Include follow-up items in the page. Defaults to true. Value must be one of true or false\n"
+                },
+                "includeTimeline": {
+                    "type": "boolean",
+                    "description": "Include the incident timeline in the page. Defaults to true. Value must be one of true or false\n"
                 },
                 "markPostMortemAsPublished": {
                     "type": "boolean",
@@ -9918,6 +9990,14 @@
                     "type": "string",
                     "description": "The Notion page ID\n"
                 },
+                "includeFollowUps": {
+                    "type": "boolean",
+                    "description": "Include follow-up items in the page. Defaults to true. Value must be one of true or false\n"
+                },
+                "includeTimeline": {
+                    "type": "boolean",
+                    "description": "Include the incident timeline in the page. Defaults to true. Value must be one of true or false\n"
+                },
                 "postMortemTemplateId": {
                     "type": "string",
                     "description": "Retrospective template to use when creating page task, if desired\n"
@@ -13048,7 +13128,7 @@
             }
         },
         "rootly:index/catalogProperty:CatalogProperty": {
-            "description": "## Example Usage\n\n```shell\nresource \"rootly_catalog_property\" \"support_level\" {\n  catalog_id = rootly_catalog.customer_tier.id\n  name       = \"Support Level\"\n  kind       = \"select\"\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.CatalogProperty \" pulumi-lang-dotnet=\"\nrootly.CatalogProperty \" pulumi-lang-go=\"\nCatalogProperty \" pulumi-lang-python=\"\nCatalogProperty \" pulumi-lang-yaml=\"\nrootly.CatalogProperty \" pulumi-lang-java=\"\nrootly.CatalogProperty \" pulumi-lang-hcl=\"\nrootly_catalog_property \"\u003e\nrootly.CatalogProperty \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/catalogProperty:CatalogProperty primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
+            "description": "## Example Usage\n\n```shell\nresource \"rootly_catalog_property\" \"support_level\" {\n  catalog_id  = rootly_catalog.customer_tier.id\n  name        = \"Support Level\"\n  kind        = \"select\"\n  description = \"Use Gold, Silver or Bronze, matching the customer's contract.\"\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.CatalogProperty \" pulumi-lang-dotnet=\"\nrootly.CatalogProperty \" pulumi-lang-go=\"\nCatalogProperty \" pulumi-lang-python=\"\nCatalogProperty \" pulumi-lang-yaml=\"\nrootly.CatalogProperty \" pulumi-lang-java=\"\nrootly.CatalogProperty \" pulumi-lang-hcl=\"\nrootly_catalog_property \"\u003e\nrootly.CatalogProperty \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/catalogProperty:CatalogProperty primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
             "properties": {
                 "catalogId": {
                     "type": "string"
@@ -13056,6 +13136,10 @@
                 "catalogType": {
                     "type": "string",
                     "description": "The type of catalog the property belongs to.. Value must be one of \u003cspan pulumi-lang-nodejs=\"`catalog`\" pulumi-lang-dotnet=\"`Catalog`\" pulumi-lang-go=\"`catalog`\" pulumi-lang-python=\"`catalog`\" pulumi-lang-yaml=\"`catalog`\" pulumi-lang-java=\"`catalog`\" pulumi-lang-hcl=\"`catalog`\"\u003e`catalog`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cause`\" pulumi-lang-dotnet=\"`Cause`\" pulumi-lang-go=\"`cause`\" pulumi-lang-python=\"`cause`\" pulumi-lang-yaml=\"`cause`\" pulumi-lang-java=\"`cause`\" pulumi-lang-hcl=\"`cause`\"\u003e`cause`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`environment`\" pulumi-lang-dotnet=\"`Environment`\" pulumi-lang-go=\"`environment`\" pulumi-lang-python=\"`environment`\" pulumi-lang-yaml=\"`environment`\" pulumi-lang-java=\"`environment`\" pulumi-lang-hcl=\"`environment`\"\u003e`environment`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`functionality`\" pulumi-lang-dotnet=\"`Functionality`\" pulumi-lang-go=\"`functionality`\" pulumi-lang-python=\"`functionality`\" pulumi-lang-yaml=\"`functionality`\" pulumi-lang-java=\"`functionality`\" pulumi-lang-hcl=\"`functionality`\"\u003e`functionality`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`incidentType`\" pulumi-lang-dotnet=\"`IncidentType`\" pulumi-lang-go=\"`incidentType`\" pulumi-lang-python=\"`incident_type`\" pulumi-lang-yaml=\"`incidentType`\" pulumi-lang-java=\"`incidentType`\" pulumi-lang-hcl=\"`incident_type`\"\u003e`incidentType`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`service`\" pulumi-lang-dotnet=\"`Service`\" pulumi-lang-go=\"`service`\" pulumi-lang-python=\"`service`\" pulumi-lang-yaml=\"`service`\" pulumi-lang-java=\"`service`\" pulumi-lang-hcl=\"`service`\"\u003e`service`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`team`\" pulumi-lang-dotnet=\"`Team`\" pulumi-lang-go=\"`team`\" pulumi-lang-python=\"`team`\" pulumi-lang-yaml=\"`team`\" pulumi-lang-java=\"`team`\" pulumi-lang-hcl=\"`team`\"\u003e`team`\u003c/span\u003e.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Helper text shown under the property when filling in a catalog entry.\n"
                 },
                 "kind": {
                     "type": "string",
@@ -13083,6 +13167,7 @@
             },
             "required": [
                 "catalogId",
+                "description",
                 "kindCatalogId",
                 "multiple",
                 "name",
@@ -13097,6 +13182,10 @@
                 "catalogType": {
                     "type": "string",
                     "description": "The type of catalog the property belongs to.. Value must be one of \u003cspan pulumi-lang-nodejs=\"`catalog`\" pulumi-lang-dotnet=\"`Catalog`\" pulumi-lang-go=\"`catalog`\" pulumi-lang-python=\"`catalog`\" pulumi-lang-yaml=\"`catalog`\" pulumi-lang-java=\"`catalog`\" pulumi-lang-hcl=\"`catalog`\"\u003e`catalog`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cause`\" pulumi-lang-dotnet=\"`Cause`\" pulumi-lang-go=\"`cause`\" pulumi-lang-python=\"`cause`\" pulumi-lang-yaml=\"`cause`\" pulumi-lang-java=\"`cause`\" pulumi-lang-hcl=\"`cause`\"\u003e`cause`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`environment`\" pulumi-lang-dotnet=\"`Environment`\" pulumi-lang-go=\"`environment`\" pulumi-lang-python=\"`environment`\" pulumi-lang-yaml=\"`environment`\" pulumi-lang-java=\"`environment`\" pulumi-lang-hcl=\"`environment`\"\u003e`environment`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`functionality`\" pulumi-lang-dotnet=\"`Functionality`\" pulumi-lang-go=\"`functionality`\" pulumi-lang-python=\"`functionality`\" pulumi-lang-yaml=\"`functionality`\" pulumi-lang-java=\"`functionality`\" pulumi-lang-hcl=\"`functionality`\"\u003e`functionality`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`incidentType`\" pulumi-lang-dotnet=\"`IncidentType`\" pulumi-lang-go=\"`incidentType`\" pulumi-lang-python=\"`incident_type`\" pulumi-lang-yaml=\"`incidentType`\" pulumi-lang-java=\"`incidentType`\" pulumi-lang-hcl=\"`incident_type`\"\u003e`incidentType`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`service`\" pulumi-lang-dotnet=\"`Service`\" pulumi-lang-go=\"`service`\" pulumi-lang-python=\"`service`\" pulumi-lang-yaml=\"`service`\" pulumi-lang-java=\"`service`\" pulumi-lang-hcl=\"`service`\"\u003e`service`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`team`\" pulumi-lang-dotnet=\"`Team`\" pulumi-lang-go=\"`team`\" pulumi-lang-python=\"`team`\" pulumi-lang-yaml=\"`team`\" pulumi-lang-java=\"`team`\" pulumi-lang-hcl=\"`team`\"\u003e`team`\u003c/span\u003e.\n"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Helper text shown under the property when filling in a catalog entry.\n"
                 },
                 "kind": {
                     "type": "string",
@@ -13132,6 +13221,10 @@
                     "catalogType": {
                         "type": "string",
                         "description": "The type of catalog the property belongs to.. Value must be one of \u003cspan pulumi-lang-nodejs=\"`catalog`\" pulumi-lang-dotnet=\"`Catalog`\" pulumi-lang-go=\"`catalog`\" pulumi-lang-python=\"`catalog`\" pulumi-lang-yaml=\"`catalog`\" pulumi-lang-java=\"`catalog`\" pulumi-lang-hcl=\"`catalog`\"\u003e`catalog`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cause`\" pulumi-lang-dotnet=\"`Cause`\" pulumi-lang-go=\"`cause`\" pulumi-lang-python=\"`cause`\" pulumi-lang-yaml=\"`cause`\" pulumi-lang-java=\"`cause`\" pulumi-lang-hcl=\"`cause`\"\u003e`cause`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`environment`\" pulumi-lang-dotnet=\"`Environment`\" pulumi-lang-go=\"`environment`\" pulumi-lang-python=\"`environment`\" pulumi-lang-yaml=\"`environment`\" pulumi-lang-java=\"`environment`\" pulumi-lang-hcl=\"`environment`\"\u003e`environment`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`functionality`\" pulumi-lang-dotnet=\"`Functionality`\" pulumi-lang-go=\"`functionality`\" pulumi-lang-python=\"`functionality`\" pulumi-lang-yaml=\"`functionality`\" pulumi-lang-java=\"`functionality`\" pulumi-lang-hcl=\"`functionality`\"\u003e`functionality`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`incidentType`\" pulumi-lang-dotnet=\"`IncidentType`\" pulumi-lang-go=\"`incidentType`\" pulumi-lang-python=\"`incident_type`\" pulumi-lang-yaml=\"`incidentType`\" pulumi-lang-java=\"`incidentType`\" pulumi-lang-hcl=\"`incident_type`\"\u003e`incidentType`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`service`\" pulumi-lang-dotnet=\"`Service`\" pulumi-lang-go=\"`service`\" pulumi-lang-python=\"`service`\" pulumi-lang-yaml=\"`service`\" pulumi-lang-java=\"`service`\" pulumi-lang-hcl=\"`service`\"\u003e`service`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`team`\" pulumi-lang-dotnet=\"`Team`\" pulumi-lang-go=\"`team`\" pulumi-lang-python=\"`team`\" pulumi-lang-yaml=\"`team`\" pulumi-lang-java=\"`team`\" pulumi-lang-hcl=\"`team`\"\u003e`team`\u003c/span\u003e.\n"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "Helper text shown under the property when filling in a catalog entry.\n"
                     },
                     "kind": {
                         "type": "string",
@@ -16754,7 +16847,7 @@
             }
         },
         "rootly:index/incidentPermissionSetBoolean:IncidentPermissionSetBoolean": {
-            "description": "\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.IncidentPermissionSetBoolean \" pulumi-lang-dotnet=\"\nrootly.IncidentPermissionSetBoolean \" pulumi-lang-go=\"\nIncidentPermissionSetBoolean \" pulumi-lang-python=\"\nIncidentPermissionSetBoolean \" pulumi-lang-yaml=\"\nrootly.IncidentPermissionSetBoolean \" pulumi-lang-java=\"\nrootly.IncidentPermissionSetBoolean \" pulumi-lang-hcl=\"\nrootly_incident_permission_set_boolean \"\u003e\nrootly.IncidentPermissionSetBoolean \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/incidentPermissionSetBoolean:IncidentPermissionSetBoolean primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
+            "description": "## Example Usage\n\n```shell\nresource \"rootly_incident_permission_set\" \"responders\" {\n  name                         = \"Responders\"\n  description                  = \"Can work private incidents\"\n  private_incident_permissions = [\"read\", \"update\"]\n}\n\n# Allow updating the summary of private incidents, but only for SEV0 incidents\n# and at incident creation time. severity_params only takes effect when\n# severity-based incident permissions are enabled for the team.\nresource \"rootly_incident_permission_set_boolean\" \"update_summary\" {\n  incident_permission_set_id = rootly_incident_permission_set.responders.id\n  kind                       = \"update_summary\"\n  private                    = true\n  enabled                    = true\n\n  severity_params {\n    fully_enabled         = false\n    applies_to_unassigned = false\n    create_enabled        = true\n    severity_ids          = [rootly_severity.sev0.id]\n  }\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.IncidentPermissionSetBoolean \" pulumi-lang-dotnet=\"\nrootly.IncidentPermissionSetBoolean \" pulumi-lang-go=\"\nIncidentPermissionSetBoolean \" pulumi-lang-python=\"\nIncidentPermissionSetBoolean \" pulumi-lang-yaml=\"\nrootly.IncidentPermissionSetBoolean \" pulumi-lang-java=\"\nrootly.IncidentPermissionSetBoolean \" pulumi-lang-hcl=\"\nrootly_incident_permission_set_boolean \"\u003e\nrootly.IncidentPermissionSetBoolean \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/incidentPermissionSetBoolean:IncidentPermissionSetBoolean primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
             "properties": {
                 "enabled": {
                     "type": "boolean"
@@ -16769,11 +16862,16 @@
                 "private": {
                     "type": "boolean",
                     "description": "Value must be one of true or false\n"
+                },
+                "severityParams": {
+                    "$ref": "#/types/rootly:index/IncidentPermissionSetBooleanSeverityParams:IncidentPermissionSetBooleanSeverityParams",
+                    "description": "Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.\n"
                 }
             },
             "required": [
                 "incidentPermissionSetId",
-                "private"
+                "private",
+                "severityParams"
             ],
             "inputProperties": {
                 "enabled": {
@@ -16790,6 +16888,10 @@
                 "private": {
                     "type": "boolean",
                     "description": "Value must be one of true or false\n"
+                },
+                "severityParams": {
+                    "$ref": "#/types/rootly:index/IncidentPermissionSetBooleanSeverityParams:IncidentPermissionSetBooleanSeverityParams",
+                    "description": "Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.\n"
                 }
             },
             "requiredInputs": [
@@ -16812,13 +16914,17 @@
                     "private": {
                         "type": "boolean",
                         "description": "Value must be one of true or false\n"
+                    },
+                    "severityParams": {
+                        "$ref": "#/types/rootly:index/IncidentPermissionSetBooleanSeverityParams:IncidentPermissionSetBooleanSeverityParams",
+                        "description": "Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.\n"
                     }
                 },
                 "type": "object"
             }
         },
         "rootly:index/incidentPermissionSetResource:IncidentPermissionSetResource": {
-            "description": "\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.IncidentPermissionSetResource \" pulumi-lang-dotnet=\"\nrootly.IncidentPermissionSetResource \" pulumi-lang-go=\"\nIncidentPermissionSetResource \" pulumi-lang-python=\"\nIncidentPermissionSetResource \" pulumi-lang-yaml=\"\nrootly.IncidentPermissionSetResource \" pulumi-lang-java=\"\nrootly.IncidentPermissionSetResource \" pulumi-lang-hcl=\"\nrootly_incident_permission_set_resource \"\u003e\nrootly.IncidentPermissionSetResource \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/incidentPermissionSetResource:IncidentPermissionSetResource primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
+            "description": "## Example Usage\n\n```shell\nresource \"rootly_incident_permission_set\" \"responders\" {\n  name                        = \"Responders\"\n  description                 = \"Can work public incidents\"\n  public_incident_permissions = [\"read\", \"update\"]\n}\n\n# Allow setting the SEV1 severity on public incidents, but only on incidents\n# that are already SEV0 or SEV1. severity_params only takes effect when\n# severity-based incident permissions are enabled for the team.\nresource \"rootly_incident_permission_set_resource\" \"sev1\" {\n  incident_permission_set_id = rootly_incident_permission_set.responders.id\n  kind                       = \"severities\"\n  private                    = false\n  resource_type              = \"Severity\"\n  resource_id                = rootly_severity.sev1.id\n\n  severity_params {\n    fully_enabled         = false\n    applies_to_unassigned = false\n    severity_ids          = [rootly_severity.sev0.id, rootly_severity.sev1.id]\n  }\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.IncidentPermissionSetResource \" pulumi-lang-dotnet=\"\nrootly.IncidentPermissionSetResource \" pulumi-lang-go=\"\nIncidentPermissionSetResource \" pulumi-lang-python=\"\nIncidentPermissionSetResource \" pulumi-lang-yaml=\"\nrootly.IncidentPermissionSetResource \" pulumi-lang-java=\"\nrootly.IncidentPermissionSetResource \" pulumi-lang-hcl=\"\nrootly_incident_permission_set_resource \"\u003e\nrootly.IncidentPermissionSetResource \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/incidentPermissionSetResource:IncidentPermissionSetResource primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
             "properties": {
                 "incidentPermissionSetId": {
                     "type": "string"
@@ -16836,13 +16942,18 @@
                 },
                 "resourceType": {
                     "type": "string"
+                },
+                "severityParams": {
+                    "$ref": "#/types/rootly:index/IncidentPermissionSetResourceSeverityParams:IncidentPermissionSetResourceSeverityParams",
+                    "description": "Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.\n"
                 }
             },
             "required": [
                 "incidentPermissionSetId",
                 "private",
                 "resourceId",
-                "resourceType"
+                "resourceType",
+                "severityParams"
             ],
             "inputProperties": {
                 "incidentPermissionSetId": {
@@ -16862,6 +16973,10 @@
                 },
                 "resourceType": {
                     "type": "string"
+                },
+                "severityParams": {
+                    "$ref": "#/types/rootly:index/IncidentPermissionSetResourceSeverityParams:IncidentPermissionSetResourceSeverityParams",
+                    "description": "Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.\n"
                 }
             },
             "requiredInputs": [
@@ -16887,6 +17002,10 @@
                     },
                     "resourceType": {
                         "type": "string"
+                    },
+                    "severityParams": {
+                        "$ref": "#/types/rootly:index/IncidentPermissionSetResourceSeverityParams:IncidentPermissionSetResourceSeverityParams",
+                        "description": "Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.\n"
                     }
                 },
                 "type": "object"
@@ -17020,6 +17139,10 @@
                 "incidentRoleId": {
                     "type": "string"
                 },
+                "position": {
+                    "type": "integer",
+                    "description": "Position of the incident task\n"
+                },
                 "priority": {
                     "type": "string",
                     "description": "The priority of the incident task. Value must be one of \u003cspan pulumi-lang-nodejs=\"`high`\" pulumi-lang-dotnet=\"`High`\" pulumi-lang-go=\"`high`\" pulumi-lang-python=\"`high`\" pulumi-lang-yaml=\"`high`\" pulumi-lang-java=\"`high`\" pulumi-lang-hcl=\"`high`\"\u003e`high`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`medium`\" pulumi-lang-dotnet=\"`Medium`\" pulumi-lang-go=\"`medium`\" pulumi-lang-python=\"`medium`\" pulumi-lang-yaml=\"`medium`\" pulumi-lang-java=\"`medium`\" pulumi-lang-hcl=\"`medium`\"\u003e`medium`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`low`\" pulumi-lang-dotnet=\"`Low`\" pulumi-lang-go=\"`low`\" pulumi-lang-python=\"`low`\" pulumi-lang-yaml=\"`low`\" pulumi-lang-java=\"`low`\" pulumi-lang-hcl=\"`low`\"\u003e`low`\u003c/span\u003e.\n"
@@ -17032,6 +17155,7 @@
             "required": [
                 "description",
                 "incidentRoleId",
+                "position",
                 "task"
             ],
             "inputProperties": {
@@ -17042,6 +17166,10 @@
                 "incidentRoleId": {
                     "type": "string",
                     "willReplaceOnChanges": true
+                },
+                "position": {
+                    "type": "integer",
+                    "description": "Position of the incident task\n"
                 },
                 "priority": {
                     "type": "string",
@@ -17066,6 +17194,10 @@
                     "incidentRoleId": {
                         "type": "string",
                         "willReplaceOnChanges": true
+                    },
+                    "position": {
+                        "type": "integer",
+                        "description": "Position of the incident task\n"
                     },
                     "priority": {
                         "type": "string",
@@ -21614,9 +21746,21 @@
         "rootly:index/statusPage:StatusPage": {
             "description": "## Example Usage\n\n```shell\nresource \"rootly_status_page\" \"public\" {\n  title                 = \"Acme Status\"\n  public_title          = \"Acme System Status\"\n  description           = \"Current status of Acme services\"\n  success_message       = \"All Systems Operational\"\n  failure_message       = \"Degraded Performance\"\n  show_uptime           = true\n  show_uptime_last_days = 90\n  service_ids           = [rootly_service.elasticsearch_prod.id]\n  functionality_ids     = [rootly_functionality.checkout.id]\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.StatusPage \" pulumi-lang-dotnet=\"\nrootly.StatusPage \" pulumi-lang-go=\"\nStatusPage \" pulumi-lang-python=\"\nStatusPage \" pulumi-lang-yaml=\"\nrootly.StatusPage \" pulumi-lang-java=\"\nrootly.StatusPage \" pulumi-lang-hcl=\"\nrootly_status_page \"\u003e\nrootly.StatusPage \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/statusPage:StatusPage primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
             "properties": {
+                "allowEmailSubscribers": {
+                    "type": "boolean",
+                    "description": "Allow users to receive notifications via email. Value must be one of true or false\n"
+                },
+                "allowRssAtomFeeds": {
+                    "type": "boolean",
+                    "description": "Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false\n"
+                },
                 "allowSearchEngineIndex": {
                     "type": "boolean",
                     "description": "Allow search engines to include your public status page in search results. Value must be one of true or false\n"
+                },
+                "allowSmsSubscribers": {
+                    "type": "boolean",
+                    "description": "Allow users to receive notifications via SMS. Value must be one of true or false\n"
                 },
                 "authenticationEnabled": {
                     "type": "boolean",
@@ -21760,7 +21904,10 @@
                 }
             },
             "required": [
+                "allowEmailSubscribers",
+                "allowRssAtomFeeds",
                 "allowSearchEngineIndex",
+                "allowSmsSubscribers",
                 "authenticationEnabled",
                 "authenticationPassword",
                 "cnameRecords",
@@ -21790,9 +21937,21 @@
                 "websiteUrl"
             ],
             "inputProperties": {
+                "allowEmailSubscribers": {
+                    "type": "boolean",
+                    "description": "Allow users to receive notifications via email. Value must be one of true or false\n"
+                },
+                "allowRssAtomFeeds": {
+                    "type": "boolean",
+                    "description": "Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false\n"
+                },
                 "allowSearchEngineIndex": {
                     "type": "boolean",
                     "description": "Allow search engines to include your public status page in search results. Value must be one of true or false\n"
+                },
+                "allowSmsSubscribers": {
+                    "type": "boolean",
+                    "description": "Allow users to receive notifications via SMS. Value must be one of true or false\n"
                 },
                 "authenticationEnabled": {
                     "type": "boolean",
@@ -21934,9 +22093,21 @@
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering StatusPage resources.\n",
                 "properties": {
+                    "allowEmailSubscribers": {
+                        "type": "boolean",
+                        "description": "Allow users to receive notifications via email. Value must be one of true or false\n"
+                    },
+                    "allowRssAtomFeeds": {
+                        "type": "boolean",
+                        "description": "Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false\n"
+                    },
                     "allowSearchEngineIndex": {
                         "type": "boolean",
                         "description": "Allow search engines to include your public status page in search results. Value must be one of true or false\n"
+                    },
+                    "allowSmsSubscribers": {
+                        "type": "boolean",
+                        "description": "Allow users to receive notifications via SMS. Value must be one of true or false\n"
                     },
                     "authenticationEnabled": {
                         "type": "boolean",
@@ -22670,6 +22841,10 @@
                     },
                     "description": "Array of property values for this team.\n"
                 },
+                "scheduleOverridePolicy": {
+                    "type": "string",
+                    "description": "Who can create and update overrides for schedules owned by this team: \u003cspan pulumi-lang-nodejs=\"`everyone`\" pulumi-lang-dotnet=\"`Everyone`\" pulumi-lang-go=\"`everyone`\" pulumi-lang-python=\"`everyone`\" pulumi-lang-yaml=\"`everyone`\" pulumi-lang-java=\"`everyone`\" pulumi-lang-hcl=\"`everyone`\"\u003e`everyone`\u003c/span\u003e in the organization, only team \u003cspan pulumi-lang-nodejs=\"`members`\" pulumi-lang-dotnet=\"`Members`\" pulumi-lang-go=\"`members`\" pulumi-lang-python=\"`members`\" pulumi-lang-yaml=\"`members`\" pulumi-lang-java=\"`members`\" pulumi-lang-hcl=\"`members`\"\u003e`members`\u003c/span\u003e, or only team \u003cspan pulumi-lang-nodejs=\"`admins`\" pulumi-lang-dotnet=\"`Admins`\" pulumi-lang-go=\"`admins`\" pulumi-lang-python=\"`admins`\" pulumi-lang-yaml=\"`admins`\" pulumi-lang-java=\"`admins`\" pulumi-lang-hcl=\"`admins`\"\u003e`admins`\u003c/span\u003e. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of \u003cspan pulumi-lang-nodejs=\"`everyone`\" pulumi-lang-dotnet=\"`Everyone`\" pulumi-lang-go=\"`everyone`\" pulumi-lang-python=\"`everyone`\" pulumi-lang-yaml=\"`everyone`\" pulumi-lang-java=\"`everyone`\" pulumi-lang-hcl=\"`everyone`\"\u003e`everyone`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`members`\" pulumi-lang-dotnet=\"`Members`\" pulumi-lang-go=\"`members`\" pulumi-lang-python=\"`members`\" pulumi-lang-yaml=\"`members`\" pulumi-lang-java=\"`members`\" pulumi-lang-hcl=\"`members`\"\u003e`members`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`admins`\" pulumi-lang-dotnet=\"`Admins`\" pulumi-lang-go=\"`admins`\" pulumi-lang-python=\"`admins`\" pulumi-lang-yaml=\"`admins`\" pulumi-lang-java=\"`admins`\" pulumi-lang-hcl=\"`admins`\"\u003e`admins`\u003c/span\u003e.\n"
+                },
                 "serviceNowCiSysId": {
                     "type": "string",
                     "description": "The Service Now CI sys id associated to this team\n"
@@ -22723,6 +22898,7 @@
                 "pagerdutyServiceId",
                 "pagertreeId",
                 "position",
+                "scheduleOverridePolicy",
                 "serviceNowCiSysId",
                 "slug",
                 "userIds",
@@ -22817,6 +22993,10 @@
                         "$ref": "#/types/rootly:index/TeamProperty:TeamProperty"
                     },
                     "description": "Array of property values for this team.\n"
+                },
+                "scheduleOverridePolicy": {
+                    "type": "string",
+                    "description": "Who can create and update overrides for schedules owned by this team: \u003cspan pulumi-lang-nodejs=\"`everyone`\" pulumi-lang-dotnet=\"`Everyone`\" pulumi-lang-go=\"`everyone`\" pulumi-lang-python=\"`everyone`\" pulumi-lang-yaml=\"`everyone`\" pulumi-lang-java=\"`everyone`\" pulumi-lang-hcl=\"`everyone`\"\u003e`everyone`\u003c/span\u003e in the organization, only team \u003cspan pulumi-lang-nodejs=\"`members`\" pulumi-lang-dotnet=\"`Members`\" pulumi-lang-go=\"`members`\" pulumi-lang-python=\"`members`\" pulumi-lang-yaml=\"`members`\" pulumi-lang-java=\"`members`\" pulumi-lang-hcl=\"`members`\"\u003e`members`\u003c/span\u003e, or only team \u003cspan pulumi-lang-nodejs=\"`admins`\" pulumi-lang-dotnet=\"`Admins`\" pulumi-lang-go=\"`admins`\" pulumi-lang-python=\"`admins`\" pulumi-lang-yaml=\"`admins`\" pulumi-lang-java=\"`admins`\" pulumi-lang-hcl=\"`admins`\"\u003e`admins`\u003c/span\u003e. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of \u003cspan pulumi-lang-nodejs=\"`everyone`\" pulumi-lang-dotnet=\"`Everyone`\" pulumi-lang-go=\"`everyone`\" pulumi-lang-python=\"`everyone`\" pulumi-lang-yaml=\"`everyone`\" pulumi-lang-java=\"`everyone`\" pulumi-lang-hcl=\"`everyone`\"\u003e`everyone`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`members`\" pulumi-lang-dotnet=\"`Members`\" pulumi-lang-go=\"`members`\" pulumi-lang-python=\"`members`\" pulumi-lang-yaml=\"`members`\" pulumi-lang-java=\"`members`\" pulumi-lang-hcl=\"`members`\"\u003e`members`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`admins`\" pulumi-lang-dotnet=\"`Admins`\" pulumi-lang-go=\"`admins`\" pulumi-lang-python=\"`admins`\" pulumi-lang-yaml=\"`admins`\" pulumi-lang-java=\"`admins`\" pulumi-lang-hcl=\"`admins`\"\u003e`admins`\u003c/span\u003e.\n"
                 },
                 "serviceNowCiSysId": {
                     "type": "string",
@@ -22943,6 +23123,10 @@
                             "$ref": "#/types/rootly:index/TeamProperty:TeamProperty"
                         },
                         "description": "Array of property values for this team.\n"
+                    },
+                    "scheduleOverridePolicy": {
+                        "type": "string",
+                        "description": "Who can create and update overrides for schedules owned by this team: \u003cspan pulumi-lang-nodejs=\"`everyone`\" pulumi-lang-dotnet=\"`Everyone`\" pulumi-lang-go=\"`everyone`\" pulumi-lang-python=\"`everyone`\" pulumi-lang-yaml=\"`everyone`\" pulumi-lang-java=\"`everyone`\" pulumi-lang-hcl=\"`everyone`\"\u003e`everyone`\u003c/span\u003e in the organization, only team \u003cspan pulumi-lang-nodejs=\"`members`\" pulumi-lang-dotnet=\"`Members`\" pulumi-lang-go=\"`members`\" pulumi-lang-python=\"`members`\" pulumi-lang-yaml=\"`members`\" pulumi-lang-java=\"`members`\" pulumi-lang-hcl=\"`members`\"\u003e`members`\u003c/span\u003e, or only team \u003cspan pulumi-lang-nodejs=\"`admins`\" pulumi-lang-dotnet=\"`Admins`\" pulumi-lang-go=\"`admins`\" pulumi-lang-python=\"`admins`\" pulumi-lang-yaml=\"`admins`\" pulumi-lang-java=\"`admins`\" pulumi-lang-hcl=\"`admins`\"\u003e`admins`\u003c/span\u003e. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of \u003cspan pulumi-lang-nodejs=\"`everyone`\" pulumi-lang-dotnet=\"`Everyone`\" pulumi-lang-go=\"`everyone`\" pulumi-lang-python=\"`everyone`\" pulumi-lang-yaml=\"`everyone`\" pulumi-lang-java=\"`everyone`\" pulumi-lang-hcl=\"`everyone`\"\u003e`everyone`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`members`\" pulumi-lang-dotnet=\"`Members`\" pulumi-lang-go=\"`members`\" pulumi-lang-python=\"`members`\" pulumi-lang-yaml=\"`members`\" pulumi-lang-java=\"`members`\" pulumi-lang-hcl=\"`members`\"\u003e`members`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`admins`\" pulumi-lang-dotnet=\"`Admins`\" pulumi-lang-go=\"`admins`\" pulumi-lang-python=\"`admins`\" pulumi-lang-yaml=\"`admins`\" pulumi-lang-java=\"`admins`\" pulumi-lang-hcl=\"`admins`\"\u003e`admins`\u003c/span\u003e.\n"
                     },
                     "serviceNowCiSysId": {
                         "type": "string",

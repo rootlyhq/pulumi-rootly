@@ -7380,6 +7380,394 @@ func (o FunctionalitySlackChannelArrayOutput) Index(i pulumi.IntInput) Functiona
 	}).(FunctionalitySlackChannelOutput)
 }
 
+type IncidentPermissionSetBooleanSeverityParams struct {
+	// Whether permissions are enabled for incident without severity. Value must be one of true or false
+	AppliesToUnassigned *bool `pulumi:"appliesToUnassigned"`
+	// Whether permissions are enabled when creating incident. Value must be one of true or false
+	CreateEnabled *bool `pulumi:"createEnabled"`
+	// Whether permissions are enabled for any severity incident. Value must be one of true or false
+	FullyEnabled *bool `pulumi:"fullyEnabled"`
+	// Severity ids that determine if an incident is permitted based on matching severity
+	SeverityIds []string `pulumi:"severityIds"`
+}
+
+// IncidentPermissionSetBooleanSeverityParamsInput is an input type that accepts IncidentPermissionSetBooleanSeverityParamsArgs and IncidentPermissionSetBooleanSeverityParamsOutput values.
+// You can construct a concrete instance of `IncidentPermissionSetBooleanSeverityParamsInput` via:
+//
+//	IncidentPermissionSetBooleanSeverityParamsArgs{...}
+type IncidentPermissionSetBooleanSeverityParamsInput interface {
+	pulumi.Input
+
+	ToIncidentPermissionSetBooleanSeverityParamsOutput() IncidentPermissionSetBooleanSeverityParamsOutput
+	ToIncidentPermissionSetBooleanSeverityParamsOutputWithContext(context.Context) IncidentPermissionSetBooleanSeverityParamsOutput
+}
+
+type IncidentPermissionSetBooleanSeverityParamsArgs struct {
+	// Whether permissions are enabled for incident without severity. Value must be one of true or false
+	AppliesToUnassigned pulumi.BoolPtrInput `pulumi:"appliesToUnassigned"`
+	// Whether permissions are enabled when creating incident. Value must be one of true or false
+	CreateEnabled pulumi.BoolPtrInput `pulumi:"createEnabled"`
+	// Whether permissions are enabled for any severity incident. Value must be one of true or false
+	FullyEnabled pulumi.BoolPtrInput `pulumi:"fullyEnabled"`
+	// Severity ids that determine if an incident is permitted based on matching severity
+	SeverityIds pulumi.StringArrayInput `pulumi:"severityIds"`
+}
+
+func (IncidentPermissionSetBooleanSeverityParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IncidentPermissionSetBooleanSeverityParams)(nil)).Elem()
+}
+
+func (i IncidentPermissionSetBooleanSeverityParamsArgs) ToIncidentPermissionSetBooleanSeverityParamsOutput() IncidentPermissionSetBooleanSeverityParamsOutput {
+	return i.ToIncidentPermissionSetBooleanSeverityParamsOutputWithContext(context.Background())
+}
+
+func (i IncidentPermissionSetBooleanSeverityParamsArgs) ToIncidentPermissionSetBooleanSeverityParamsOutputWithContext(ctx context.Context) IncidentPermissionSetBooleanSeverityParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IncidentPermissionSetBooleanSeverityParamsOutput)
+}
+
+func (i IncidentPermissionSetBooleanSeverityParamsArgs) ToIncidentPermissionSetBooleanSeverityParamsPtrOutput() IncidentPermissionSetBooleanSeverityParamsPtrOutput {
+	return i.ToIncidentPermissionSetBooleanSeverityParamsPtrOutputWithContext(context.Background())
+}
+
+func (i IncidentPermissionSetBooleanSeverityParamsArgs) ToIncidentPermissionSetBooleanSeverityParamsPtrOutputWithContext(ctx context.Context) IncidentPermissionSetBooleanSeverityParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IncidentPermissionSetBooleanSeverityParamsOutput).ToIncidentPermissionSetBooleanSeverityParamsPtrOutputWithContext(ctx)
+}
+
+// IncidentPermissionSetBooleanSeverityParamsPtrInput is an input type that accepts IncidentPermissionSetBooleanSeverityParamsArgs, IncidentPermissionSetBooleanSeverityParamsPtr and IncidentPermissionSetBooleanSeverityParamsPtrOutput values.
+// You can construct a concrete instance of `IncidentPermissionSetBooleanSeverityParamsPtrInput` via:
+//
+//	        IncidentPermissionSetBooleanSeverityParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IncidentPermissionSetBooleanSeverityParamsPtrInput interface {
+	pulumi.Input
+
+	ToIncidentPermissionSetBooleanSeverityParamsPtrOutput() IncidentPermissionSetBooleanSeverityParamsPtrOutput
+	ToIncidentPermissionSetBooleanSeverityParamsPtrOutputWithContext(context.Context) IncidentPermissionSetBooleanSeverityParamsPtrOutput
+}
+
+type incidentPermissionSetBooleanSeverityParamsPtrType IncidentPermissionSetBooleanSeverityParamsArgs
+
+func IncidentPermissionSetBooleanSeverityParamsPtr(v *IncidentPermissionSetBooleanSeverityParamsArgs) IncidentPermissionSetBooleanSeverityParamsPtrInput {
+	return (*incidentPermissionSetBooleanSeverityParamsPtrType)(v)
+}
+
+func (*incidentPermissionSetBooleanSeverityParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IncidentPermissionSetBooleanSeverityParams)(nil)).Elem()
+}
+
+func (i *incidentPermissionSetBooleanSeverityParamsPtrType) ToIncidentPermissionSetBooleanSeverityParamsPtrOutput() IncidentPermissionSetBooleanSeverityParamsPtrOutput {
+	return i.ToIncidentPermissionSetBooleanSeverityParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *incidentPermissionSetBooleanSeverityParamsPtrType) ToIncidentPermissionSetBooleanSeverityParamsPtrOutputWithContext(ctx context.Context) IncidentPermissionSetBooleanSeverityParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IncidentPermissionSetBooleanSeverityParamsPtrOutput)
+}
+
+type IncidentPermissionSetBooleanSeverityParamsOutput struct{ *pulumi.OutputState }
+
+func (IncidentPermissionSetBooleanSeverityParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IncidentPermissionSetBooleanSeverityParams)(nil)).Elem()
+}
+
+func (o IncidentPermissionSetBooleanSeverityParamsOutput) ToIncidentPermissionSetBooleanSeverityParamsOutput() IncidentPermissionSetBooleanSeverityParamsOutput {
+	return o
+}
+
+func (o IncidentPermissionSetBooleanSeverityParamsOutput) ToIncidentPermissionSetBooleanSeverityParamsOutputWithContext(ctx context.Context) IncidentPermissionSetBooleanSeverityParamsOutput {
+	return o
+}
+
+func (o IncidentPermissionSetBooleanSeverityParamsOutput) ToIncidentPermissionSetBooleanSeverityParamsPtrOutput() IncidentPermissionSetBooleanSeverityParamsPtrOutput {
+	return o.ToIncidentPermissionSetBooleanSeverityParamsPtrOutputWithContext(context.Background())
+}
+
+func (o IncidentPermissionSetBooleanSeverityParamsOutput) ToIncidentPermissionSetBooleanSeverityParamsPtrOutputWithContext(ctx context.Context) IncidentPermissionSetBooleanSeverityParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IncidentPermissionSetBooleanSeverityParams) *IncidentPermissionSetBooleanSeverityParams {
+		return &v
+	}).(IncidentPermissionSetBooleanSeverityParamsPtrOutput)
+}
+
+// Whether permissions are enabled for incident without severity. Value must be one of true or false
+func (o IncidentPermissionSetBooleanSeverityParamsOutput) AppliesToUnassigned() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IncidentPermissionSetBooleanSeverityParams) *bool { return v.AppliesToUnassigned }).(pulumi.BoolPtrOutput)
+}
+
+// Whether permissions are enabled when creating incident. Value must be one of true or false
+func (o IncidentPermissionSetBooleanSeverityParamsOutput) CreateEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IncidentPermissionSetBooleanSeverityParams) *bool { return v.CreateEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether permissions are enabled for any severity incident. Value must be one of true or false
+func (o IncidentPermissionSetBooleanSeverityParamsOutput) FullyEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IncidentPermissionSetBooleanSeverityParams) *bool { return v.FullyEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Severity ids that determine if an incident is permitted based on matching severity
+func (o IncidentPermissionSetBooleanSeverityParamsOutput) SeverityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v IncidentPermissionSetBooleanSeverityParams) []string { return v.SeverityIds }).(pulumi.StringArrayOutput)
+}
+
+type IncidentPermissionSetBooleanSeverityParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (IncidentPermissionSetBooleanSeverityParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IncidentPermissionSetBooleanSeverityParams)(nil)).Elem()
+}
+
+func (o IncidentPermissionSetBooleanSeverityParamsPtrOutput) ToIncidentPermissionSetBooleanSeverityParamsPtrOutput() IncidentPermissionSetBooleanSeverityParamsPtrOutput {
+	return o
+}
+
+func (o IncidentPermissionSetBooleanSeverityParamsPtrOutput) ToIncidentPermissionSetBooleanSeverityParamsPtrOutputWithContext(ctx context.Context) IncidentPermissionSetBooleanSeverityParamsPtrOutput {
+	return o
+}
+
+func (o IncidentPermissionSetBooleanSeverityParamsPtrOutput) Elem() IncidentPermissionSetBooleanSeverityParamsOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetBooleanSeverityParams) IncidentPermissionSetBooleanSeverityParams {
+		if v != nil {
+			return *v
+		}
+		var ret IncidentPermissionSetBooleanSeverityParams
+		return ret
+	}).(IncidentPermissionSetBooleanSeverityParamsOutput)
+}
+
+// Whether permissions are enabled for incident without severity. Value must be one of true or false
+func (o IncidentPermissionSetBooleanSeverityParamsPtrOutput) AppliesToUnassigned() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetBooleanSeverityParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AppliesToUnassigned
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether permissions are enabled when creating incident. Value must be one of true or false
+func (o IncidentPermissionSetBooleanSeverityParamsPtrOutput) CreateEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetBooleanSeverityParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CreateEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether permissions are enabled for any severity incident. Value must be one of true or false
+func (o IncidentPermissionSetBooleanSeverityParamsPtrOutput) FullyEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetBooleanSeverityParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.FullyEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Severity ids that determine if an incident is permitted based on matching severity
+func (o IncidentPermissionSetBooleanSeverityParamsPtrOutput) SeverityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetBooleanSeverityParams) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SeverityIds
+	}).(pulumi.StringArrayOutput)
+}
+
+type IncidentPermissionSetResourceSeverityParams struct {
+	// Whether permissions are enabled for incident without severity. Value must be one of true or false
+	AppliesToUnassigned *bool `pulumi:"appliesToUnassigned"`
+	// Whether permissions are enabled when creating incident. Value must be one of true or false
+	CreateEnabled *bool `pulumi:"createEnabled"`
+	// Whether permissions are enabled for any severity incident. Value must be one of true or false
+	FullyEnabled *bool `pulumi:"fullyEnabled"`
+	// Severity ids that determine if an incident is permitted based on matching severity
+	SeverityIds []string `pulumi:"severityIds"`
+}
+
+// IncidentPermissionSetResourceSeverityParamsInput is an input type that accepts IncidentPermissionSetResourceSeverityParamsArgs and IncidentPermissionSetResourceSeverityParamsOutput values.
+// You can construct a concrete instance of `IncidentPermissionSetResourceSeverityParamsInput` via:
+//
+//	IncidentPermissionSetResourceSeverityParamsArgs{...}
+type IncidentPermissionSetResourceSeverityParamsInput interface {
+	pulumi.Input
+
+	ToIncidentPermissionSetResourceSeverityParamsOutput() IncidentPermissionSetResourceSeverityParamsOutput
+	ToIncidentPermissionSetResourceSeverityParamsOutputWithContext(context.Context) IncidentPermissionSetResourceSeverityParamsOutput
+}
+
+type IncidentPermissionSetResourceSeverityParamsArgs struct {
+	// Whether permissions are enabled for incident without severity. Value must be one of true or false
+	AppliesToUnassigned pulumi.BoolPtrInput `pulumi:"appliesToUnassigned"`
+	// Whether permissions are enabled when creating incident. Value must be one of true or false
+	CreateEnabled pulumi.BoolPtrInput `pulumi:"createEnabled"`
+	// Whether permissions are enabled for any severity incident. Value must be one of true or false
+	FullyEnabled pulumi.BoolPtrInput `pulumi:"fullyEnabled"`
+	// Severity ids that determine if an incident is permitted based on matching severity
+	SeverityIds pulumi.StringArrayInput `pulumi:"severityIds"`
+}
+
+func (IncidentPermissionSetResourceSeverityParamsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IncidentPermissionSetResourceSeverityParams)(nil)).Elem()
+}
+
+func (i IncidentPermissionSetResourceSeverityParamsArgs) ToIncidentPermissionSetResourceSeverityParamsOutput() IncidentPermissionSetResourceSeverityParamsOutput {
+	return i.ToIncidentPermissionSetResourceSeverityParamsOutputWithContext(context.Background())
+}
+
+func (i IncidentPermissionSetResourceSeverityParamsArgs) ToIncidentPermissionSetResourceSeverityParamsOutputWithContext(ctx context.Context) IncidentPermissionSetResourceSeverityParamsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IncidentPermissionSetResourceSeverityParamsOutput)
+}
+
+func (i IncidentPermissionSetResourceSeverityParamsArgs) ToIncidentPermissionSetResourceSeverityParamsPtrOutput() IncidentPermissionSetResourceSeverityParamsPtrOutput {
+	return i.ToIncidentPermissionSetResourceSeverityParamsPtrOutputWithContext(context.Background())
+}
+
+func (i IncidentPermissionSetResourceSeverityParamsArgs) ToIncidentPermissionSetResourceSeverityParamsPtrOutputWithContext(ctx context.Context) IncidentPermissionSetResourceSeverityParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IncidentPermissionSetResourceSeverityParamsOutput).ToIncidentPermissionSetResourceSeverityParamsPtrOutputWithContext(ctx)
+}
+
+// IncidentPermissionSetResourceSeverityParamsPtrInput is an input type that accepts IncidentPermissionSetResourceSeverityParamsArgs, IncidentPermissionSetResourceSeverityParamsPtr and IncidentPermissionSetResourceSeverityParamsPtrOutput values.
+// You can construct a concrete instance of `IncidentPermissionSetResourceSeverityParamsPtrInput` via:
+//
+//	        IncidentPermissionSetResourceSeverityParamsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IncidentPermissionSetResourceSeverityParamsPtrInput interface {
+	pulumi.Input
+
+	ToIncidentPermissionSetResourceSeverityParamsPtrOutput() IncidentPermissionSetResourceSeverityParamsPtrOutput
+	ToIncidentPermissionSetResourceSeverityParamsPtrOutputWithContext(context.Context) IncidentPermissionSetResourceSeverityParamsPtrOutput
+}
+
+type incidentPermissionSetResourceSeverityParamsPtrType IncidentPermissionSetResourceSeverityParamsArgs
+
+func IncidentPermissionSetResourceSeverityParamsPtr(v *IncidentPermissionSetResourceSeverityParamsArgs) IncidentPermissionSetResourceSeverityParamsPtrInput {
+	return (*incidentPermissionSetResourceSeverityParamsPtrType)(v)
+}
+
+func (*incidentPermissionSetResourceSeverityParamsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IncidentPermissionSetResourceSeverityParams)(nil)).Elem()
+}
+
+func (i *incidentPermissionSetResourceSeverityParamsPtrType) ToIncidentPermissionSetResourceSeverityParamsPtrOutput() IncidentPermissionSetResourceSeverityParamsPtrOutput {
+	return i.ToIncidentPermissionSetResourceSeverityParamsPtrOutputWithContext(context.Background())
+}
+
+func (i *incidentPermissionSetResourceSeverityParamsPtrType) ToIncidentPermissionSetResourceSeverityParamsPtrOutputWithContext(ctx context.Context) IncidentPermissionSetResourceSeverityParamsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IncidentPermissionSetResourceSeverityParamsPtrOutput)
+}
+
+type IncidentPermissionSetResourceSeverityParamsOutput struct{ *pulumi.OutputState }
+
+func (IncidentPermissionSetResourceSeverityParamsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IncidentPermissionSetResourceSeverityParams)(nil)).Elem()
+}
+
+func (o IncidentPermissionSetResourceSeverityParamsOutput) ToIncidentPermissionSetResourceSeverityParamsOutput() IncidentPermissionSetResourceSeverityParamsOutput {
+	return o
+}
+
+func (o IncidentPermissionSetResourceSeverityParamsOutput) ToIncidentPermissionSetResourceSeverityParamsOutputWithContext(ctx context.Context) IncidentPermissionSetResourceSeverityParamsOutput {
+	return o
+}
+
+func (o IncidentPermissionSetResourceSeverityParamsOutput) ToIncidentPermissionSetResourceSeverityParamsPtrOutput() IncidentPermissionSetResourceSeverityParamsPtrOutput {
+	return o.ToIncidentPermissionSetResourceSeverityParamsPtrOutputWithContext(context.Background())
+}
+
+func (o IncidentPermissionSetResourceSeverityParamsOutput) ToIncidentPermissionSetResourceSeverityParamsPtrOutputWithContext(ctx context.Context) IncidentPermissionSetResourceSeverityParamsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IncidentPermissionSetResourceSeverityParams) *IncidentPermissionSetResourceSeverityParams {
+		return &v
+	}).(IncidentPermissionSetResourceSeverityParamsPtrOutput)
+}
+
+// Whether permissions are enabled for incident without severity. Value must be one of true or false
+func (o IncidentPermissionSetResourceSeverityParamsOutput) AppliesToUnassigned() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IncidentPermissionSetResourceSeverityParams) *bool { return v.AppliesToUnassigned }).(pulumi.BoolPtrOutput)
+}
+
+// Whether permissions are enabled when creating incident. Value must be one of true or false
+func (o IncidentPermissionSetResourceSeverityParamsOutput) CreateEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IncidentPermissionSetResourceSeverityParams) *bool { return v.CreateEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether permissions are enabled for any severity incident. Value must be one of true or false
+func (o IncidentPermissionSetResourceSeverityParamsOutput) FullyEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v IncidentPermissionSetResourceSeverityParams) *bool { return v.FullyEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Severity ids that determine if an incident is permitted based on matching severity
+func (o IncidentPermissionSetResourceSeverityParamsOutput) SeverityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v IncidentPermissionSetResourceSeverityParams) []string { return v.SeverityIds }).(pulumi.StringArrayOutput)
+}
+
+type IncidentPermissionSetResourceSeverityParamsPtrOutput struct{ *pulumi.OutputState }
+
+func (IncidentPermissionSetResourceSeverityParamsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IncidentPermissionSetResourceSeverityParams)(nil)).Elem()
+}
+
+func (o IncidentPermissionSetResourceSeverityParamsPtrOutput) ToIncidentPermissionSetResourceSeverityParamsPtrOutput() IncidentPermissionSetResourceSeverityParamsPtrOutput {
+	return o
+}
+
+func (o IncidentPermissionSetResourceSeverityParamsPtrOutput) ToIncidentPermissionSetResourceSeverityParamsPtrOutputWithContext(ctx context.Context) IncidentPermissionSetResourceSeverityParamsPtrOutput {
+	return o
+}
+
+func (o IncidentPermissionSetResourceSeverityParamsPtrOutput) Elem() IncidentPermissionSetResourceSeverityParamsOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetResourceSeverityParams) IncidentPermissionSetResourceSeverityParams {
+		if v != nil {
+			return *v
+		}
+		var ret IncidentPermissionSetResourceSeverityParams
+		return ret
+	}).(IncidentPermissionSetResourceSeverityParamsOutput)
+}
+
+// Whether permissions are enabled for incident without severity. Value must be one of true or false
+func (o IncidentPermissionSetResourceSeverityParamsPtrOutput) AppliesToUnassigned() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetResourceSeverityParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AppliesToUnassigned
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether permissions are enabled when creating incident. Value must be one of true or false
+func (o IncidentPermissionSetResourceSeverityParamsPtrOutput) CreateEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetResourceSeverityParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CreateEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether permissions are enabled for any severity incident. Value must be one of true or false
+func (o IncidentPermissionSetResourceSeverityParamsPtrOutput) FullyEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetResourceSeverityParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.FullyEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Severity ids that determine if an incident is permitted based on matching severity
+func (o IncidentPermissionSetResourceSeverityParamsPtrOutput) SeverityIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetResourceSeverityParams) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SeverityIds
+	}).(pulumi.StringArrayOutput)
+}
+
 type IncidentTypeProperty struct {
 	// Catalog property ID
 	CatalogPropertyId *string `pulumi:"catalogPropertyId"`
@@ -11818,6 +12206,8 @@ type WorkflowAlertTriggerParams struct {
 	AlertConditionPayloadUseRegexp *bool `pulumi:"alertConditionPayloadUseRegexp"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
 	AlertConditionSource *string `pulumi:"alertConditionSource"`
+	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	AlertConditionSourceId *string `pulumi:"alertConditionSourceId"`
 	// Value must be one of true or false
 	AlertConditionSourceUseRegexp *bool `pulumi:"alertConditionSourceUseRegexp"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
@@ -11831,10 +12221,12 @@ type WorkflowAlertTriggerParams struct {
 	AlertPayloadConditions *WorkflowAlertTriggerParamsAlertPayloadConditions `pulumi:"alertPayloadConditions"`
 	AlertPayloads          []string                                          `pulumi:"alertPayloads"`
 	// You can use jsonpath syntax. eg: $.incident.teams[*]
-	AlertQueryPayload *string  `pulumi:"alertQueryPayload"`
-	AlertSources      []string `pulumi:"alertSources"`
-	AlertStatuses     []string `pulumi:"alertStatuses"`
-	AlertUrgencyIds   []string `pulumi:"alertUrgencyIds"`
+	AlertQueryPayload *string `pulumi:"alertQueryPayload"`
+	// IDs of the alert sources the alert must come from. Use alertSources to match on source type instead.
+	AlertSourceIds  []string `pulumi:"alertSourceIds"`
+	AlertSources    []string `pulumi:"alertSources"`
+	AlertStatuses   []string `pulumi:"alertStatuses"`
+	AlertUrgencyIds []string `pulumi:"alertUrgencyIds"`
 	// Value must be one of `alert`.
 	TriggerType *string `pulumi:"triggerType"`
 	// Actions that trigger the workflow. Value must be one of `alertCreated`, `alertStatusUpdated`.
@@ -11865,6 +12257,8 @@ type WorkflowAlertTriggerParamsArgs struct {
 	AlertConditionPayloadUseRegexp pulumi.BoolPtrInput `pulumi:"alertConditionPayloadUseRegexp"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
 	AlertConditionSource pulumi.StringPtrInput `pulumi:"alertConditionSource"`
+	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	AlertConditionSourceId pulumi.StringPtrInput `pulumi:"alertConditionSourceId"`
 	// Value must be one of true or false
 	AlertConditionSourceUseRegexp pulumi.BoolPtrInput `pulumi:"alertConditionSourceUseRegexp"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
@@ -11878,10 +12272,12 @@ type WorkflowAlertTriggerParamsArgs struct {
 	AlertPayloadConditions WorkflowAlertTriggerParamsAlertPayloadConditionsPtrInput `pulumi:"alertPayloadConditions"`
 	AlertPayloads          pulumi.StringArrayInput                                  `pulumi:"alertPayloads"`
 	// You can use jsonpath syntax. eg: $.incident.teams[*]
-	AlertQueryPayload pulumi.StringPtrInput   `pulumi:"alertQueryPayload"`
-	AlertSources      pulumi.StringArrayInput `pulumi:"alertSources"`
-	AlertStatuses     pulumi.StringArrayInput `pulumi:"alertStatuses"`
-	AlertUrgencyIds   pulumi.StringArrayInput `pulumi:"alertUrgencyIds"`
+	AlertQueryPayload pulumi.StringPtrInput `pulumi:"alertQueryPayload"`
+	// IDs of the alert sources the alert must come from. Use alertSources to match on source type instead.
+	AlertSourceIds  pulumi.StringArrayInput `pulumi:"alertSourceIds"`
+	AlertSources    pulumi.StringArrayInput `pulumi:"alertSources"`
+	AlertStatuses   pulumi.StringArrayInput `pulumi:"alertStatuses"`
+	AlertUrgencyIds pulumi.StringArrayInput `pulumi:"alertUrgencyIds"`
 	// Value must be one of `alert`.
 	TriggerType pulumi.StringPtrInput `pulumi:"triggerType"`
 	// Actions that trigger the workflow. Value must be one of `alertCreated`, `alertStatusUpdated`.
@@ -11995,6 +12391,11 @@ func (o WorkflowAlertTriggerParamsOutput) AlertConditionSource() pulumi.StringPt
 	return o.ApplyT(func(v WorkflowAlertTriggerParams) *string { return v.AlertConditionSource }).(pulumi.StringPtrOutput)
 }
 
+// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+func (o WorkflowAlertTriggerParamsOutput) AlertConditionSourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkflowAlertTriggerParams) *string { return v.AlertConditionSourceId }).(pulumi.StringPtrOutput)
+}
+
 // Value must be one of true or false
 func (o WorkflowAlertTriggerParamsOutput) AlertConditionSourceUseRegexp() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v WorkflowAlertTriggerParams) *bool { return v.AlertConditionSourceUseRegexp }).(pulumi.BoolPtrOutput)
@@ -12038,6 +12439,11 @@ func (o WorkflowAlertTriggerParamsOutput) AlertPayloads() pulumi.StringArrayOutp
 // You can use jsonpath syntax. eg: $.incident.teams[*]
 func (o WorkflowAlertTriggerParamsOutput) AlertQueryPayload() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkflowAlertTriggerParams) *string { return v.AlertQueryPayload }).(pulumi.StringPtrOutput)
+}
+
+// IDs of the alert sources the alert must come from. Use alertSources to match on source type instead.
+func (o WorkflowAlertTriggerParamsOutput) AlertSourceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WorkflowAlertTriggerParams) []string { return v.AlertSourceIds }).(pulumi.StringArrayOutput)
 }
 
 func (o WorkflowAlertTriggerParamsOutput) AlertSources() pulumi.StringArrayOutput {
@@ -12146,6 +12552,16 @@ func (o WorkflowAlertTriggerParamsPtrOutput) AlertConditionSource() pulumi.Strin
 	}).(pulumi.StringPtrOutput)
 }
 
+// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+func (o WorkflowAlertTriggerParamsPtrOutput) AlertConditionSourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkflowAlertTriggerParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AlertConditionSourceId
+	}).(pulumi.StringPtrOutput)
+}
+
 // Value must be one of true or false
 func (o WorkflowAlertTriggerParamsPtrOutput) AlertConditionSourceUseRegexp() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *WorkflowAlertTriggerParams) *bool {
@@ -12230,6 +12646,16 @@ func (o WorkflowAlertTriggerParamsPtrOutput) AlertQueryPayload() pulumi.StringPt
 		}
 		return v.AlertQueryPayload
 	}).(pulumi.StringPtrOutput)
+}
+
+// IDs of the alert sources the alert must come from. Use alertSources to match on source type instead.
+func (o WorkflowAlertTriggerParamsPtrOutput) AlertSourceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WorkflowAlertTriggerParams) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AlertSourceIds
+	}).(pulumi.StringArrayOutput)
 }
 
 func (o WorkflowAlertTriggerParamsPtrOutput) AlertSources() pulumi.StringArrayOutput {
@@ -12823,7 +13249,9 @@ type WorkflowIncidentTriggerParams struct {
 	// Value must be one of `test`, `testSub`, `example`, `exampleSub`, `normal`, `normalSub`, `backfilled`, `scheduled`, `scheduledSub`.
 	IncidentKinds  []string `pulumi:"incidentKinds"`
 	IncidentLabels []string `pulumi:"incidentLabels"`
-	// [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	// Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	//
+	// Deprecated: Use incidentConditionCause instead
 	IncidentPostMortemConditionCause *string `pulumi:"incidentPostMortemConditionCause"`
 	// Value must be one of `inTriage`, `started`, `detected`, `acknowledged`, `mitigated`, `resolved`, `closed`, `cancelled`, `scheduled`, `inProgress`, `completed`.
 	IncidentStatuses     []string `pulumi:"incidentStatuses"`
@@ -12899,7 +13327,9 @@ type WorkflowIncidentTriggerParamsArgs struct {
 	// Value must be one of `test`, `testSub`, `example`, `exampleSub`, `normal`, `normalSub`, `backfilled`, `scheduled`, `scheduledSub`.
 	IncidentKinds  pulumi.StringArrayInput `pulumi:"incidentKinds"`
 	IncidentLabels pulumi.StringArrayInput `pulumi:"incidentLabels"`
-	// [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	// Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	//
+	// Deprecated: Use incidentConditionCause instead
 	IncidentPostMortemConditionCause pulumi.StringPtrInput `pulumi:"incidentPostMortemConditionCause"`
 	// Value must be one of `inTriage`, `started`, `detected`, `acknowledged`, `mitigated`, `resolved`, `closed`, `cancelled`, `scheduled`, `inProgress`, `completed`.
 	IncidentStatuses     pulumi.StringArrayInput `pulumi:"incidentStatuses"`
@@ -13121,7 +13551,9 @@ func (o WorkflowIncidentTriggerParamsOutput) IncidentLabels() pulumi.StringArray
 	return o.ApplyT(func(v WorkflowIncidentTriggerParams) []string { return v.IncidentLabels }).(pulumi.StringArrayOutput)
 }
 
-// [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+// Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+//
+// Deprecated: Use incidentConditionCause instead
 func (o WorkflowIncidentTriggerParamsOutput) IncidentPostMortemConditionCause() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkflowIncidentTriggerParams) *string { return v.IncidentPostMortemConditionCause }).(pulumi.StringPtrOutput)
 }
@@ -13438,7 +13870,9 @@ func (o WorkflowIncidentTriggerParamsPtrOutput) IncidentLabels() pulumi.StringAr
 	}).(pulumi.StringArrayOutput)
 }
 
-// [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+// Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+//
+// Deprecated: Use incidentConditionCause instead
 func (o WorkflowIncidentTriggerParamsPtrOutput) IncidentPostMortemConditionCause() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkflowIncidentTriggerParams) *string {
 		if v == nil {
@@ -13649,7 +14083,9 @@ type WorkflowPostMortemTriggerParams struct {
 	IncidentLabels []string `pulumi:"incidentLabels"`
 	// Value must be one of `ALL`, `ANY`, `NONE`.
 	IncidentPostMortemCondition *string `pulumi:"incidentPostMortemCondition"`
-	// [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	// Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	//
+	// Deprecated: Use incidentConditionCause instead
 	IncidentPostMortemConditionCause *string `pulumi:"incidentPostMortemConditionCause"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
 	IncidentPostMortemConditionStatus *string `pulumi:"incidentPostMortemConditionStatus"`
@@ -13731,7 +14167,9 @@ type WorkflowPostMortemTriggerParamsArgs struct {
 	IncidentLabels pulumi.StringArrayInput `pulumi:"incidentLabels"`
 	// Value must be one of `ALL`, `ANY`, `NONE`.
 	IncidentPostMortemCondition pulumi.StringPtrInput `pulumi:"incidentPostMortemCondition"`
-	// [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	// Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	//
+	// Deprecated: Use incidentConditionCause instead
 	IncidentPostMortemConditionCause pulumi.StringPtrInput `pulumi:"incidentPostMortemConditionCause"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
 	IncidentPostMortemConditionStatus pulumi.StringPtrInput `pulumi:"incidentPostMortemConditionStatus"`
@@ -13962,7 +14400,9 @@ func (o WorkflowPostMortemTriggerParamsOutput) IncidentPostMortemCondition() pul
 	return o.ApplyT(func(v WorkflowPostMortemTriggerParams) *string { return v.IncidentPostMortemCondition }).(pulumi.StringPtrOutput)
 }
 
-// [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+// Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+//
+// Deprecated: Use incidentConditionCause instead
 func (o WorkflowPostMortemTriggerParamsOutput) IncidentPostMortemConditionCause() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkflowPostMortemTriggerParams) *string { return v.IncidentPostMortemConditionCause }).(pulumi.StringPtrOutput)
 }
@@ -14299,7 +14739,9 @@ func (o WorkflowPostMortemTriggerParamsPtrOutput) IncidentPostMortemCondition() 
 	}).(pulumi.StringPtrOutput)
 }
 
-// [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+// Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+//
+// Deprecated: Use incidentConditionCause instead
 func (o WorkflowPostMortemTriggerParamsPtrOutput) IncidentPostMortemConditionCause() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkflowPostMortemTriggerParams) *string {
 		if v == nil {
@@ -29581,6 +30023,10 @@ func (o WorkflowTaskCreateMotionTaskTaskParamsPtrOutput) Workspace() pulumi.Stri
 type WorkflowTaskCreateNotionPageTaskParams struct {
 	// Custom page content with liquid templating support. When provided, only this content will be rendered (no default sections)
 	Content *string `pulumi:"content"`
+	// Include follow-up items in the page. Defaults to true. Value must be one of true or false
+	IncludeFollowUps *bool `pulumi:"includeFollowUps"`
+	// Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+	IncludeTimeline *bool `pulumi:"includeTimeline"`
 	// Value must be one of true or false
 	MarkPostMortemAsPublished *bool `pulumi:"markPostMortemAsPublished"`
 	// Map must contain two fields, `id` and `name`. The parent page id and display name
@@ -29610,6 +30056,10 @@ type WorkflowTaskCreateNotionPageTaskParamsInput interface {
 type WorkflowTaskCreateNotionPageTaskParamsArgs struct {
 	// Custom page content with liquid templating support. When provided, only this content will be rendered (no default sections)
 	Content pulumi.StringPtrInput `pulumi:"content"`
+	// Include follow-up items in the page. Defaults to true. Value must be one of true or false
+	IncludeFollowUps pulumi.BoolPtrInput `pulumi:"includeFollowUps"`
+	// Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+	IncludeTimeline pulumi.BoolPtrInput `pulumi:"includeTimeline"`
 	// Value must be one of true or false
 	MarkPostMortemAsPublished pulumi.BoolPtrInput `pulumi:"markPostMortemAsPublished"`
 	// Map must contain two fields, `id` and `name`. The parent page id and display name
@@ -29707,6 +30157,16 @@ func (o WorkflowTaskCreateNotionPageTaskParamsOutput) Content() pulumi.StringPtr
 	return o.ApplyT(func(v WorkflowTaskCreateNotionPageTaskParams) *string { return v.Content }).(pulumi.StringPtrOutput)
 }
 
+// Include follow-up items in the page. Defaults to true. Value must be one of true or false
+func (o WorkflowTaskCreateNotionPageTaskParamsOutput) IncludeFollowUps() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WorkflowTaskCreateNotionPageTaskParams) *bool { return v.IncludeFollowUps }).(pulumi.BoolPtrOutput)
+}
+
+// Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+func (o WorkflowTaskCreateNotionPageTaskParamsOutput) IncludeTimeline() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WorkflowTaskCreateNotionPageTaskParams) *bool { return v.IncludeTimeline }).(pulumi.BoolPtrOutput)
+}
+
 // Value must be one of true or false
 func (o WorkflowTaskCreateNotionPageTaskParamsOutput) MarkPostMortemAsPublished() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v WorkflowTaskCreateNotionPageTaskParams) *bool { return v.MarkPostMortemAsPublished }).(pulumi.BoolPtrOutput)
@@ -29773,6 +30233,26 @@ func (o WorkflowTaskCreateNotionPageTaskParamsPtrOutput) Content() pulumi.String
 		}
 		return v.Content
 	}).(pulumi.StringPtrOutput)
+}
+
+// Include follow-up items in the page. Defaults to true. Value must be one of true or false
+func (o WorkflowTaskCreateNotionPageTaskParamsPtrOutput) IncludeFollowUps() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkflowTaskCreateNotionPageTaskParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeFollowUps
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+func (o WorkflowTaskCreateNotionPageTaskParamsPtrOutput) IncludeTimeline() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkflowTaskCreateNotionPageTaskParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeTimeline
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Value must be one of true or false
@@ -55839,6 +56319,10 @@ type WorkflowTaskUpdateNotionPageTaskParams struct {
 	Content *string `pulumi:"content"`
 	// The Notion page ID
 	FileId string `pulumi:"fileId"`
+	// Include follow-up items in the page. Defaults to true. Value must be one of true or false
+	IncludeFollowUps *bool `pulumi:"includeFollowUps"`
+	// Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+	IncludeTimeline *bool `pulumi:"includeTimeline"`
 	// Retrospective template to use when creating page task, if desired
 	PostMortemTemplateId *string `pulumi:"postMortemTemplateId"`
 	// Value must be one of true or false
@@ -55866,6 +56350,10 @@ type WorkflowTaskUpdateNotionPageTaskParamsArgs struct {
 	Content pulumi.StringPtrInput `pulumi:"content"`
 	// The Notion page ID
 	FileId pulumi.StringInput `pulumi:"fileId"`
+	// Include follow-up items in the page. Defaults to true. Value must be one of true or false
+	IncludeFollowUps pulumi.BoolPtrInput `pulumi:"includeFollowUps"`
+	// Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+	IncludeTimeline pulumi.BoolPtrInput `pulumi:"includeTimeline"`
 	// Retrospective template to use when creating page task, if desired
 	PostMortemTemplateId pulumi.StringPtrInput `pulumi:"postMortemTemplateId"`
 	// Value must be one of true or false
@@ -55964,6 +56452,16 @@ func (o WorkflowTaskUpdateNotionPageTaskParamsOutput) FileId() pulumi.StringOutp
 	return o.ApplyT(func(v WorkflowTaskUpdateNotionPageTaskParams) string { return v.FileId }).(pulumi.StringOutput)
 }
 
+// Include follow-up items in the page. Defaults to true. Value must be one of true or false
+func (o WorkflowTaskUpdateNotionPageTaskParamsOutput) IncludeFollowUps() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WorkflowTaskUpdateNotionPageTaskParams) *bool { return v.IncludeFollowUps }).(pulumi.BoolPtrOutput)
+}
+
+// Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+func (o WorkflowTaskUpdateNotionPageTaskParamsOutput) IncludeTimeline() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WorkflowTaskUpdateNotionPageTaskParams) *bool { return v.IncludeTimeline }).(pulumi.BoolPtrOutput)
+}
+
 // Retrospective template to use when creating page task, if desired
 func (o WorkflowTaskUpdateNotionPageTaskParamsOutput) PostMortemTemplateId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkflowTaskUpdateNotionPageTaskParams) *string { return v.PostMortemTemplateId }).(pulumi.StringPtrOutput)
@@ -56030,6 +56528,26 @@ func (o WorkflowTaskUpdateNotionPageTaskParamsPtrOutput) FileId() pulumi.StringP
 		}
 		return &v.FileId
 	}).(pulumi.StringPtrOutput)
+}
+
+// Include follow-up items in the page. Defaults to true. Value must be one of true or false
+func (o WorkflowTaskUpdateNotionPageTaskParamsPtrOutput) IncludeFollowUps() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkflowTaskUpdateNotionPageTaskParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeFollowUps
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+func (o WorkflowTaskUpdateNotionPageTaskParamsPtrOutput) IncludeTimeline() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkflowTaskUpdateNotionPageTaskParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IncludeTimeline
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Retrospective template to use when creating page task, if desired
@@ -62804,6 +63322,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionalitySlackAliasArrayInput)(nil)).Elem(), FunctionalitySlackAliasArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionalitySlackChannelInput)(nil)).Elem(), FunctionalitySlackChannelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FunctionalitySlackChannelArrayInput)(nil)).Elem(), FunctionalitySlackChannelArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IncidentPermissionSetBooleanSeverityParamsInput)(nil)).Elem(), IncidentPermissionSetBooleanSeverityParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IncidentPermissionSetBooleanSeverityParamsPtrInput)(nil)).Elem(), IncidentPermissionSetBooleanSeverityParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IncidentPermissionSetResourceSeverityParamsInput)(nil)).Elem(), IncidentPermissionSetResourceSeverityParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IncidentPermissionSetResourceSeverityParamsPtrInput)(nil)).Elem(), IncidentPermissionSetResourceSeverityParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentTypePropertyInput)(nil)).Elem(), IncidentTypePropertyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentTypePropertyArrayInput)(nil)).Elem(), IncidentTypePropertyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IncidentTypeSlackAliasInput)(nil)).Elem(), IncidentTypeSlackAliasArgs{})
@@ -63488,6 +64010,10 @@ func init() {
 	pulumi.RegisterOutputType(FunctionalitySlackAliasArrayOutput{})
 	pulumi.RegisterOutputType(FunctionalitySlackChannelOutput{})
 	pulumi.RegisterOutputType(FunctionalitySlackChannelArrayOutput{})
+	pulumi.RegisterOutputType(IncidentPermissionSetBooleanSeverityParamsOutput{})
+	pulumi.RegisterOutputType(IncidentPermissionSetBooleanSeverityParamsPtrOutput{})
+	pulumi.RegisterOutputType(IncidentPermissionSetResourceSeverityParamsOutput{})
+	pulumi.RegisterOutputType(IncidentPermissionSetResourceSeverityParamsPtrOutput{})
 	pulumi.RegisterOutputType(IncidentTypePropertyOutput{})
 	pulumi.RegisterOutputType(IncidentTypePropertyArrayOutput{})
 	pulumi.RegisterOutputType(IncidentTypeSlackAliasOutput{})

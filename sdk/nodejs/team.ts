@@ -147,6 +147,10 @@ export class Team extends pulumi.CustomResource {
      */
     declare public readonly properties: pulumi.Output<outputs.TeamProperty[] | undefined>;
     /**
+     * Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of `everyone`, `members`, `admins`.
+     */
+    declare public readonly scheduleOverridePolicy: pulumi.Output<string>;
+    /**
      * The Service Now CI sys id associated to this team
      */
     declare public readonly serviceNowCiSysId: pulumi.Output<string>;
@@ -204,6 +208,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["pagertreeId"] = state?.pagertreeId;
             resourceInputs["position"] = state?.position;
             resourceInputs["properties"] = state?.properties;
+            resourceInputs["scheduleOverridePolicy"] = state?.scheduleOverridePolicy;
             resourceInputs["serviceNowCiSysId"] = state?.serviceNowCiSysId;
             resourceInputs["slackAliases"] = state?.slackAliases;
             resourceInputs["slackChannels"] = state?.slackChannels;
@@ -232,6 +237,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["pagertreeId"] = args?.pagertreeId;
             resourceInputs["position"] = args?.position;
             resourceInputs["properties"] = args?.properties;
+            resourceInputs["scheduleOverridePolicy"] = args?.scheduleOverridePolicy;
             resourceInputs["serviceNowCiSysId"] = args?.serviceNowCiSysId;
             resourceInputs["slackAliases"] = args?.slackAliases;
             resourceInputs["slackChannels"] = args?.slackChannels;
@@ -328,6 +334,10 @@ export interface TeamState {
      * Array of property values for this team.
      */
     properties?: pulumi.Input<pulumi.Input<inputs.TeamProperty>[] | undefined>;
+    /**
+     * Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of `everyone`, `members`, `admins`.
+     */
+    scheduleOverridePolicy?: pulumi.Input<string | undefined>;
     /**
      * The Service Now CI sys id associated to this team
      */
@@ -438,6 +448,10 @@ export interface TeamArgs {
      * Array of property values for this team.
      */
     properties?: pulumi.Input<pulumi.Input<inputs.TeamProperty>[] | undefined>;
+    /**
+     * Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of `everyone`, `members`, `admins`.
+     */
+    scheduleOverridePolicy?: pulumi.Input<string | undefined>;
     /**
      * The Service Now CI sys id associated to this team
      */
