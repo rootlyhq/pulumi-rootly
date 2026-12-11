@@ -73,6 +73,8 @@ type Team struct {
 	Position pulumi.IntOutput `pulumi:"position"`
 	// Array of property values for this team.
 	Properties TeamPropertyArrayOutput `pulumi:"properties"`
+	// Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of `everyone`, `members`, `admins`.
+	ScheduleOverridePolicy pulumi.StringOutput `pulumi:"scheduleOverridePolicy"`
 	// The Service Now CI sys id associated to this team
 	ServiceNowCiSysId pulumi.StringOutput `pulumi:"serviceNowCiSysId"`
 	// Slack Aliases associated with this team
@@ -157,6 +159,8 @@ type teamState struct {
 	Position *int `pulumi:"position"`
 	// Array of property values for this team.
 	Properties []TeamProperty `pulumi:"properties"`
+	// Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of `everyone`, `members`, `admins`.
+	ScheduleOverridePolicy *string `pulumi:"scheduleOverridePolicy"`
 	// The Service Now CI sys id associated to this team
 	ServiceNowCiSysId *string `pulumi:"serviceNowCiSysId"`
 	// Slack Aliases associated with this team
@@ -212,6 +216,8 @@ type TeamState struct {
 	Position pulumi.IntPtrInput
 	// Array of property values for this team.
 	Properties TeamPropertyArrayInput
+	// Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of `everyone`, `members`, `admins`.
+	ScheduleOverridePolicy pulumi.StringPtrInput
 	// The Service Now CI sys id associated to this team
 	ServiceNowCiSysId pulumi.StringPtrInput
 	// Slack Aliases associated with this team
@@ -277,6 +283,8 @@ type teamArgs struct {
 	Position *int `pulumi:"position"`
 	// Array of property values for this team.
 	Properties []TeamProperty `pulumi:"properties"`
+	// Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of `everyone`, `members`, `admins`.
+	ScheduleOverridePolicy *string `pulumi:"scheduleOverridePolicy"`
 	// The Service Now CI sys id associated to this team
 	ServiceNowCiSysId *string `pulumi:"serviceNowCiSysId"`
 	// Slack Aliases associated with this team
@@ -333,6 +341,8 @@ type TeamArgs struct {
 	Position pulumi.IntPtrInput
 	// Array of property values for this team.
 	Properties TeamPropertyArrayInput
+	// Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of `everyone`, `members`, `admins`.
+	ScheduleOverridePolicy pulumi.StringPtrInput
 	// The Service Now CI sys id associated to this team
 	ServiceNowCiSysId pulumi.StringPtrInput
 	// Slack Aliases associated with this team
@@ -532,6 +542,11 @@ func (o TeamOutput) Position() pulumi.IntOutput {
 // Array of property values for this team.
 func (o TeamOutput) Properties() TeamPropertyArrayOutput {
 	return o.ApplyT(func(v *Team) TeamPropertyArrayOutput { return v.Properties }).(TeamPropertyArrayOutput)
+}
+
+// Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Value must be one of `everyone`, `members`, `admins`.
+func (o TeamOutput) ScheduleOverridePolicy() pulumi.StringOutput {
+	return o.ApplyT(func(v *Team) pulumi.StringOutput { return v.ScheduleOverridePolicy }).(pulumi.StringOutput)
 }
 
 // The Service Now CI sys id associated to this team

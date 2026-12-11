@@ -12,6 +12,8 @@ import (
 	"github.com/rootlyhq/pulumi-rootly/sdk/v4/go/rootly/internal"
 )
 
+// ## Example Usage
+//
 // ## Import
 //
 // IncidentPermissionSetBoolean can be imported using the `import` command.
@@ -38,6 +40,8 @@ type IncidentPermissionSetBoolean struct {
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
 	// Value must be one of true or false
 	Private pulumi.BoolOutput `pulumi:"private"`
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams IncidentPermissionSetBooleanSeverityParamsOutput `pulumi:"severityParams"`
 }
 
 // NewIncidentPermissionSetBoolean registers a new resource with the given unique name, arguments, and options.
@@ -79,6 +83,8 @@ type incidentPermissionSetBooleanState struct {
 	Kind *string `pulumi:"kind"`
 	// Value must be one of true or false
 	Private *bool `pulumi:"private"`
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams *IncidentPermissionSetBooleanSeverityParams `pulumi:"severityParams"`
 }
 
 type IncidentPermissionSetBooleanState struct {
@@ -88,6 +94,8 @@ type IncidentPermissionSetBooleanState struct {
 	Kind pulumi.StringPtrInput
 	// Value must be one of true or false
 	Private pulumi.BoolPtrInput
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams IncidentPermissionSetBooleanSeverityParamsPtrInput
 }
 
 func (IncidentPermissionSetBooleanState) ElementType() reflect.Type {
@@ -107,6 +115,8 @@ type incidentPermissionSetBooleanArgs struct {
 	Kind *string `pulumi:"kind"`
 	// Value must be one of true or false
 	Private *bool `pulumi:"private"`
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams *IncidentPermissionSetBooleanSeverityParams `pulumi:"severityParams"`
 }
 
 // The set of arguments for constructing a IncidentPermissionSetBoolean resource.
@@ -117,6 +127,8 @@ type IncidentPermissionSetBooleanArgs struct {
 	Kind pulumi.StringPtrInput
 	// Value must be one of true or false
 	Private pulumi.BoolPtrInput
+	// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+	SeverityParams IncidentPermissionSetBooleanSeverityParamsPtrInput
 }
 
 func (IncidentPermissionSetBooleanArgs) ElementType() reflect.Type {
@@ -222,6 +234,13 @@ func (o IncidentPermissionSetBooleanOutput) Kind() pulumi.StringPtrOutput {
 // Value must be one of true or false
 func (o IncidentPermissionSetBooleanOutput) Private() pulumi.BoolOutput {
 	return o.ApplyT(func(v *IncidentPermissionSetBoolean) pulumi.BoolOutput { return v.Private }).(pulumi.BoolOutput)
+}
+
+// Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
+func (o IncidentPermissionSetBooleanOutput) SeverityParams() IncidentPermissionSetBooleanSeverityParamsOutput {
+	return o.ApplyT(func(v *IncidentPermissionSetBoolean) IncidentPermissionSetBooleanSeverityParamsOutput {
+		return v.SeverityParams
+	}).(IncidentPermissionSetBooleanSeverityParamsOutput)
 }
 
 type IncidentPermissionSetBooleanArrayOutput struct{ *pulumi.OutputState }

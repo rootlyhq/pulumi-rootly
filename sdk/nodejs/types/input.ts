@@ -974,6 +974,44 @@ export interface FunctionalitySlackChannel {
     name?: pulumi.Input<string | undefined>;
 }
 
+export interface IncidentPermissionSetBooleanSeverityParams {
+    /**
+     * Whether permissions are enabled for incident without severity. Value must be one of true or false
+     */
+    appliesToUnassigned?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether permissions are enabled when creating incident. Value must be one of true or false
+     */
+    createEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether permissions are enabled for any severity incident. Value must be one of true or false
+     */
+    fullyEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Severity ids that determine if an incident is permitted based on matching severity
+     */
+    severityIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface IncidentPermissionSetResourceSeverityParams {
+    /**
+     * Whether permissions are enabled for incident without severity. Value must be one of true or false
+     */
+    appliesToUnassigned?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether permissions are enabled when creating incident. Value must be one of true or false
+     */
+    createEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether permissions are enabled for any severity incident. Value must be one of true or false
+     */
+    fullyEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Severity ids that determine if an incident is permitted based on matching severity
+     */
+    severityIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
 export interface IncidentTypeProperty {
     /**
      * Catalog property ID
@@ -1508,6 +1546,10 @@ export interface WorkflowAlertTriggerParams {
      */
     alertConditionSource?: pulumi.Input<string | undefined>;
     /**
+     * Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     */
+    alertConditionSourceId?: pulumi.Input<string | undefined>;
+    /**
      * Value must be one of true or false
      */
     alertConditionSourceUseRegexp?: pulumi.Input<boolean | undefined>;
@@ -1531,6 +1573,10 @@ export interface WorkflowAlertTriggerParams {
      * You can use jsonpath syntax. eg: $.incident.teams[*]
      */
     alertQueryPayload?: pulumi.Input<string | undefined>;
+    /**
+     * IDs of the alert sources the alert must come from. Use alertSources to match on source type instead.
+     */
+    alertSourceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     alertSources?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     alertStatuses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     alertUrgencyIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -1695,7 +1741,9 @@ export interface WorkflowIncidentTriggerParams {
     incidentKinds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     incidentLabels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     * Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     *
+     * @deprecated Use incidentConditionCause instead
      */
     incidentPostMortemConditionCause?: pulumi.Input<string | undefined>;
     /**
@@ -1835,7 +1883,9 @@ export interface WorkflowPostMortemTriggerParams {
      */
     incidentPostMortemCondition?: pulumi.Input<string | undefined>;
     /**
-     * [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     * Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     *
+     * @deprecated Use incidentConditionCause instead
      */
     incidentPostMortemConditionCause?: pulumi.Input<string | undefined>;
     /**
@@ -3381,6 +3431,14 @@ export interface WorkflowTaskCreateNotionPageTaskParams {
      * Custom page content with liquid templating support. When provided, only this content will be rendered (no default sections)
      */
     content?: pulumi.Input<string | undefined>;
+    /**
+     * Include follow-up items in the page. Defaults to true. Value must be one of true or false
+     */
+    includeFollowUps?: pulumi.Input<boolean | undefined>;
+    /**
+     * Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+     */
+    includeTimeline?: pulumi.Input<boolean | undefined>;
     /**
      * Value must be one of true or false
      */
@@ -5780,6 +5838,14 @@ export interface WorkflowTaskUpdateNotionPageTaskParams {
      * The Notion page ID
      */
     fileId: pulumi.Input<string>;
+    /**
+     * Include follow-up items in the page. Defaults to true. Value must be one of true or false
+     */
+    includeFollowUps?: pulumi.Input<boolean | undefined>;
+    /**
+     * Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+     */
+    includeTimeline?: pulumi.Input<boolean | undefined>;
     /**
      * Retrospective template to use when creating page task, if desired
      */

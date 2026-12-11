@@ -70,6 +70,10 @@ export class IncidentRoleTask extends pulumi.CustomResource {
     declare public readonly description: pulumi.Output<string>;
     declare public readonly incidentRoleId: pulumi.Output<string>;
     /**
+     * Position of the incident task
+     */
+    declare public readonly position: pulumi.Output<number>;
+    /**
      * The priority of the incident task. Value must be one of `high`, `medium`, `low`.
      */
     declare public readonly priority: pulumi.Output<string | undefined>;
@@ -93,6 +97,7 @@ export class IncidentRoleTask extends pulumi.CustomResource {
             const state = argsOrState as IncidentRoleTaskState | undefined;
             resourceInputs["description"] = state?.description;
             resourceInputs["incidentRoleId"] = state?.incidentRoleId;
+            resourceInputs["position"] = state?.position;
             resourceInputs["priority"] = state?.priority;
             resourceInputs["task"] = state?.task;
         } else {
@@ -105,6 +110,7 @@ export class IncidentRoleTask extends pulumi.CustomResource {
             }
             resourceInputs["description"] = args?.description;
             resourceInputs["incidentRoleId"] = args?.incidentRoleId;
+            resourceInputs["position"] = args?.position;
             resourceInputs["priority"] = args?.priority;
             resourceInputs["task"] = args?.task;
         }
@@ -122,6 +128,10 @@ export interface IncidentRoleTaskState {
      */
     description?: pulumi.Input<string | undefined>;
     incidentRoleId?: pulumi.Input<string | undefined>;
+    /**
+     * Position of the incident task
+     */
+    position?: pulumi.Input<number | undefined>;
     /**
      * The priority of the incident task. Value must be one of `high`, `medium`, `low`.
      */
@@ -141,6 +151,10 @@ export interface IncidentRoleTaskArgs {
      */
     description?: pulumi.Input<string | undefined>;
     incidentRoleId: pulumi.Input<string>;
+    /**
+     * Position of the incident task
+     */
+    position?: pulumi.Input<number | undefined>;
     /**
      * The priority of the incident task. Value must be one of `high`, `medium`, `low`.
      */

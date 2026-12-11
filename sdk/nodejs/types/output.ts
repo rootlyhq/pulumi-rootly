@@ -1317,6 +1317,44 @@ export interface GetUsersUser {
     roleId: string;
 }
 
+export interface IncidentPermissionSetBooleanSeverityParams {
+    /**
+     * Whether permissions are enabled for incident without severity. Value must be one of true or false
+     */
+    appliesToUnassigned?: boolean;
+    /**
+     * Whether permissions are enabled when creating incident. Value must be one of true or false
+     */
+    createEnabled?: boolean;
+    /**
+     * Whether permissions are enabled for any severity incident. Value must be one of true or false
+     */
+    fullyEnabled?: boolean;
+    /**
+     * Severity ids that determine if an incident is permitted based on matching severity
+     */
+    severityIds?: string[];
+}
+
+export interface IncidentPermissionSetResourceSeverityParams {
+    /**
+     * Whether permissions are enabled for incident without severity. Value must be one of true or false
+     */
+    appliesToUnassigned?: boolean;
+    /**
+     * Whether permissions are enabled when creating incident. Value must be one of true or false
+     */
+    createEnabled?: boolean;
+    /**
+     * Whether permissions are enabled for any severity incident. Value must be one of true or false
+     */
+    fullyEnabled?: boolean;
+    /**
+     * Severity ids that determine if an incident is permitted based on matching severity
+     */
+    severityIds?: string[];
+}
+
 export interface IncidentTypeProperty {
     /**
      * Catalog property ID
@@ -1851,6 +1889,10 @@ export interface WorkflowAlertTriggerParams {
      */
     alertConditionSource?: string;
     /**
+     * Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     */
+    alertConditionSourceId?: string;
+    /**
      * Value must be one of true or false
      */
     alertConditionSourceUseRegexp: boolean;
@@ -1874,6 +1916,10 @@ export interface WorkflowAlertTriggerParams {
      * You can use jsonpath syntax. eg: $.incident.teams[*]
      */
     alertQueryPayload: string;
+    /**
+     * IDs of the alert sources the alert must come from. Use alertSources to match on source type instead.
+     */
+    alertSourceIds: string[];
     alertSources: string[];
     alertStatuses: string[];
     alertUrgencyIds: string[];
@@ -2038,9 +2084,11 @@ export interface WorkflowIncidentTriggerParams {
     incidentKinds: string[];
     incidentLabels: string[];
     /**
-     * [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     * Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     *
+     * @deprecated Use incidentConditionCause instead
      */
-    incidentPostMortemConditionCause?: string;
+    incidentPostMortemConditionCause: string;
     /**
      * Value must be one of `inTriage`, `started`, `detected`, `acknowledged`, `mitigated`, `resolved`, `closed`, `cancelled`, `scheduled`, `inProgress`, `completed`.
      */
@@ -2178,9 +2226,11 @@ export interface WorkflowPostMortemTriggerParams {
      */
     incidentPostMortemCondition?: string;
     /**
-     * [DEPRECATED] Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     * Use incident*condition*cause instead. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     *
+     * @deprecated Use incidentConditionCause instead
      */
-    incidentPostMortemConditionCause?: string;
+    incidentPostMortemConditionCause: string;
     /**
      * Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
      */
@@ -3724,6 +3774,14 @@ export interface WorkflowTaskCreateNotionPageTaskParams {
      * Custom page content with liquid templating support. When provided, only this content will be rendered (no default sections)
      */
     content?: string;
+    /**
+     * Include follow-up items in the page. Defaults to true. Value must be one of true or false
+     */
+    includeFollowUps?: boolean;
+    /**
+     * Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+     */
+    includeTimeline?: boolean;
     /**
      * Value must be one of true or false
      */
@@ -6123,6 +6181,14 @@ export interface WorkflowTaskUpdateNotionPageTaskParams {
      * The Notion page ID
      */
     fileId: string;
+    /**
+     * Include follow-up items in the page. Defaults to true. Value must be one of true or false
+     */
+    includeFollowUps?: boolean;
+    /**
+     * Include the incident timeline in the page. Defaults to true. Value must be one of true or false
+     */
+    includeTimeline?: boolean;
     /**
      * Retrospective template to use when creating page task, if desired
      */
