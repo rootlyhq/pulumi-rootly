@@ -58,7 +58,7 @@ jobs:
     - name: Install Node.js
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
-        node-version: '24.22.3'
+        node-version: '24.24.0'
     - name: Build Node.js SDK
       run: |
         npm exec --yes --package=yarn@1.22.22 -- yarn --cwd sdk/nodejs install --frozen-lockfile

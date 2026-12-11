@@ -15,7 +15,7 @@ generation changes.
 | Go JOSE dependency minimum | 4.1.6 |
 | .NET Pulumi dependency baseline | 3.113.2 |
 | Go | 1.27.4 |
-| Node.js | 24.22.3 |
+| Node.js | 24.24.0 |
 | TypeScript / Node.js types | 7.0.2 / 24.13.4 |
 | Python / .NET SDK | 3.14.7 / 10.0.400 |
 | Yarn Classic | 1.22.22 |
