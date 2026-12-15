@@ -82,7 +82,7 @@ export class AlertsSource extends pulumi.CustomResource {
      */
     declare public readonly alertSourceFieldsAttributes: pulumi.Output<outputs.AlertsSourceAlertSourceFieldsAttribute[]>;
     /**
-     * List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload
+     * List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source
      */
     declare public readonly alertSourceUrgencyRulesAttributes: pulumi.Output<outputs.AlertsSourceAlertSourceUrgencyRulesAttribute[] | undefined>;
     /**
@@ -118,6 +118,10 @@ export class AlertsSource extends pulumi.CustomResource {
      */
     declare public readonly email: pulumi.Output<string>;
     /**
+     * Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
+     */
+    declare public readonly enabled: pulumi.Output<boolean>;
+    /**
      * The name of the alert source
      */
     declare public readonly name: pulumi.Output<string>;
@@ -134,7 +138,7 @@ export class AlertsSource extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly secret: pulumi.Output<string>;
     /**
-     * The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
+     * The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
      */
     declare public readonly sourceType: pulumi.Output<string | undefined>;
     /**
@@ -173,6 +177,7 @@ export class AlertsSource extends pulumi.CustomResource {
             resourceInputs["deduplicationKeyPath"] = state?.deduplicationKeyPath;
             resourceInputs["deduplicationKeyRegexp"] = state?.deduplicationKeyRegexp;
             resourceInputs["email"] = state?.email;
+            resourceInputs["enabled"] = state?.enabled;
             resourceInputs["name"] = state?.name;
             resourceInputs["ownerGroupIds"] = state?.ownerGroupIds;
             resourceInputs["resolutionRuleAttributes"] = state?.resolutionRuleAttributes;
@@ -193,6 +198,7 @@ export class AlertsSource extends pulumi.CustomResource {
             resourceInputs["deduplicationKeyPath"] = args?.deduplicationKeyPath;
             resourceInputs["deduplicationKeyRegexp"] = args?.deduplicationKeyRegexp;
             resourceInputs["email"] = args?.email;
+            resourceInputs["enabled"] = args?.enabled;
             resourceInputs["name"] = args?.name;
             resourceInputs["ownerGroupIds"] = args?.ownerGroupIds;
             resourceInputs["resolutionRuleAttributes"] = args?.resolutionRuleAttributes;
@@ -218,7 +224,7 @@ export interface AlertsSourceState {
      */
     alertSourceFieldsAttributes?: pulumi.Input<pulumi.Input<inputs.AlertsSourceAlertSourceFieldsAttribute>[] | undefined>;
     /**
-     * List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload
+     * List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source
      */
     alertSourceUrgencyRulesAttributes?: pulumi.Input<pulumi.Input<inputs.AlertsSourceAlertSourceUrgencyRulesAttribute>[] | undefined>;
     /**
@@ -254,6 +260,10 @@ export interface AlertsSourceState {
      */
     email?: pulumi.Input<string | undefined>;
     /**
+     * Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
      * The name of the alert source
      */
     name?: pulumi.Input<string | undefined>;
@@ -270,7 +280,7 @@ export interface AlertsSourceState {
      */
     secret?: pulumi.Input<string | undefined>;
     /**
-     * The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
+     * The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**
@@ -296,7 +306,7 @@ export interface AlertsSourceArgs {
      */
     alertSourceFieldsAttributes?: pulumi.Input<pulumi.Input<inputs.AlertsSourceAlertSourceFieldsAttribute>[] | undefined>;
     /**
-     * List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload
+     * List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source
      */
     alertSourceUrgencyRulesAttributes?: pulumi.Input<pulumi.Input<inputs.AlertsSourceAlertSourceUrgencyRulesAttribute>[] | undefined>;
     /**
@@ -332,6 +342,10 @@ export interface AlertsSourceArgs {
      */
     email?: pulumi.Input<string | undefined>;
     /**
+     * Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
+     */
+    enabled?: pulumi.Input<boolean | undefined>;
+    /**
      * The name of the alert source
      */
     name?: pulumi.Input<string | undefined>;
@@ -344,7 +358,7 @@ export interface AlertsSourceArgs {
      */
     resolutionRuleAttributes?: pulumi.Input<inputs.AlertsSourceResolutionRuleAttributes | undefined>;
     /**
-     * The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
+     * The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**

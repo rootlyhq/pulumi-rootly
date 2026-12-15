@@ -5,6 +5,51 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface AiInvestigationRuleCondition {
+    /**
+     * Alert: `summary`, `description`, `urgency`, `source`, `status`, `groupStatus`, `payload` or `alert_field:<UUID>`. Incident: `severity`, `services`, `groups`, `incidentTypes`.
+     */
+    field: pulumi.Input<string>;
+    /**
+     * JSON path into the payload, when `field` is `payload`.
+     */
+    key?: pulumi.Input<string | undefined>;
+    /**
+     * Value must be one of `isOneOf`, `containsOneOf`, `isNotOneOf`.
+     */
+    operator: pulumi.Input<string>;
+    /**
+     * Values to compare against.
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
+export interface AlertConfigurationAlertAcknowledgment {
+    /**
+     * Whether alerts created from a manual page also re-trigger. Changing it is rejected with 422 until the manual page re-trigger opt-out is enabled for the team.
+     */
+    retriggerManualAlerts?: pulumi.Input<boolean | undefined>;
+    /**
+     * Re-trigger an acknowledged alert after the timeout.
+     */
+    timeoutEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Minutes before an acknowledged alert re-triggers. Possible values: `10`, `20`, `30`, `40`, `50`, `60`, `90`, `120`, `180`, `240`, `300`, `360`, `720`, `1440`.
+     */
+    timeoutMinutes?: pulumi.Input<number | undefined>;
+}
+
+export interface AlertConfigurationDefaultUserNotificationSettings {
+    /**
+     * Channels enabled on a newly created user's audible notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+     */
+    audibleContactTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Channels enabled on a newly created user's quiet notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+     */
+    quietContactTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
 export interface AlertGroupAttribute {
     /**
      * The JSON path to the value to group by.
@@ -71,6 +116,10 @@ export interface AlertGroupTarget {
 }
 
 export interface AlertRouteRule {
+    /**
+     * The alert sources this rule applies to. Each must be one of the route's `alertsSourceIds`. Leave empty to apply the rule to every source on the route. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization.
+     */
+    alertsSourceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Must be specified if `fallbackRule` is `false`.
      */
@@ -144,7 +193,15 @@ export interface AlertRouteRuleDestination {
      */
     catalogType?: pulumi.Input<string | undefined>;
     /**
-     * Dynamic destinations only. How an alert value is matched to a catalog entity property.
+     * Dynamic destinations only. The ID of the fallback destination. Set together with `fallbackTargetType`.
+     */
+    fallbackTargetId?: pulumi.Input<string | undefined>;
+    /**
+     * Dynamic destinations only. The type of the destination paged when no catalog entity matches, more than one matches, or the lookup fails. Set together with `fallbackTargetId`. Only available when dynamic alert routing is enabled for the organization. Value must be one of `Service`, `Group`, `Functionality`, `EscalationPolicy`, `CatalogEntity`.
+     */
+    fallbackTargetType?: pulumi.Input<string | undefined>;
+    /**
+     * Dynamic destinations only. How an alert value is matched to a catalog entity property. A second match key narrows the match to entities that match both. A second match key is only available when dynamic alert routing is enabled for the organization.
      */
     matchKeys?: pulumi.Input<inputs.AlertRouteRuleDestinationMatchKeys | undefined>;
     /**
@@ -159,6 +216,14 @@ export interface AlertRouteRuleDestination {
 
 export interface AlertRouteRuleDestinationMatchKeys {
     /**
+     * Whether letter case is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+     */
+    ignoreCase?: pulumi.Input<boolean | undefined>;
+    /**
+     * Whether whitespace is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+     */
+    ignoreWhitespace?: pulumi.Input<boolean | undefined>;
+    /**
      * The catalog property to match: `builtin:<name>` (for example `builtin:name` or `builtin:external_id`) or the ID of a text catalog field.
      */
     propertyRef: pulumi.Input<string>;
@@ -170,6 +235,14 @@ export interface AlertRouteRuleDestinationMatchKeys {
      * A JSONPath into the payload for `payload`, an alert attribute name for `attribute`, or an alert field ID for `alertField`.
      */
     sourceRef: pulumi.Input<string>;
+    /**
+     * Text removed from the start of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+     */
+    stripPrefix?: pulumi.Input<string | undefined>;
+    /**
+     * Text removed from the end of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+     */
+    stripSuffix?: pulumi.Input<string | undefined>;
 }
 
 export interface AlertRoutingRuleCondition {
@@ -1349,7 +1422,7 @@ export interface TeamSlackChannel {
      */
     id?: pulumi.Input<string | undefined>;
     /**
-     * Slack channel name
+     * Slack channel name. Rootly looks it up from `id`, so any configured value is ignored. It will become read-only in the next major version.
      */
     name?: pulumi.Input<string | undefined>;
 }
@@ -1518,6 +1591,17 @@ export interface WorkflowActionItemTriggerParams {
      * Actions that trigger the workflow. One of custom*fields.\n\n.updated, incident*updated, action*item*created, action*item*updated, assigned*user*updated, summary*updated, description*updated, status*updated, priority*updated, due*date*updated, teams*updated, slack*command
      */
     triggers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+}
+
+export interface WorkflowAlertFailureNotificationChannel {
+    /**
+     * Slack channel ID. Liquid is allowed, for example `{{ incident.slack_channel_id }}` for the incident channel.
+     */
+    id: pulumi.Input<string>;
+    /**
+     * Slack channel name
+     */
+    name: pulumi.Input<string>;
 }
 
 export interface WorkflowAlertTriggerParams {

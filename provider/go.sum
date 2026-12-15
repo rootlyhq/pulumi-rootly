@@ -3917,8 +3917,8 @@ github.com/rogpeppe/go-internal v1.16.0 h1:O9DK+vNMDVGLr2BeZqmpLeMjiMNkuXfcqntWb
 github.com/rogpeppe/go-internal v1.16.0/go.mod h1:DrUVZyrJU+txYW5/1kwtXQSMFio52ZOxX7yM1VHvnxs=
 github.com/rootlyhq/jsonapi v0.0.0-20261110164532-3d063a1dd5aa h1:E0M+T4PzWa/+rGMl1IyxjGvrDoof8SsHsEbxYxbIhMk=
 github.com/rootlyhq/jsonapi v0.0.0-20261110164532-3d063a1dd5aa/go.mod h1:6POKQlTzvX4WpvKcf8UeC1Fa3eJFRjfBbxAk/KiFjrc=
-github.com/rootlyhq/terraform-provider-rootly/v5 v5.28.0 h1:DBX76zhB1F+vHRXe7A1Wfrvx/fnMyGxhuPj+ORSqsI8=
-github.com/rootlyhq/terraform-provider-rootly/v5 v5.28.0/go.mod h1:DPe/qdmKa0ZgmX/t+NrvOFHKd3Nep4ha7z08XYqeuXs=
+github.com/rootlyhq/terraform-provider-rootly/v5 v5.30.0 h1:FDuoOS7SR2raamyDLh7lz2xnfBu/KbSCNWev5tyVN+A=
+github.com/rootlyhq/terraform-provider-rootly/v5 v5.30.0/go.mod h1:z4euUJYz6FwbQSEzgM1K60N9Lq8XG0eYLfIJ8BAZ1TY=
 github.com/rs/xid v1.2.1/go.mod h1:+uKXf+4Djp6Md1KODXJxgGQPKngRmWyn10oCKFzNHOQ=
 github.com/rs/zerolog v1.21.0/go.mod h1:ZPhntP/xmq1nnND05hhpAh2QMhSsA4UN3MGZ6O2J3hM=
 github.com/russross/blackfriday/v2 v2.0.1/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=

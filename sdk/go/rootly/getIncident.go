@@ -12,9 +12,9 @@ import (
 )
 
 // ## Example Usage
-func GetIncident(ctx *pulumi.Context, args *GetIncidentArgs, opts ...pulumi.InvokeOption) (*GetIncidentResult, error) {
+func LookupIncident(ctx *pulumi.Context, args *LookupIncidentArgs, opts ...pulumi.InvokeOption) (*LookupIncidentResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
-	var rv GetIncidentResult
+	var rv LookupIncidentResult
 	err := ctx.Invoke("rootly:index/getIncident:getIncident", args, &rv, opts...)
 	if err != nil {
 		return nil, err
@@ -23,7 +23,7 @@ func GetIncident(ctx *pulumi.Context, args *GetIncidentArgs, opts ...pulumi.Invo
 }
 
 // A collection of arguments for invoking getIncident.
-type GetIncidentArgs struct {
+type LookupIncidentArgs struct {
 	// Filter by date range using 'lt' and 'gt'.
 	AcknowledgedAt map[string]string `pulumi:"acknowledgedAt"`
 	// Filter by date range using 'lt' and 'gt'.
@@ -54,7 +54,7 @@ type GetIncidentArgs struct {
 }
 
 // A collection of values returned by getIncident.
-type GetIncidentResult struct {
+type LookupIncidentResult struct {
 	// Filter by date range using 'lt' and 'gt'.
 	AcknowledgedAt map[string]string `pulumi:"acknowledgedAt"`
 	// Filter by date range using 'lt' and 'gt'.
@@ -86,13 +86,13 @@ type GetIncidentResult struct {
 	User      string            `pulumi:"user"`
 }
 
-func GetIncidentOutput(ctx *pulumi.Context, args GetIncidentOutputArgs, opts ...pulumi.InvokeOption) GetIncidentResultOutput {
+func LookupIncidentOutput(ctx *pulumi.Context, args LookupIncidentOutputArgs, opts ...pulumi.InvokeOption) LookupIncidentResultOutput {
 	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-	return ctx.InvokeOutput("rootly:index/getIncident:getIncident", args, GetIncidentResultOutput{}, options).(GetIncidentResultOutput)
+	return ctx.InvokeOutput("rootly:index/getIncident:getIncident", args, LookupIncidentResultOutput{}, options).(LookupIncidentResultOutput)
 }
 
 // A collection of arguments for invoking getIncident.
-type GetIncidentOutputArgs struct {
+type LookupIncidentOutputArgs struct {
 	// Filter by date range using 'lt' and 'gt'.
 	AcknowledgedAt pulumi.StringMapInput `pulumi:"acknowledgedAt"`
 	// Filter by date range using 'lt' and 'gt'.
@@ -122,111 +122,111 @@ type GetIncidentOutputArgs struct {
 	User      pulumi.StringPtrInput `pulumi:"user"`
 }
 
-func (GetIncidentOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetIncidentArgs)(nil)).Elem()
+func (LookupIncidentOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupIncidentArgs)(nil)).Elem()
 }
 
 // A collection of values returned by getIncident.
-type GetIncidentResultOutput struct{ *pulumi.OutputState }
+type LookupIncidentResultOutput struct{ *pulumi.OutputState }
 
-func (GetIncidentResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetIncidentResult)(nil)).Elem()
+func (LookupIncidentResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupIncidentResult)(nil)).Elem()
 }
 
-func (o GetIncidentResultOutput) ToGetIncidentResultOutput() GetIncidentResultOutput {
+func (o LookupIncidentResultOutput) ToLookupIncidentResultOutput() LookupIncidentResultOutput {
 	return o
 }
 
-func (o GetIncidentResultOutput) ToGetIncidentResultOutputWithContext(ctx context.Context) GetIncidentResultOutput {
+func (o LookupIncidentResultOutput) ToLookupIncidentResultOutputWithContext(ctx context.Context) LookupIncidentResultOutput {
 	return o
 }
 
 // Filter by date range using 'lt' and 'gt'.
-func (o GetIncidentResultOutput) AcknowledgedAt() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetIncidentResult) map[string]string { return v.AcknowledgedAt }).(pulumi.StringMapOutput)
+func (o LookupIncidentResultOutput) AcknowledgedAt() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupIncidentResult) map[string]string { return v.AcknowledgedAt }).(pulumi.StringMapOutput)
 }
 
 // Filter by date range using 'lt' and 'gt'.
-func (o GetIncidentResultOutput) ClosedAt() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetIncidentResult) map[string]string { return v.ClosedAt }).(pulumi.StringMapOutput)
+func (o LookupIncidentResultOutput) ClosedAt() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupIncidentResult) map[string]string { return v.ClosedAt }).(pulumi.StringMapOutput)
 }
 
 // Filter by date range using 'lt' and 'gt'.
-func (o GetIncidentResultOutput) CreatedAt() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetIncidentResult) map[string]string { return v.CreatedAt }).(pulumi.StringMapOutput)
+func (o LookupIncidentResultOutput) CreatedAt() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupIncidentResult) map[string]string { return v.CreatedAt }).(pulumi.StringMapOutput)
 }
 
 // Filter by date range using 'lt' and 'gt'.
-func (o GetIncidentResultOutput) DetectedAt() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetIncidentResult) map[string]string { return v.DetectedAt }).(pulumi.StringMapOutput)
+func (o LookupIncidentResultOutput) DetectedAt() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupIncidentResult) map[string]string { return v.DetectedAt }).(pulumi.StringMapOutput)
 }
 
-func (o GetIncidentResultOutput) Environments() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentResult) string { return v.Environments }).(pulumi.StringOutput)
+func (o LookupIncidentResultOutput) Environments() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIncidentResult) string { return v.Environments }).(pulumi.StringOutput)
 }
 
-func (o GetIncidentResultOutput) Functionalities() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentResult) string { return v.Functionalities }).(pulumi.StringOutput)
+func (o LookupIncidentResultOutput) Functionalities() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIncidentResult) string { return v.Functionalities }).(pulumi.StringOutput)
 }
 
 // The ID of this resource.
-func (o GetIncidentResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentResult) string { return v.Id }).(pulumi.StringOutput)
+func (o LookupIncidentResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIncidentResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
 // Filter by date range using 'lt' and 'gt'.
-func (o GetIncidentResultOutput) InTriageAt() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetIncidentResult) map[string]string { return v.InTriageAt }).(pulumi.StringMapOutput)
+func (o LookupIncidentResultOutput) InTriageAt() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupIncidentResult) map[string]string { return v.InTriageAt }).(pulumi.StringMapOutput)
 }
 
-func (o GetIncidentResultOutput) Kind() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentResult) string { return v.Kind }).(pulumi.StringOutput)
+func (o LookupIncidentResultOutput) Kind() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIncidentResult) string { return v.Kind }).(pulumi.StringOutput)
 }
 
-func (o GetIncidentResultOutput) Labels() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentResult) string { return v.Labels }).(pulumi.StringOutput)
-}
-
-// Filter by date range using 'lt' and 'gt'.
-func (o GetIncidentResultOutput) MitigatedAt() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetIncidentResult) map[string]string { return v.MitigatedAt }).(pulumi.StringMapOutput)
-}
-
-func (o GetIncidentResultOutput) Private() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetIncidentResult) bool { return v.Private }).(pulumi.BoolOutput)
+func (o LookupIncidentResultOutput) Labels() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIncidentResult) string { return v.Labels }).(pulumi.StringOutput)
 }
 
 // Filter by date range using 'lt' and 'gt'.
-func (o GetIncidentResultOutput) ResolvedAt() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetIncidentResult) map[string]string { return v.ResolvedAt }).(pulumi.StringMapOutput)
+func (o LookupIncidentResultOutput) MitigatedAt() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupIncidentResult) map[string]string { return v.MitigatedAt }).(pulumi.StringMapOutput)
 }
 
-func (o GetIncidentResultOutput) Services() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentResult) string { return v.Services }).(pulumi.StringOutput)
-}
-
-func (o GetIncidentResultOutput) Severity() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentResult) string { return v.Severity }).(pulumi.StringOutput)
+func (o LookupIncidentResultOutput) Private() pulumi.BoolOutput {
+	return o.ApplyT(func(v LookupIncidentResult) bool { return v.Private }).(pulumi.BoolOutput)
 }
 
 // Filter by date range using 'lt' and 'gt'.
-func (o GetIncidentResultOutput) StartedAt() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetIncidentResult) map[string]string { return v.StartedAt }).(pulumi.StringMapOutput)
+func (o LookupIncidentResultOutput) ResolvedAt() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupIncidentResult) map[string]string { return v.ResolvedAt }).(pulumi.StringMapOutput)
 }
 
-func (o GetIncidentResultOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentResult) string { return v.Status }).(pulumi.StringOutput)
+func (o LookupIncidentResultOutput) Services() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIncidentResult) string { return v.Services }).(pulumi.StringOutput)
+}
+
+func (o LookupIncidentResultOutput) Severity() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIncidentResult) string { return v.Severity }).(pulumi.StringOutput)
 }
 
 // Filter by date range using 'lt' and 'gt'.
-func (o GetIncidentResultOutput) UpdatedAt() pulumi.StringMapOutput {
-	return o.ApplyT(func(v GetIncidentResult) map[string]string { return v.UpdatedAt }).(pulumi.StringMapOutput)
+func (o LookupIncidentResultOutput) StartedAt() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupIncidentResult) map[string]string { return v.StartedAt }).(pulumi.StringMapOutput)
 }
 
-func (o GetIncidentResultOutput) User() pulumi.StringOutput {
-	return o.ApplyT(func(v GetIncidentResult) string { return v.User }).(pulumi.StringOutput)
+func (o LookupIncidentResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIncidentResult) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Filter by date range using 'lt' and 'gt'.
+func (o LookupIncidentResultOutput) UpdatedAt() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupIncidentResult) map[string]string { return v.UpdatedAt }).(pulumi.StringMapOutput)
+}
+
+func (o LookupIncidentResultOutput) User() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupIncidentResult) string { return v.User }).(pulumi.StringOutput)
 }
 
 func init() {
-	pulumi.RegisterOutputType(GetIncidentResultOutput{})
+	pulumi.RegisterOutputType(LookupIncidentResultOutput{})
 }

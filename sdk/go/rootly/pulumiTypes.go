@@ -13,6 +13,461 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type AiInvestigationRuleCondition struct {
+	// Alert: `summary`, `description`, `urgency`, `source`, `status`, `groupStatus`, `payload` or `alert_field:<UUID>`. Incident: `severity`, `services`, `groups`, `incidentTypes`.
+	Field string `pulumi:"field"`
+	// JSON path into the payload, when `field` is `payload`.
+	Key *string `pulumi:"key"`
+	// Value must be one of `isOneOf`, `containsOneOf`, `isNotOneOf`.
+	Operator string `pulumi:"operator"`
+	// Values to compare against.
+	Values []string `pulumi:"values"`
+}
+
+// AiInvestigationRuleConditionInput is an input type that accepts AiInvestigationRuleConditionArgs and AiInvestigationRuleConditionOutput values.
+// You can construct a concrete instance of `AiInvestigationRuleConditionInput` via:
+//
+//	AiInvestigationRuleConditionArgs{...}
+type AiInvestigationRuleConditionInput interface {
+	pulumi.Input
+
+	ToAiInvestigationRuleConditionOutput() AiInvestigationRuleConditionOutput
+	ToAiInvestigationRuleConditionOutputWithContext(context.Context) AiInvestigationRuleConditionOutput
+}
+
+type AiInvestigationRuleConditionArgs struct {
+	// Alert: `summary`, `description`, `urgency`, `source`, `status`, `groupStatus`, `payload` or `alert_field:<UUID>`. Incident: `severity`, `services`, `groups`, `incidentTypes`.
+	Field pulumi.StringInput `pulumi:"field"`
+	// JSON path into the payload, when `field` is `payload`.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Value must be one of `isOneOf`, `containsOneOf`, `isNotOneOf`.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// Values to compare against.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (AiInvestigationRuleConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AiInvestigationRuleCondition)(nil)).Elem()
+}
+
+func (i AiInvestigationRuleConditionArgs) ToAiInvestigationRuleConditionOutput() AiInvestigationRuleConditionOutput {
+	return i.ToAiInvestigationRuleConditionOutputWithContext(context.Background())
+}
+
+func (i AiInvestigationRuleConditionArgs) ToAiInvestigationRuleConditionOutputWithContext(ctx context.Context) AiInvestigationRuleConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AiInvestigationRuleConditionOutput)
+}
+
+// AiInvestigationRuleConditionArrayInput is an input type that accepts AiInvestigationRuleConditionArray and AiInvestigationRuleConditionArrayOutput values.
+// You can construct a concrete instance of `AiInvestigationRuleConditionArrayInput` via:
+//
+//	AiInvestigationRuleConditionArray{ AiInvestigationRuleConditionArgs{...} }
+type AiInvestigationRuleConditionArrayInput interface {
+	pulumi.Input
+
+	ToAiInvestigationRuleConditionArrayOutput() AiInvestigationRuleConditionArrayOutput
+	ToAiInvestigationRuleConditionArrayOutputWithContext(context.Context) AiInvestigationRuleConditionArrayOutput
+}
+
+type AiInvestigationRuleConditionArray []AiInvestigationRuleConditionInput
+
+func (AiInvestigationRuleConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AiInvestigationRuleCondition)(nil)).Elem()
+}
+
+func (i AiInvestigationRuleConditionArray) ToAiInvestigationRuleConditionArrayOutput() AiInvestigationRuleConditionArrayOutput {
+	return i.ToAiInvestigationRuleConditionArrayOutputWithContext(context.Background())
+}
+
+func (i AiInvestigationRuleConditionArray) ToAiInvestigationRuleConditionArrayOutputWithContext(ctx context.Context) AiInvestigationRuleConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AiInvestigationRuleConditionArrayOutput)
+}
+
+type AiInvestigationRuleConditionOutput struct{ *pulumi.OutputState }
+
+func (AiInvestigationRuleConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AiInvestigationRuleCondition)(nil)).Elem()
+}
+
+func (o AiInvestigationRuleConditionOutput) ToAiInvestigationRuleConditionOutput() AiInvestigationRuleConditionOutput {
+	return o
+}
+
+func (o AiInvestigationRuleConditionOutput) ToAiInvestigationRuleConditionOutputWithContext(ctx context.Context) AiInvestigationRuleConditionOutput {
+	return o
+}
+
+// Alert: `summary`, `description`, `urgency`, `source`, `status`, `groupStatus`, `payload` or `alert_field:<UUID>`. Incident: `severity`, `services`, `groups`, `incidentTypes`.
+func (o AiInvestigationRuleConditionOutput) Field() pulumi.StringOutput {
+	return o.ApplyT(func(v AiInvestigationRuleCondition) string { return v.Field }).(pulumi.StringOutput)
+}
+
+// JSON path into the payload, when `field` is `payload`.
+func (o AiInvestigationRuleConditionOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AiInvestigationRuleCondition) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Value must be one of `isOneOf`, `containsOneOf`, `isNotOneOf`.
+func (o AiInvestigationRuleConditionOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v AiInvestigationRuleCondition) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// Values to compare against.
+func (o AiInvestigationRuleConditionOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AiInvestigationRuleCondition) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type AiInvestigationRuleConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (AiInvestigationRuleConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AiInvestigationRuleCondition)(nil)).Elem()
+}
+
+func (o AiInvestigationRuleConditionArrayOutput) ToAiInvestigationRuleConditionArrayOutput() AiInvestigationRuleConditionArrayOutput {
+	return o
+}
+
+func (o AiInvestigationRuleConditionArrayOutput) ToAiInvestigationRuleConditionArrayOutputWithContext(ctx context.Context) AiInvestigationRuleConditionArrayOutput {
+	return o
+}
+
+func (o AiInvestigationRuleConditionArrayOutput) Index(i pulumi.IntInput) AiInvestigationRuleConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AiInvestigationRuleCondition {
+		return vs[0].([]AiInvestigationRuleCondition)[vs[1].(int)]
+	}).(AiInvestigationRuleConditionOutput)
+}
+
+type AlertConfigurationAlertAcknowledgment struct {
+	// Whether alerts created from a manual page also re-trigger. Changing it is rejected with 422 until the manual page re-trigger opt-out is enabled for the team.
+	RetriggerManualAlerts *bool `pulumi:"retriggerManualAlerts"`
+	// Re-trigger an acknowledged alert after the timeout.
+	TimeoutEnabled *bool `pulumi:"timeoutEnabled"`
+	// Minutes before an acknowledged alert re-triggers. Possible values: `10`, `20`, `30`, `40`, `50`, `60`, `90`, `120`, `180`, `240`, `300`, `360`, `720`, `1440`.
+	TimeoutMinutes *int `pulumi:"timeoutMinutes"`
+}
+
+// AlertConfigurationAlertAcknowledgmentInput is an input type that accepts AlertConfigurationAlertAcknowledgmentArgs and AlertConfigurationAlertAcknowledgmentOutput values.
+// You can construct a concrete instance of `AlertConfigurationAlertAcknowledgmentInput` via:
+//
+//	AlertConfigurationAlertAcknowledgmentArgs{...}
+type AlertConfigurationAlertAcknowledgmentInput interface {
+	pulumi.Input
+
+	ToAlertConfigurationAlertAcknowledgmentOutput() AlertConfigurationAlertAcknowledgmentOutput
+	ToAlertConfigurationAlertAcknowledgmentOutputWithContext(context.Context) AlertConfigurationAlertAcknowledgmentOutput
+}
+
+type AlertConfigurationAlertAcknowledgmentArgs struct {
+	// Whether alerts created from a manual page also re-trigger. Changing it is rejected with 422 until the manual page re-trigger opt-out is enabled for the team.
+	RetriggerManualAlerts pulumi.BoolPtrInput `pulumi:"retriggerManualAlerts"`
+	// Re-trigger an acknowledged alert after the timeout.
+	TimeoutEnabled pulumi.BoolPtrInput `pulumi:"timeoutEnabled"`
+	// Minutes before an acknowledged alert re-triggers. Possible values: `10`, `20`, `30`, `40`, `50`, `60`, `90`, `120`, `180`, `240`, `300`, `360`, `720`, `1440`.
+	TimeoutMinutes pulumi.IntPtrInput `pulumi:"timeoutMinutes"`
+}
+
+func (AlertConfigurationAlertAcknowledgmentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertConfigurationAlertAcknowledgment)(nil)).Elem()
+}
+
+func (i AlertConfigurationAlertAcknowledgmentArgs) ToAlertConfigurationAlertAcknowledgmentOutput() AlertConfigurationAlertAcknowledgmentOutput {
+	return i.ToAlertConfigurationAlertAcknowledgmentOutputWithContext(context.Background())
+}
+
+func (i AlertConfigurationAlertAcknowledgmentArgs) ToAlertConfigurationAlertAcknowledgmentOutputWithContext(ctx context.Context) AlertConfigurationAlertAcknowledgmentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConfigurationAlertAcknowledgmentOutput)
+}
+
+func (i AlertConfigurationAlertAcknowledgmentArgs) ToAlertConfigurationAlertAcknowledgmentPtrOutput() AlertConfigurationAlertAcknowledgmentPtrOutput {
+	return i.ToAlertConfigurationAlertAcknowledgmentPtrOutputWithContext(context.Background())
+}
+
+func (i AlertConfigurationAlertAcknowledgmentArgs) ToAlertConfigurationAlertAcknowledgmentPtrOutputWithContext(ctx context.Context) AlertConfigurationAlertAcknowledgmentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConfigurationAlertAcknowledgmentOutput).ToAlertConfigurationAlertAcknowledgmentPtrOutputWithContext(ctx)
+}
+
+// AlertConfigurationAlertAcknowledgmentPtrInput is an input type that accepts AlertConfigurationAlertAcknowledgmentArgs, AlertConfigurationAlertAcknowledgmentPtr and AlertConfigurationAlertAcknowledgmentPtrOutput values.
+// You can construct a concrete instance of `AlertConfigurationAlertAcknowledgmentPtrInput` via:
+//
+//	        AlertConfigurationAlertAcknowledgmentArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertConfigurationAlertAcknowledgmentPtrInput interface {
+	pulumi.Input
+
+	ToAlertConfigurationAlertAcknowledgmentPtrOutput() AlertConfigurationAlertAcknowledgmentPtrOutput
+	ToAlertConfigurationAlertAcknowledgmentPtrOutputWithContext(context.Context) AlertConfigurationAlertAcknowledgmentPtrOutput
+}
+
+type alertConfigurationAlertAcknowledgmentPtrType AlertConfigurationAlertAcknowledgmentArgs
+
+func AlertConfigurationAlertAcknowledgmentPtr(v *AlertConfigurationAlertAcknowledgmentArgs) AlertConfigurationAlertAcknowledgmentPtrInput {
+	return (*alertConfigurationAlertAcknowledgmentPtrType)(v)
+}
+
+func (*alertConfigurationAlertAcknowledgmentPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertConfigurationAlertAcknowledgment)(nil)).Elem()
+}
+
+func (i *alertConfigurationAlertAcknowledgmentPtrType) ToAlertConfigurationAlertAcknowledgmentPtrOutput() AlertConfigurationAlertAcknowledgmentPtrOutput {
+	return i.ToAlertConfigurationAlertAcknowledgmentPtrOutputWithContext(context.Background())
+}
+
+func (i *alertConfigurationAlertAcknowledgmentPtrType) ToAlertConfigurationAlertAcknowledgmentPtrOutputWithContext(ctx context.Context) AlertConfigurationAlertAcknowledgmentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConfigurationAlertAcknowledgmentPtrOutput)
+}
+
+type AlertConfigurationAlertAcknowledgmentOutput struct{ *pulumi.OutputState }
+
+func (AlertConfigurationAlertAcknowledgmentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertConfigurationAlertAcknowledgment)(nil)).Elem()
+}
+
+func (o AlertConfigurationAlertAcknowledgmentOutput) ToAlertConfigurationAlertAcknowledgmentOutput() AlertConfigurationAlertAcknowledgmentOutput {
+	return o
+}
+
+func (o AlertConfigurationAlertAcknowledgmentOutput) ToAlertConfigurationAlertAcknowledgmentOutputWithContext(ctx context.Context) AlertConfigurationAlertAcknowledgmentOutput {
+	return o
+}
+
+func (o AlertConfigurationAlertAcknowledgmentOutput) ToAlertConfigurationAlertAcknowledgmentPtrOutput() AlertConfigurationAlertAcknowledgmentPtrOutput {
+	return o.ToAlertConfigurationAlertAcknowledgmentPtrOutputWithContext(context.Background())
+}
+
+func (o AlertConfigurationAlertAcknowledgmentOutput) ToAlertConfigurationAlertAcknowledgmentPtrOutputWithContext(ctx context.Context) AlertConfigurationAlertAcknowledgmentPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertConfigurationAlertAcknowledgment) *AlertConfigurationAlertAcknowledgment {
+		return &v
+	}).(AlertConfigurationAlertAcknowledgmentPtrOutput)
+}
+
+// Whether alerts created from a manual page also re-trigger. Changing it is rejected with 422 until the manual page re-trigger opt-out is enabled for the team.
+func (o AlertConfigurationAlertAcknowledgmentOutput) RetriggerManualAlerts() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertConfigurationAlertAcknowledgment) *bool { return v.RetriggerManualAlerts }).(pulumi.BoolPtrOutput)
+}
+
+// Re-trigger an acknowledged alert after the timeout.
+func (o AlertConfigurationAlertAcknowledgmentOutput) TimeoutEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertConfigurationAlertAcknowledgment) *bool { return v.TimeoutEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Minutes before an acknowledged alert re-triggers. Possible values: `10`, `20`, `30`, `40`, `50`, `60`, `90`, `120`, `180`, `240`, `300`, `360`, `720`, `1440`.
+func (o AlertConfigurationAlertAcknowledgmentOutput) TimeoutMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertConfigurationAlertAcknowledgment) *int { return v.TimeoutMinutes }).(pulumi.IntPtrOutput)
+}
+
+type AlertConfigurationAlertAcknowledgmentPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertConfigurationAlertAcknowledgmentPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertConfigurationAlertAcknowledgment)(nil)).Elem()
+}
+
+func (o AlertConfigurationAlertAcknowledgmentPtrOutput) ToAlertConfigurationAlertAcknowledgmentPtrOutput() AlertConfigurationAlertAcknowledgmentPtrOutput {
+	return o
+}
+
+func (o AlertConfigurationAlertAcknowledgmentPtrOutput) ToAlertConfigurationAlertAcknowledgmentPtrOutputWithContext(ctx context.Context) AlertConfigurationAlertAcknowledgmentPtrOutput {
+	return o
+}
+
+func (o AlertConfigurationAlertAcknowledgmentPtrOutput) Elem() AlertConfigurationAlertAcknowledgmentOutput {
+	return o.ApplyT(func(v *AlertConfigurationAlertAcknowledgment) AlertConfigurationAlertAcknowledgment {
+		if v != nil {
+			return *v
+		}
+		var ret AlertConfigurationAlertAcknowledgment
+		return ret
+	}).(AlertConfigurationAlertAcknowledgmentOutput)
+}
+
+// Whether alerts created from a manual page also re-trigger. Changing it is rejected with 422 until the manual page re-trigger opt-out is enabled for the team.
+func (o AlertConfigurationAlertAcknowledgmentPtrOutput) RetriggerManualAlerts() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertConfigurationAlertAcknowledgment) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.RetriggerManualAlerts
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Re-trigger an acknowledged alert after the timeout.
+func (o AlertConfigurationAlertAcknowledgmentPtrOutput) TimeoutEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertConfigurationAlertAcknowledgment) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Minutes before an acknowledged alert re-triggers. Possible values: `10`, `20`, `30`, `40`, `50`, `60`, `90`, `120`, `180`, `240`, `300`, `360`, `720`, `1440`.
+func (o AlertConfigurationAlertAcknowledgmentPtrOutput) TimeoutMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertConfigurationAlertAcknowledgment) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutMinutes
+	}).(pulumi.IntPtrOutput)
+}
+
+type AlertConfigurationDefaultUserNotificationSettings struct {
+	// Channels enabled on a newly created user's audible notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+	AudibleContactTypes []string `pulumi:"audibleContactTypes"`
+	// Channels enabled on a newly created user's quiet notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+	QuietContactTypes []string `pulumi:"quietContactTypes"`
+}
+
+// AlertConfigurationDefaultUserNotificationSettingsInput is an input type that accepts AlertConfigurationDefaultUserNotificationSettingsArgs and AlertConfigurationDefaultUserNotificationSettingsOutput values.
+// You can construct a concrete instance of `AlertConfigurationDefaultUserNotificationSettingsInput` via:
+//
+//	AlertConfigurationDefaultUserNotificationSettingsArgs{...}
+type AlertConfigurationDefaultUserNotificationSettingsInput interface {
+	pulumi.Input
+
+	ToAlertConfigurationDefaultUserNotificationSettingsOutput() AlertConfigurationDefaultUserNotificationSettingsOutput
+	ToAlertConfigurationDefaultUserNotificationSettingsOutputWithContext(context.Context) AlertConfigurationDefaultUserNotificationSettingsOutput
+}
+
+type AlertConfigurationDefaultUserNotificationSettingsArgs struct {
+	// Channels enabled on a newly created user's audible notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+	AudibleContactTypes pulumi.StringArrayInput `pulumi:"audibleContactTypes"`
+	// Channels enabled on a newly created user's quiet notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+	QuietContactTypes pulumi.StringArrayInput `pulumi:"quietContactTypes"`
+}
+
+func (AlertConfigurationDefaultUserNotificationSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertConfigurationDefaultUserNotificationSettings)(nil)).Elem()
+}
+
+func (i AlertConfigurationDefaultUserNotificationSettingsArgs) ToAlertConfigurationDefaultUserNotificationSettingsOutput() AlertConfigurationDefaultUserNotificationSettingsOutput {
+	return i.ToAlertConfigurationDefaultUserNotificationSettingsOutputWithContext(context.Background())
+}
+
+func (i AlertConfigurationDefaultUserNotificationSettingsArgs) ToAlertConfigurationDefaultUserNotificationSettingsOutputWithContext(ctx context.Context) AlertConfigurationDefaultUserNotificationSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConfigurationDefaultUserNotificationSettingsOutput)
+}
+
+func (i AlertConfigurationDefaultUserNotificationSettingsArgs) ToAlertConfigurationDefaultUserNotificationSettingsPtrOutput() AlertConfigurationDefaultUserNotificationSettingsPtrOutput {
+	return i.ToAlertConfigurationDefaultUserNotificationSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i AlertConfigurationDefaultUserNotificationSettingsArgs) ToAlertConfigurationDefaultUserNotificationSettingsPtrOutputWithContext(ctx context.Context) AlertConfigurationDefaultUserNotificationSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConfigurationDefaultUserNotificationSettingsOutput).ToAlertConfigurationDefaultUserNotificationSettingsPtrOutputWithContext(ctx)
+}
+
+// AlertConfigurationDefaultUserNotificationSettingsPtrInput is an input type that accepts AlertConfigurationDefaultUserNotificationSettingsArgs, AlertConfigurationDefaultUserNotificationSettingsPtr and AlertConfigurationDefaultUserNotificationSettingsPtrOutput values.
+// You can construct a concrete instance of `AlertConfigurationDefaultUserNotificationSettingsPtrInput` via:
+//
+//	        AlertConfigurationDefaultUserNotificationSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertConfigurationDefaultUserNotificationSettingsPtrInput interface {
+	pulumi.Input
+
+	ToAlertConfigurationDefaultUserNotificationSettingsPtrOutput() AlertConfigurationDefaultUserNotificationSettingsPtrOutput
+	ToAlertConfigurationDefaultUserNotificationSettingsPtrOutputWithContext(context.Context) AlertConfigurationDefaultUserNotificationSettingsPtrOutput
+}
+
+type alertConfigurationDefaultUserNotificationSettingsPtrType AlertConfigurationDefaultUserNotificationSettingsArgs
+
+func AlertConfigurationDefaultUserNotificationSettingsPtr(v *AlertConfigurationDefaultUserNotificationSettingsArgs) AlertConfigurationDefaultUserNotificationSettingsPtrInput {
+	return (*alertConfigurationDefaultUserNotificationSettingsPtrType)(v)
+}
+
+func (*alertConfigurationDefaultUserNotificationSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertConfigurationDefaultUserNotificationSettings)(nil)).Elem()
+}
+
+func (i *alertConfigurationDefaultUserNotificationSettingsPtrType) ToAlertConfigurationDefaultUserNotificationSettingsPtrOutput() AlertConfigurationDefaultUserNotificationSettingsPtrOutput {
+	return i.ToAlertConfigurationDefaultUserNotificationSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *alertConfigurationDefaultUserNotificationSettingsPtrType) ToAlertConfigurationDefaultUserNotificationSettingsPtrOutputWithContext(ctx context.Context) AlertConfigurationDefaultUserNotificationSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConfigurationDefaultUserNotificationSettingsPtrOutput)
+}
+
+type AlertConfigurationDefaultUserNotificationSettingsOutput struct{ *pulumi.OutputState }
+
+func (AlertConfigurationDefaultUserNotificationSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertConfigurationDefaultUserNotificationSettings)(nil)).Elem()
+}
+
+func (o AlertConfigurationDefaultUserNotificationSettingsOutput) ToAlertConfigurationDefaultUserNotificationSettingsOutput() AlertConfigurationDefaultUserNotificationSettingsOutput {
+	return o
+}
+
+func (o AlertConfigurationDefaultUserNotificationSettingsOutput) ToAlertConfigurationDefaultUserNotificationSettingsOutputWithContext(ctx context.Context) AlertConfigurationDefaultUserNotificationSettingsOutput {
+	return o
+}
+
+func (o AlertConfigurationDefaultUserNotificationSettingsOutput) ToAlertConfigurationDefaultUserNotificationSettingsPtrOutput() AlertConfigurationDefaultUserNotificationSettingsPtrOutput {
+	return o.ToAlertConfigurationDefaultUserNotificationSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o AlertConfigurationDefaultUserNotificationSettingsOutput) ToAlertConfigurationDefaultUserNotificationSettingsPtrOutputWithContext(ctx context.Context) AlertConfigurationDefaultUserNotificationSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertConfigurationDefaultUserNotificationSettings) *AlertConfigurationDefaultUserNotificationSettings {
+		return &v
+	}).(AlertConfigurationDefaultUserNotificationSettingsPtrOutput)
+}
+
+// Channels enabled on a newly created user's audible notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+func (o AlertConfigurationDefaultUserNotificationSettingsOutput) AudibleContactTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AlertConfigurationDefaultUserNotificationSettings) []string { return v.AudibleContactTypes }).(pulumi.StringArrayOutput)
+}
+
+// Channels enabled on a newly created user's quiet notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+func (o AlertConfigurationDefaultUserNotificationSettingsOutput) QuietContactTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AlertConfigurationDefaultUserNotificationSettings) []string { return v.QuietContactTypes }).(pulumi.StringArrayOutput)
+}
+
+type AlertConfigurationDefaultUserNotificationSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertConfigurationDefaultUserNotificationSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertConfigurationDefaultUserNotificationSettings)(nil)).Elem()
+}
+
+func (o AlertConfigurationDefaultUserNotificationSettingsPtrOutput) ToAlertConfigurationDefaultUserNotificationSettingsPtrOutput() AlertConfigurationDefaultUserNotificationSettingsPtrOutput {
+	return o
+}
+
+func (o AlertConfigurationDefaultUserNotificationSettingsPtrOutput) ToAlertConfigurationDefaultUserNotificationSettingsPtrOutputWithContext(ctx context.Context) AlertConfigurationDefaultUserNotificationSettingsPtrOutput {
+	return o
+}
+
+func (o AlertConfigurationDefaultUserNotificationSettingsPtrOutput) Elem() AlertConfigurationDefaultUserNotificationSettingsOutput {
+	return o.ApplyT(func(v *AlertConfigurationDefaultUserNotificationSettings) AlertConfigurationDefaultUserNotificationSettings {
+		if v != nil {
+			return *v
+		}
+		var ret AlertConfigurationDefaultUserNotificationSettings
+		return ret
+	}).(AlertConfigurationDefaultUserNotificationSettingsOutput)
+}
+
+// Channels enabled on a newly created user's audible notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+func (o AlertConfigurationDefaultUserNotificationSettingsPtrOutput) AudibleContactTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AlertConfigurationDefaultUserNotificationSettings) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AudibleContactTypes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Channels enabled on a newly created user's quiet notification rule. At least one channel is required. Possible values: `email`, `sms`, `call`, `device`. At least one value is required.
+func (o AlertConfigurationDefaultUserNotificationSettingsPtrOutput) QuietContactTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AlertConfigurationDefaultUserNotificationSettings) []string {
+		if v == nil {
+			return nil
+		}
+		return v.QuietContactTypes
+	}).(pulumi.StringArrayOutput)
+}
+
 type AlertGroupAttribute struct {
 	// The JSON path to the value to group by.
 	JsonPath *string `pulumi:"jsonPath"`
@@ -489,6 +944,8 @@ func (o AlertGroupTargetArrayOutput) Index(i pulumi.IntInput) AlertGroupTargetOu
 }
 
 type AlertRouteRule struct {
+	// The alert sources this rule applies to. Each must be one of the route's `alertsSourceIds`. Leave empty to apply the rule to every source on the route. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization.
+	AlertsSourceIds []string `pulumi:"alertsSourceIds"`
 	// Must be specified if `fallbackRule` is `false`.
 	ConditionGroups []AlertRouteRuleConditionGroup `pulumi:"conditionGroups"`
 	Destinations    []AlertRouteRuleDestination    `pulumi:"destinations"`
@@ -514,6 +971,8 @@ type AlertRouteRuleInput interface {
 }
 
 type AlertRouteRuleArgs struct {
+	// The alert sources this rule applies to. Each must be one of the route's `alertsSourceIds`. Leave empty to apply the rule to every source on the route. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization.
+	AlertsSourceIds pulumi.StringArrayInput `pulumi:"alertsSourceIds"`
 	// Must be specified if `fallbackRule` is `false`.
 	ConditionGroups AlertRouteRuleConditionGroupArrayInput `pulumi:"conditionGroups"`
 	Destinations    AlertRouteRuleDestinationArrayInput    `pulumi:"destinations"`
@@ -576,6 +1035,11 @@ func (o AlertRouteRuleOutput) ToAlertRouteRuleOutput() AlertRouteRuleOutput {
 
 func (o AlertRouteRuleOutput) ToAlertRouteRuleOutputWithContext(ctx context.Context) AlertRouteRuleOutput {
 	return o
+}
+
+// The alert sources this rule applies to. Each must be one of the route's `alertsSourceIds`. Leave empty to apply the rule to every source on the route. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization.
+func (o AlertRouteRuleOutput) AlertsSourceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AlertRouteRule) []string { return v.AlertsSourceIds }).(pulumi.StringArrayOutput)
 }
 
 // Must be specified if `fallbackRule` is `false`.
@@ -892,7 +1356,11 @@ type AlertRouteRuleDestination struct {
 	CatalogId *string `pulumi:"catalogId"`
 	// Dynamic destinations only. The catalog the matched entity belongs to: `CatalogEntity` for a custom catalog. Value must be one of `Service`, `Group`, `Functionality`, `CatalogEntity`.
 	CatalogType *string `pulumi:"catalogType"`
-	// Dynamic destinations only. How an alert value is matched to a catalog entity property.
+	// Dynamic destinations only. The ID of the fallback destination. Set together with `fallbackTargetType`.
+	FallbackTargetId *string `pulumi:"fallbackTargetId"`
+	// Dynamic destinations only. The type of the destination paged when no catalog entity matches, more than one matches, or the lookup fails. Set together with `fallbackTargetId`. Only available when dynamic alert routing is enabled for the organization. Value must be one of `Service`, `Group`, `Functionality`, `EscalationPolicy`, `CatalogEntity`.
+	FallbackTargetType *string `pulumi:"fallbackTargetType"`
+	// Dynamic destinations only. How an alert value is matched to a catalog entity property. A second match key narrows the match to entities that match both. A second match key is only available when dynamic alert routing is enabled for the organization.
 	MatchKeys *AlertRouteRuleDestinationMatchKeys `pulumi:"matchKeys"`
 	// The ID of the target. Required for every `targetType` except `dynamic`.
 	TargetId *string `pulumi:"targetId"`
@@ -916,7 +1384,11 @@ type AlertRouteRuleDestinationArgs struct {
 	CatalogId pulumi.StringPtrInput `pulumi:"catalogId"`
 	// Dynamic destinations only. The catalog the matched entity belongs to: `CatalogEntity` for a custom catalog. Value must be one of `Service`, `Group`, `Functionality`, `CatalogEntity`.
 	CatalogType pulumi.StringPtrInput `pulumi:"catalogType"`
-	// Dynamic destinations only. How an alert value is matched to a catalog entity property.
+	// Dynamic destinations only. The ID of the fallback destination. Set together with `fallbackTargetType`.
+	FallbackTargetId pulumi.StringPtrInput `pulumi:"fallbackTargetId"`
+	// Dynamic destinations only. The type of the destination paged when no catalog entity matches, more than one matches, or the lookup fails. Set together with `fallbackTargetId`. Only available when dynamic alert routing is enabled for the organization. Value must be one of `Service`, `Group`, `Functionality`, `EscalationPolicy`, `CatalogEntity`.
+	FallbackTargetType pulumi.StringPtrInput `pulumi:"fallbackTargetType"`
+	// Dynamic destinations only. How an alert value is matched to a catalog entity property. A second match key narrows the match to entities that match both. A second match key is only available when dynamic alert routing is enabled for the organization.
 	MatchKeys AlertRouteRuleDestinationMatchKeysPtrInput `pulumi:"matchKeys"`
 	// The ID of the target. Required for every `targetType` except `dynamic`.
 	TargetId pulumi.StringPtrInput `pulumi:"targetId"`
@@ -985,7 +1457,17 @@ func (o AlertRouteRuleDestinationOutput) CatalogType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRouteRuleDestination) *string { return v.CatalogType }).(pulumi.StringPtrOutput)
 }
 
-// Dynamic destinations only. How an alert value is matched to a catalog entity property.
+// Dynamic destinations only. The ID of the fallback destination. Set together with `fallbackTargetType`.
+func (o AlertRouteRuleDestinationOutput) FallbackTargetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRouteRuleDestination) *string { return v.FallbackTargetId }).(pulumi.StringPtrOutput)
+}
+
+// Dynamic destinations only. The type of the destination paged when no catalog entity matches, more than one matches, or the lookup fails. Set together with `fallbackTargetId`. Only available when dynamic alert routing is enabled for the organization. Value must be one of `Service`, `Group`, `Functionality`, `EscalationPolicy`, `CatalogEntity`.
+func (o AlertRouteRuleDestinationOutput) FallbackTargetType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRouteRuleDestination) *string { return v.FallbackTargetType }).(pulumi.StringPtrOutput)
+}
+
+// Dynamic destinations only. How an alert value is matched to a catalog entity property. A second match key narrows the match to entities that match both. A second match key is only available when dynamic alert routing is enabled for the organization.
 func (o AlertRouteRuleDestinationOutput) MatchKeys() AlertRouteRuleDestinationMatchKeysPtrOutput {
 	return o.ApplyT(func(v AlertRouteRuleDestination) *AlertRouteRuleDestinationMatchKeys { return v.MatchKeys }).(AlertRouteRuleDestinationMatchKeysPtrOutput)
 }
@@ -1021,12 +1503,20 @@ func (o AlertRouteRuleDestinationArrayOutput) Index(i pulumi.IntInput) AlertRout
 }
 
 type AlertRouteRuleDestinationMatchKeys struct {
+	// Whether letter case is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+	IgnoreCase *bool `pulumi:"ignoreCase"`
+	// Whether whitespace is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+	IgnoreWhitespace *bool `pulumi:"ignoreWhitespace"`
 	// The catalog property to match: `builtin:<name>` (for example `builtin:name` or `builtin:external_id`) or the ID of a text catalog field.
 	PropertyRef string `pulumi:"propertyRef"`
 	// Where the alert value comes from. Value must be one of `payload`, `attribute`, `alertField`.
 	SourceKind string `pulumi:"sourceKind"`
 	// A JSONPath into the payload for `payload`, an alert attribute name for `attribute`, or an alert field ID for `alertField`.
 	SourceRef string `pulumi:"sourceRef"`
+	// Text removed from the start of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+	StripPrefix *string `pulumi:"stripPrefix"`
+	// Text removed from the end of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+	StripSuffix *string `pulumi:"stripSuffix"`
 }
 
 // AlertRouteRuleDestinationMatchKeysInput is an input type that accepts AlertRouteRuleDestinationMatchKeysArgs and AlertRouteRuleDestinationMatchKeysOutput values.
@@ -1041,12 +1531,20 @@ type AlertRouteRuleDestinationMatchKeysInput interface {
 }
 
 type AlertRouteRuleDestinationMatchKeysArgs struct {
+	// Whether letter case is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+	IgnoreCase pulumi.BoolPtrInput `pulumi:"ignoreCase"`
+	// Whether whitespace is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+	IgnoreWhitespace pulumi.BoolPtrInput `pulumi:"ignoreWhitespace"`
 	// The catalog property to match: `builtin:<name>` (for example `builtin:name` or `builtin:external_id`) or the ID of a text catalog field.
 	PropertyRef pulumi.StringInput `pulumi:"propertyRef"`
 	// Where the alert value comes from. Value must be one of `payload`, `attribute`, `alertField`.
 	SourceKind pulumi.StringInput `pulumi:"sourceKind"`
 	// A JSONPath into the payload for `payload`, an alert attribute name for `attribute`, or an alert field ID for `alertField`.
 	SourceRef pulumi.StringInput `pulumi:"sourceRef"`
+	// Text removed from the start of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+	StripPrefix pulumi.StringPtrInput `pulumi:"stripPrefix"`
+	// Text removed from the end of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+	StripSuffix pulumi.StringPtrInput `pulumi:"stripSuffix"`
 }
 
 func (AlertRouteRuleDestinationMatchKeysArgs) ElementType() reflect.Type {
@@ -1126,6 +1624,16 @@ func (o AlertRouteRuleDestinationMatchKeysOutput) ToAlertRouteRuleDestinationMat
 	}).(AlertRouteRuleDestinationMatchKeysPtrOutput)
 }
 
+// Whether letter case is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+func (o AlertRouteRuleDestinationMatchKeysOutput) IgnoreCase() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRouteRuleDestinationMatchKeys) *bool { return v.IgnoreCase }).(pulumi.BoolPtrOutput)
+}
+
+// Whether whitespace is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+func (o AlertRouteRuleDestinationMatchKeysOutput) IgnoreWhitespace() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AlertRouteRuleDestinationMatchKeys) *bool { return v.IgnoreWhitespace }).(pulumi.BoolPtrOutput)
+}
+
 // The catalog property to match: `builtin:<name>` (for example `builtin:name` or `builtin:external_id`) or the ID of a text catalog field.
 func (o AlertRouteRuleDestinationMatchKeysOutput) PropertyRef() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRouteRuleDestinationMatchKeys) string { return v.PropertyRef }).(pulumi.StringOutput)
@@ -1139,6 +1647,16 @@ func (o AlertRouteRuleDestinationMatchKeysOutput) SourceKind() pulumi.StringOutp
 // A JSONPath into the payload for `payload`, an alert attribute name for `attribute`, or an alert field ID for `alertField`.
 func (o AlertRouteRuleDestinationMatchKeysOutput) SourceRef() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertRouteRuleDestinationMatchKeys) string { return v.SourceRef }).(pulumi.StringOutput)
+}
+
+// Text removed from the start of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+func (o AlertRouteRuleDestinationMatchKeysOutput) StripPrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRouteRuleDestinationMatchKeys) *string { return v.StripPrefix }).(pulumi.StringPtrOutput)
+}
+
+// Text removed from the end of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+func (o AlertRouteRuleDestinationMatchKeysOutput) StripSuffix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertRouteRuleDestinationMatchKeys) *string { return v.StripSuffix }).(pulumi.StringPtrOutput)
 }
 
 type AlertRouteRuleDestinationMatchKeysPtrOutput struct{ *pulumi.OutputState }
@@ -1163,6 +1681,26 @@ func (o AlertRouteRuleDestinationMatchKeysPtrOutput) Elem() AlertRouteRuleDestin
 		var ret AlertRouteRuleDestinationMatchKeys
 		return ret
 	}).(AlertRouteRuleDestinationMatchKeysOutput)
+}
+
+// Whether letter case is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+func (o AlertRouteRuleDestinationMatchKeysPtrOutput) IgnoreCase() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertRouteRuleDestinationMatchKeys) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IgnoreCase
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether whitespace is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+func (o AlertRouteRuleDestinationMatchKeysPtrOutput) IgnoreWhitespace() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AlertRouteRuleDestinationMatchKeys) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IgnoreWhitespace
+	}).(pulumi.BoolPtrOutput)
 }
 
 // The catalog property to match: `builtin:<name>` (for example `builtin:name` or `builtin:external_id`) or the ID of a text catalog field.
@@ -1192,6 +1730,26 @@ func (o AlertRouteRuleDestinationMatchKeysPtrOutput) SourceRef() pulumi.StringPt
 			return nil
 		}
 		return &v.SourceRef
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text removed from the start of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+func (o AlertRouteRuleDestinationMatchKeysPtrOutput) StripPrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRouteRuleDestinationMatchKeys) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StripPrefix
+	}).(pulumi.StringPtrOutput)
+}
+
+// Text removed from the end of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+func (o AlertRouteRuleDestinationMatchKeysPtrOutput) StripSuffix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertRouteRuleDestinationMatchKeys) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StripSuffix
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -11037,7 +11595,7 @@ func (o TeamSlackAliasArrayOutput) Index(i pulumi.IntInput) TeamSlackAliasOutput
 type TeamSlackChannel struct {
 	// Slack channel ID
 	Id *string `pulumi:"id"`
-	// Slack channel name
+	// Slack channel name. Rootly looks it up from `id`, so any configured value is ignored. It will become read-only in the next major version.
 	Name *string `pulumi:"name"`
 }
 
@@ -11055,7 +11613,7 @@ type TeamSlackChannelInput interface {
 type TeamSlackChannelArgs struct {
 	// Slack channel ID
 	Id pulumi.StringPtrInput `pulumi:"id"`
-	// Slack channel name
+	// Slack channel name. Rootly looks it up from `id`, so any configured value is ignored. It will become read-only in the next major version.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 }
 
@@ -11115,7 +11673,7 @@ func (o TeamSlackChannelOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TeamSlackChannel) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// Slack channel name
+// Slack channel name. Rootly looks it up from `id`, so any configured value is ignored. It will become read-only in the next major version.
 func (o TeamSlackChannelOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TeamSlackChannel) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -12191,6 +12749,112 @@ func (o WorkflowActionItemTriggerParamsPtrOutput) Triggers() pulumi.StringArrayO
 		}
 		return v.Triggers
 	}).(pulumi.StringArrayOutput)
+}
+
+type WorkflowAlertFailureNotificationChannel struct {
+	// Slack channel ID. Liquid is allowed, for example `{{ incident.slack_channel_id }}` for the incident channel.
+	Id string `pulumi:"id"`
+	// Slack channel name
+	Name string `pulumi:"name"`
+}
+
+// WorkflowAlertFailureNotificationChannelInput is an input type that accepts WorkflowAlertFailureNotificationChannelArgs and WorkflowAlertFailureNotificationChannelOutput values.
+// You can construct a concrete instance of `WorkflowAlertFailureNotificationChannelInput` via:
+//
+//	WorkflowAlertFailureNotificationChannelArgs{...}
+type WorkflowAlertFailureNotificationChannelInput interface {
+	pulumi.Input
+
+	ToWorkflowAlertFailureNotificationChannelOutput() WorkflowAlertFailureNotificationChannelOutput
+	ToWorkflowAlertFailureNotificationChannelOutputWithContext(context.Context) WorkflowAlertFailureNotificationChannelOutput
+}
+
+type WorkflowAlertFailureNotificationChannelArgs struct {
+	// Slack channel ID. Liquid is allowed, for example `{{ incident.slack_channel_id }}` for the incident channel.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Slack channel name
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (WorkflowAlertFailureNotificationChannelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkflowAlertFailureNotificationChannel)(nil)).Elem()
+}
+
+func (i WorkflowAlertFailureNotificationChannelArgs) ToWorkflowAlertFailureNotificationChannelOutput() WorkflowAlertFailureNotificationChannelOutput {
+	return i.ToWorkflowAlertFailureNotificationChannelOutputWithContext(context.Background())
+}
+
+func (i WorkflowAlertFailureNotificationChannelArgs) ToWorkflowAlertFailureNotificationChannelOutputWithContext(ctx context.Context) WorkflowAlertFailureNotificationChannelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkflowAlertFailureNotificationChannelOutput)
+}
+
+// WorkflowAlertFailureNotificationChannelArrayInput is an input type that accepts WorkflowAlertFailureNotificationChannelArray and WorkflowAlertFailureNotificationChannelArrayOutput values.
+// You can construct a concrete instance of `WorkflowAlertFailureNotificationChannelArrayInput` via:
+//
+//	WorkflowAlertFailureNotificationChannelArray{ WorkflowAlertFailureNotificationChannelArgs{...} }
+type WorkflowAlertFailureNotificationChannelArrayInput interface {
+	pulumi.Input
+
+	ToWorkflowAlertFailureNotificationChannelArrayOutput() WorkflowAlertFailureNotificationChannelArrayOutput
+	ToWorkflowAlertFailureNotificationChannelArrayOutputWithContext(context.Context) WorkflowAlertFailureNotificationChannelArrayOutput
+}
+
+type WorkflowAlertFailureNotificationChannelArray []WorkflowAlertFailureNotificationChannelInput
+
+func (WorkflowAlertFailureNotificationChannelArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkflowAlertFailureNotificationChannel)(nil)).Elem()
+}
+
+func (i WorkflowAlertFailureNotificationChannelArray) ToWorkflowAlertFailureNotificationChannelArrayOutput() WorkflowAlertFailureNotificationChannelArrayOutput {
+	return i.ToWorkflowAlertFailureNotificationChannelArrayOutputWithContext(context.Background())
+}
+
+func (i WorkflowAlertFailureNotificationChannelArray) ToWorkflowAlertFailureNotificationChannelArrayOutputWithContext(ctx context.Context) WorkflowAlertFailureNotificationChannelArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkflowAlertFailureNotificationChannelArrayOutput)
+}
+
+type WorkflowAlertFailureNotificationChannelOutput struct{ *pulumi.OutputState }
+
+func (WorkflowAlertFailureNotificationChannelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkflowAlertFailureNotificationChannel)(nil)).Elem()
+}
+
+func (o WorkflowAlertFailureNotificationChannelOutput) ToWorkflowAlertFailureNotificationChannelOutput() WorkflowAlertFailureNotificationChannelOutput {
+	return o
+}
+
+func (o WorkflowAlertFailureNotificationChannelOutput) ToWorkflowAlertFailureNotificationChannelOutputWithContext(ctx context.Context) WorkflowAlertFailureNotificationChannelOutput {
+	return o
+}
+
+// Slack channel ID. Liquid is allowed, for example `{{ incident.slack_channel_id }}` for the incident channel.
+func (o WorkflowAlertFailureNotificationChannelOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkflowAlertFailureNotificationChannel) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Slack channel name
+func (o WorkflowAlertFailureNotificationChannelOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkflowAlertFailureNotificationChannel) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type WorkflowAlertFailureNotificationChannelArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkflowAlertFailureNotificationChannelArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkflowAlertFailureNotificationChannel)(nil)).Elem()
+}
+
+func (o WorkflowAlertFailureNotificationChannelArrayOutput) ToWorkflowAlertFailureNotificationChannelArrayOutput() WorkflowAlertFailureNotificationChannelArrayOutput {
+	return o
+}
+
+func (o WorkflowAlertFailureNotificationChannelArrayOutput) ToWorkflowAlertFailureNotificationChannelArrayOutputWithContext(ctx context.Context) WorkflowAlertFailureNotificationChannelArrayOutput {
+	return o
+}
+
+func (o WorkflowAlertFailureNotificationChannelArrayOutput) Index(i pulumi.IntInput) WorkflowAlertFailureNotificationChannelOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkflowAlertFailureNotificationChannel {
+		return vs[0].([]WorkflowAlertFailureNotificationChannel)[vs[1].(int)]
+	}).(WorkflowAlertFailureNotificationChannelOutput)
 }
 
 type WorkflowAlertTriggerParams struct {
@@ -63216,6 +63880,12 @@ func (o GetUsersUserArrayOutput) Index(i pulumi.IntInput) GetUsersUserOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*AiInvestigationRuleConditionInput)(nil)).Elem(), AiInvestigationRuleConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AiInvestigationRuleConditionArrayInput)(nil)).Elem(), AiInvestigationRuleConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertConfigurationAlertAcknowledgmentInput)(nil)).Elem(), AlertConfigurationAlertAcknowledgmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertConfigurationAlertAcknowledgmentPtrInput)(nil)).Elem(), AlertConfigurationAlertAcknowledgmentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertConfigurationDefaultUserNotificationSettingsInput)(nil)).Elem(), AlertConfigurationDefaultUserNotificationSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertConfigurationDefaultUserNotificationSettingsPtrInput)(nil)).Elem(), AlertConfigurationDefaultUserNotificationSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertGroupAttributeInput)(nil)).Elem(), AlertGroupAttributeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertGroupAttributeArrayInput)(nil)).Elem(), AlertGroupAttributeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertGroupConditionInput)(nil)).Elem(), AlertGroupConditionArgs{})
@@ -63384,6 +64054,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowActionItemFailureNotificationChannelArrayInput)(nil)).Elem(), WorkflowActionItemFailureNotificationChannelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowActionItemTriggerParamsInput)(nil)).Elem(), WorkflowActionItemTriggerParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowActionItemTriggerParamsPtrInput)(nil)).Elem(), WorkflowActionItemTriggerParamsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowAlertFailureNotificationChannelInput)(nil)).Elem(), WorkflowAlertFailureNotificationChannelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowAlertFailureNotificationChannelArrayInput)(nil)).Elem(), WorkflowAlertFailureNotificationChannelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowAlertTriggerParamsInput)(nil)).Elem(), WorkflowAlertTriggerParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowAlertTriggerParamsPtrInput)(nil)).Elem(), WorkflowAlertTriggerParamsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkflowAlertTriggerParamsAlertFieldConditionInput)(nil)).Elem(), WorkflowAlertTriggerParamsAlertFieldConditionArgs{})
@@ -63904,6 +64576,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTeamsTeamArrayInput)(nil)).Elem(), GetTeamsTeamArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserInput)(nil)).Elem(), GetUsersUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetUsersUserArrayInput)(nil)).Elem(), GetUsersUserArray{})
+	pulumi.RegisterOutputType(AiInvestigationRuleConditionOutput{})
+	pulumi.RegisterOutputType(AiInvestigationRuleConditionArrayOutput{})
+	pulumi.RegisterOutputType(AlertConfigurationAlertAcknowledgmentOutput{})
+	pulumi.RegisterOutputType(AlertConfigurationAlertAcknowledgmentPtrOutput{})
+	pulumi.RegisterOutputType(AlertConfigurationDefaultUserNotificationSettingsOutput{})
+	pulumi.RegisterOutputType(AlertConfigurationDefaultUserNotificationSettingsPtrOutput{})
 	pulumi.RegisterOutputType(AlertGroupAttributeOutput{})
 	pulumi.RegisterOutputType(AlertGroupAttributeArrayOutput{})
 	pulumi.RegisterOutputType(AlertGroupConditionOutput{})
@@ -64072,6 +64750,8 @@ func init() {
 	pulumi.RegisterOutputType(WorkflowActionItemFailureNotificationChannelArrayOutput{})
 	pulumi.RegisterOutputType(WorkflowActionItemTriggerParamsOutput{})
 	pulumi.RegisterOutputType(WorkflowActionItemTriggerParamsPtrOutput{})
+	pulumi.RegisterOutputType(WorkflowAlertFailureNotificationChannelOutput{})
+	pulumi.RegisterOutputType(WorkflowAlertFailureNotificationChannelArrayOutput{})
 	pulumi.RegisterOutputType(WorkflowAlertTriggerParamsOutput{})
 	pulumi.RegisterOutputType(WorkflowAlertTriggerParamsPtrOutput{})
 	pulumi.RegisterOutputType(WorkflowAlertTriggerParamsAlertFieldConditionOutput{})

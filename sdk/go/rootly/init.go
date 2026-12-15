@@ -21,6 +21,12 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "rootly:index/aiInstruction:AiInstruction":
+		r = &AiInstruction{}
+	case "rootly:index/aiInvestigationRule:AiInvestigationRule":
+		r = &AiInvestigationRule{}
+	case "rootly:index/alertConfiguration:AlertConfiguration":
+		r = &AlertConfiguration{}
 	case "rootly:index/alertField:AlertField":
 		r = &AlertField{}
 	case "rootly:index/alertGroup:AlertGroup":
@@ -97,6 +103,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Functionality{}
 	case "rootly:index/heartbeat:Heartbeat":
 		r = &Heartbeat{}
+	case "rootly:index/incident:Incident":
+		r = &Incident{}
 	case "rootly:index/incidentPermissionSet:IncidentPermissionSet":
 		r = &IncidentPermissionSet{}
 	case "rootly:index/incidentPermissionSetBoolean:IncidentPermissionSetBoolean":
@@ -526,6 +534,21 @@ func init() {
 	}
 	pulumi.RegisterResourceModule(
 		"rootly",
+		"index/aiInstruction",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"rootly",
+		"index/aiInvestigationRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"rootly",
+		"index/alertConfiguration",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"rootly",
 		"index/alertField",
 		&module{version},
 	)
@@ -712,6 +735,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"rootly",
 		"index/heartbeat",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"rootly",
+		"index/incident",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

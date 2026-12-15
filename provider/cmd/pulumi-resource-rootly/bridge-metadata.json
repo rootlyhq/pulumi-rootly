@@ -1,6 +1,48 @@
 {
     "auto-aliasing": {
         "resources": {
+            "rootly_ai_instruction": {
+                "current": "rootly:index/aiInstruction:AiInstruction",
+                "majorVersion": 4
+            },
+            "rootly_ai_investigation_rule": {
+                "current": "rootly:index/aiInvestigationRule:AiInvestigationRule",
+                "majorVersion": 4,
+                "fields": {
+                    "conditions": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "rootly_alert_configuration": {
+                "current": "rootly:index/alertConfiguration:AlertConfiguration",
+                "majorVersion": 4,
+                "fields": {
+                    "default_user_notification_settings": {
+                        "fields": {
+                            "audible_contact_types": {
+                                "maxItemsOne": false
+                            },
+                            "quiet_contact_types": {
+                                "maxItemsOne": false
+                            }
+                        }
+                    },
+                    "manual_paging_form_settings": {
+                        "maxItemsOne": false
+                    },
+                    "manual_paging_urgency_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "rootly_alert_field": {
                 "current": "rootly:index/alertField:AlertField",
                 "majorVersion": 4,
@@ -55,6 +97,9 @@
                         "maxItemsOne": false,
                         "elem": {
                             "fields": {
+                                "alerts_source_ids": {
+                                    "maxItemsOne": false
+                                },
                                 "condition_groups": {
                                     "maxItemsOne": false,
                                     "elem": {
@@ -551,6 +596,15 @@
                 "majorVersion": 4,
                 "fields": {
                     "owner_group_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "rootly_incident": {
+                "current": "rootly:index/incident:Incident",
+                "majorVersion": 4,
+                "fields": {
+                    "muted_service_ids": {
                         "maxItemsOne": false
                     }
                 }
@@ -1238,6 +1292,9 @@
                         "maxItemsOne": false
                     },
                     "environment_ids": {
+                        "maxItemsOne": false
+                    },
+                    "failure_notification_channels": {
                         "maxItemsOne": false
                     },
                     "functionality_ids": {
@@ -4054,14 +4111,24 @@
             }
         }
     },
-    "auto-settings": {},
+    "auto-settings": {
+        "resources": {
+            "rootly_alert_route": {
+                "maxItemsOneOverrides": {
+                    "rules.$.destinations.$.match_keys": true
+                }
+            }
+        }
+    },
     "default-resource-schema-fixups": {
         "resources": {
+            "rootly_alert_configuration": {},
             "rootly_api_key_rotation": {
                 "computeID": {
                     "kind": "missing"
                 }
             },
+            "rootly_incident": {},
             "rootly_schedule": {},
             "rootly_schedule_rotation": {},
             "rootly_user_incident_response_role": {
@@ -4073,6 +4140,9 @@
     },
     "mux": {
         "resources": {
+            "rootly:index/aiInstruction:AiInstruction": 0,
+            "rootly:index/aiInvestigationRule:AiInvestigationRule": 0,
+            "rootly:index/alertConfiguration:AlertConfiguration": 1,
             "rootly:index/alertField:AlertField": 0,
             "rootly:index/alertGroup:AlertGroup": 0,
             "rootly:index/alertRoute:AlertRoute": 0,
@@ -4111,6 +4181,7 @@
             "rootly:index/formSetCondition:FormSetCondition": 0,
             "rootly:index/functionality:Functionality": 0,
             "rootly:index/heartbeat:Heartbeat": 0,
+            "rootly:index/incident:Incident": 1,
             "rootly:index/incidentPermissionSet:IncidentPermissionSet": 0,
             "rootly:index/incidentPermissionSetBoolean:IncidentPermissionSetBoolean": 0,
             "rootly:index/incidentPermissionSetResource:IncidentPermissionSetResource": 0,

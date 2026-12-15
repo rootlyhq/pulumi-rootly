@@ -83,6 +83,8 @@ type Team struct {
 	SlackChannels TeamSlackChannelArrayOutput `pulumi:"slackChannels"`
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
 	Slug pulumi.StringOutput `pulumi:"slug"`
+	// Mirror team membership changes to the Slack user groups listed in `slackAliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
+	SyncMembersWithSlackAliases pulumi.BoolOutput `pulumi:"syncMembersWithSlackAliases"`
 	// The user ids of the members of this team.
 	UserIds pulumi.IntArrayOutput `pulumi:"userIds"`
 	// The VictorOps group id associated to this team
@@ -169,6 +171,8 @@ type teamState struct {
 	SlackChannels []TeamSlackChannel `pulumi:"slackChannels"`
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
 	Slug *string `pulumi:"slug"`
+	// Mirror team membership changes to the Slack user groups listed in `slackAliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
+	SyncMembersWithSlackAliases *bool `pulumi:"syncMembersWithSlackAliases"`
 	// The user ids of the members of this team.
 	UserIds []int `pulumi:"userIds"`
 	// The VictorOps group id associated to this team
@@ -226,6 +230,8 @@ type TeamState struct {
 	SlackChannels TeamSlackChannelArrayInput
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
 	Slug pulumi.StringPtrInput
+	// Mirror team membership changes to the Slack user groups listed in `slackAliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
+	SyncMembersWithSlackAliases pulumi.BoolPtrInput
 	// The user ids of the members of this team.
 	UserIds pulumi.IntArrayInput
 	// The VictorOps group id associated to this team
@@ -293,6 +299,8 @@ type teamArgs struct {
 	SlackChannels []TeamSlackChannel `pulumi:"slackChannels"`
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
 	Slug *string `pulumi:"slug"`
+	// Mirror team membership changes to the Slack user groups listed in `slackAliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
+	SyncMembersWithSlackAliases *bool `pulumi:"syncMembersWithSlackAliases"`
 	// The user ids of the members of this team.
 	UserIds []int `pulumi:"userIds"`
 	// The VictorOps group id associated to this team
@@ -351,6 +359,8 @@ type TeamArgs struct {
 	SlackChannels TeamSlackChannelArrayInput
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
 	Slug pulumi.StringPtrInput
+	// Mirror team membership changes to the Slack user groups listed in `slackAliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
+	SyncMembersWithSlackAliases pulumi.BoolPtrInput
 	// The user ids of the members of this team.
 	UserIds pulumi.IntArrayInput
 	// The VictorOps group id associated to this team
@@ -567,6 +577,11 @@ func (o TeamOutput) SlackChannels() TeamSlackChannelArrayOutput {
 // Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
 func (o TeamOutput) Slug() pulumi.StringOutput {
 	return o.ApplyT(func(v *Team) pulumi.StringOutput { return v.Slug }).(pulumi.StringOutput)
+}
+
+// Mirror team membership changes to the Slack user groups listed in `slackAliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
+func (o TeamOutput) SyncMembersWithSlackAliases() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Team) pulumi.BoolOutput { return v.SyncMembersWithSlackAliases }).(pulumi.BoolOutput)
 }
 
 // The user ids of the members of this team.
