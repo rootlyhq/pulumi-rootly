@@ -41,10 +41,14 @@ type WorkflowAlert struct {
 	// When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat*condition*duration*since*first*run and repeat*condition*number*of_repeats parameters.. Value must be one of true or false
 	ContinuouslyRepeat pulumi.BoolOutput `pulumi:"continuouslyRepeat"`
 	// The description of the workflow
-	Description      pulumi.StringOutput      `pulumi:"description"`
-	Enabled          pulumi.BoolPtrOutput     `pulumi:"enabled"`
-	EnvironmentIds   pulumi.StringArrayOutput `pulumi:"environmentIds"`
-	FunctionalityIds pulumi.StringArrayOutput `pulumi:"functionalityIds"`
+	Description    pulumi.StringOutput      `pulumi:"description"`
+	Enabled        pulumi.BoolPtrOutput     `pulumi:"enabled"`
+	EnvironmentIds pulumi.StringArrayOutput `pulumi:"environmentIds"`
+	// Slack channels notified when a run of this workflow fails. Used when `failureNotificationMode` is `custom`.
+	FailureNotificationChannels WorkflowAlertFailureNotificationChannelArrayOutput `pulumi:"failureNotificationChannels"`
+	// Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failureNotificationChannels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.
+	FailureNotificationMode pulumi.StringOutput      `pulumi:"failureNotificationMode"`
+	FunctionalityIds        pulumi.StringArrayOutput `pulumi:"functionalityIds"`
 	// Owning team IDs. Requires team-scoped workflows.
 	GroupAssignmentIds pulumi.StringArrayOutput `pulumi:"groupAssignmentIds"`
 	GroupIds           pulumi.StringArrayOutput `pulumi:"groupIds"`
@@ -63,9 +67,11 @@ type WorkflowAlert struct {
 	// Repeat workflow every duration
 	RepeatEveryDuration pulumi.StringOutput `pulumi:"repeatEveryDuration"`
 	// Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.
-	RepeatOns   pulumi.StringArrayOutput `pulumi:"repeatOns"`
-	ServiceIds  pulumi.StringArrayOutput `pulumi:"serviceIds"`
-	SeverityIds pulumi.StringArrayOutput `pulumi:"severityIds"`
+	RepeatOns pulumi.StringArrayOutput `pulumi:"repeatOns"`
+	// When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false
+	RunOncePerResource pulumi.BoolOutput        `pulumi:"runOncePerResource"`
+	ServiceIds         pulumi.StringArrayOutput `pulumi:"serviceIds"`
+	SeverityIds        pulumi.StringArrayOutput `pulumi:"severityIds"`
 	// The slug of the workflow
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
@@ -116,10 +122,14 @@ type workflowAlertState struct {
 	// When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat*condition*duration*since*first*run and repeat*condition*number*of_repeats parameters.. Value must be one of true or false
 	ContinuouslyRepeat *bool `pulumi:"continuouslyRepeat"`
 	// The description of the workflow
-	Description      *string  `pulumi:"description"`
-	Enabled          *bool    `pulumi:"enabled"`
-	EnvironmentIds   []string `pulumi:"environmentIds"`
-	FunctionalityIds []string `pulumi:"functionalityIds"`
+	Description    *string  `pulumi:"description"`
+	Enabled        *bool    `pulumi:"enabled"`
+	EnvironmentIds []string `pulumi:"environmentIds"`
+	// Slack channels notified when a run of this workflow fails. Used when `failureNotificationMode` is `custom`.
+	FailureNotificationChannels []WorkflowAlertFailureNotificationChannel `pulumi:"failureNotificationChannels"`
+	// Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failureNotificationChannels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.
+	FailureNotificationMode *string  `pulumi:"failureNotificationMode"`
+	FunctionalityIds        []string `pulumi:"functionalityIds"`
 	// Owning team IDs. Requires team-scoped workflows.
 	GroupAssignmentIds []string `pulumi:"groupAssignmentIds"`
 	GroupIds           []string `pulumi:"groupIds"`
@@ -138,9 +148,11 @@ type workflowAlertState struct {
 	// Repeat workflow every duration
 	RepeatEveryDuration *string `pulumi:"repeatEveryDuration"`
 	// Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.
-	RepeatOns   []string `pulumi:"repeatOns"`
-	ServiceIds  []string `pulumi:"serviceIds"`
-	SeverityIds []string `pulumi:"severityIds"`
+	RepeatOns []string `pulumi:"repeatOns"`
+	// When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false
+	RunOncePerResource *bool    `pulumi:"runOncePerResource"`
+	ServiceIds         []string `pulumi:"serviceIds"`
+	SeverityIds        []string `pulumi:"severityIds"`
 	// The slug of the workflow
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
@@ -162,10 +174,14 @@ type WorkflowAlertState struct {
 	// When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat*condition*duration*since*first*run and repeat*condition*number*of_repeats parameters.. Value must be one of true or false
 	ContinuouslyRepeat pulumi.BoolPtrInput
 	// The description of the workflow
-	Description      pulumi.StringPtrInput
-	Enabled          pulumi.BoolPtrInput
-	EnvironmentIds   pulumi.StringArrayInput
-	FunctionalityIds pulumi.StringArrayInput
+	Description    pulumi.StringPtrInput
+	Enabled        pulumi.BoolPtrInput
+	EnvironmentIds pulumi.StringArrayInput
+	// Slack channels notified when a run of this workflow fails. Used when `failureNotificationMode` is `custom`.
+	FailureNotificationChannels WorkflowAlertFailureNotificationChannelArrayInput
+	// Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failureNotificationChannels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.
+	FailureNotificationMode pulumi.StringPtrInput
+	FunctionalityIds        pulumi.StringArrayInput
 	// Owning team IDs. Requires team-scoped workflows.
 	GroupAssignmentIds pulumi.StringArrayInput
 	GroupIds           pulumi.StringArrayInput
@@ -184,9 +200,11 @@ type WorkflowAlertState struct {
 	// Repeat workflow every duration
 	RepeatEveryDuration pulumi.StringPtrInput
 	// Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.
-	RepeatOns   pulumi.StringArrayInput
-	ServiceIds  pulumi.StringArrayInput
-	SeverityIds pulumi.StringArrayInput
+	RepeatOns pulumi.StringArrayInput
+	// When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false
+	RunOncePerResource pulumi.BoolPtrInput
+	ServiceIds         pulumi.StringArrayInput
+	SeverityIds        pulumi.StringArrayInput
 	// The slug of the workflow
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
@@ -218,10 +236,14 @@ type workflowAlertArgs struct {
 	// When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat*condition*duration*since*first*run and repeat*condition*number*of_repeats parameters.. Value must be one of true or false
 	ContinuouslyRepeat *bool `pulumi:"continuouslyRepeat"`
 	// The description of the workflow
-	Description      *string  `pulumi:"description"`
-	Enabled          *bool    `pulumi:"enabled"`
-	EnvironmentIds   []string `pulumi:"environmentIds"`
-	FunctionalityIds []string `pulumi:"functionalityIds"`
+	Description    *string  `pulumi:"description"`
+	Enabled        *bool    `pulumi:"enabled"`
+	EnvironmentIds []string `pulumi:"environmentIds"`
+	// Slack channels notified when a run of this workflow fails. Used when `failureNotificationMode` is `custom`.
+	FailureNotificationChannels []WorkflowAlertFailureNotificationChannel `pulumi:"failureNotificationChannels"`
+	// Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failureNotificationChannels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.
+	FailureNotificationMode *string  `pulumi:"failureNotificationMode"`
+	FunctionalityIds        []string `pulumi:"functionalityIds"`
 	// Owning team IDs. Requires team-scoped workflows.
 	GroupAssignmentIds []string `pulumi:"groupAssignmentIds"`
 	GroupIds           []string `pulumi:"groupIds"`
@@ -240,9 +262,11 @@ type workflowAlertArgs struct {
 	// Repeat workflow every duration
 	RepeatEveryDuration *string `pulumi:"repeatEveryDuration"`
 	// Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.
-	RepeatOns   []string `pulumi:"repeatOns"`
-	ServiceIds  []string `pulumi:"serviceIds"`
-	SeverityIds []string `pulumi:"severityIds"`
+	RepeatOns []string `pulumi:"repeatOns"`
+	// When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false
+	RunOncePerResource *bool    `pulumi:"runOncePerResource"`
+	ServiceIds         []string `pulumi:"serviceIds"`
+	SeverityIds        []string `pulumi:"severityIds"`
 	// The slug of the workflow
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
@@ -265,10 +289,14 @@ type WorkflowAlertArgs struct {
 	// When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat*condition*duration*since*first*run and repeat*condition*number*of_repeats parameters.. Value must be one of true or false
 	ContinuouslyRepeat pulumi.BoolPtrInput
 	// The description of the workflow
-	Description      pulumi.StringPtrInput
-	Enabled          pulumi.BoolPtrInput
-	EnvironmentIds   pulumi.StringArrayInput
-	FunctionalityIds pulumi.StringArrayInput
+	Description    pulumi.StringPtrInput
+	Enabled        pulumi.BoolPtrInput
+	EnvironmentIds pulumi.StringArrayInput
+	// Slack channels notified when a run of this workflow fails. Used when `failureNotificationMode` is `custom`.
+	FailureNotificationChannels WorkflowAlertFailureNotificationChannelArrayInput
+	// Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failureNotificationChannels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.
+	FailureNotificationMode pulumi.StringPtrInput
+	FunctionalityIds        pulumi.StringArrayInput
 	// Owning team IDs. Requires team-scoped workflows.
 	GroupAssignmentIds pulumi.StringArrayInput
 	GroupIds           pulumi.StringArrayInput
@@ -287,9 +315,11 @@ type WorkflowAlertArgs struct {
 	// Repeat workflow every duration
 	RepeatEveryDuration pulumi.StringPtrInput
 	// Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.
-	RepeatOns   pulumi.StringArrayInput
-	ServiceIds  pulumi.StringArrayInput
-	SeverityIds pulumi.StringArrayInput
+	RepeatOns pulumi.StringArrayInput
+	// When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false
+	RunOncePerResource pulumi.BoolPtrInput
+	ServiceIds         pulumi.StringArrayInput
+	SeverityIds        pulumi.StringArrayInput
 	// The slug of the workflow
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
@@ -421,6 +451,18 @@ func (o WorkflowAlertOutput) EnvironmentIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WorkflowAlert) pulumi.StringArrayOutput { return v.EnvironmentIds }).(pulumi.StringArrayOutput)
 }
 
+// Slack channels notified when a run of this workflow fails. Used when `failureNotificationMode` is `custom`.
+func (o WorkflowAlertOutput) FailureNotificationChannels() WorkflowAlertFailureNotificationChannelArrayOutput {
+	return o.ApplyT(func(v *WorkflowAlert) WorkflowAlertFailureNotificationChannelArrayOutput {
+		return v.FailureNotificationChannels
+	}).(WorkflowAlertFailureNotificationChannelArrayOutput)
+}
+
+// Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failureNotificationChannels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.
+func (o WorkflowAlertOutput) FailureNotificationMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *WorkflowAlert) pulumi.StringOutput { return v.FailureNotificationMode }).(pulumi.StringOutput)
+}
+
 func (o WorkflowAlertOutput) FunctionalityIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WorkflowAlert) pulumi.StringArrayOutput { return v.FunctionalityIds }).(pulumi.StringArrayOutput)
 }
@@ -475,6 +517,11 @@ func (o WorkflowAlertOutput) RepeatEveryDuration() pulumi.StringOutput {
 // Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.
 func (o WorkflowAlertOutput) RepeatOns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WorkflowAlert) pulumi.StringArrayOutput { return v.RepeatOns }).(pulumi.StringArrayOutput)
+}
+
+// When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false
+func (o WorkflowAlertOutput) RunOncePerResource() pulumi.BoolOutput {
+	return o.ApplyT(func(v *WorkflowAlert) pulumi.BoolOutput { return v.RunOncePerResource }).(pulumi.BoolOutput)
 }
 
 func (o WorkflowAlertOutput) ServiceIds() pulumi.StringArrayOutput {

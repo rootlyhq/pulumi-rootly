@@ -71,9 +71,6 @@ func NewEscalationLevel(ctx *pulumi.Context,
 	if args.NotificationTargetParams == nil {
 		return nil, errors.New("invalid value for required argument 'NotificationTargetParams'")
 	}
-	if args.Position == nil {
-		return nil, errors.New("invalid value for required argument 'Position'")
-	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource EscalationLevel
 	err := ctx.RegisterResource("rootly:index/escalationLevel:EscalationLevel", name, args, &resource, opts...)
@@ -178,7 +175,7 @@ type escalationLevelArgs struct {
 	// Value must be one of `default`, `random`, `cycle`, `alert`.
 	PagingStrategyConfigurationStrategy *string `pulumi:"pagingStrategyConfigurationStrategy"`
 	// Position of the escalation policy level
-	Position int `pulumi:"position"`
+	Position *int `pulumi:"position"`
 }
 
 // The set of arguments for constructing a EscalationLevel resource.
@@ -204,7 +201,7 @@ type EscalationLevelArgs struct {
 	// Value must be one of `default`, `random`, `cycle`, `alert`.
 	PagingStrategyConfigurationStrategy pulumi.StringPtrInput
 	// Position of the escalation policy level
-	Position pulumi.IntInput
+	Position pulumi.IntPtrInput
 }
 
 func (EscalationLevelArgs) ElementType() reflect.Type {

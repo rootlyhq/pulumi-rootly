@@ -143,9 +143,6 @@ export class EscalationLevel extends pulumi.CustomResource {
             if (args?.notificationTargetParams === undefined && !opts.urn) {
                 throw new Error("Missing required property 'notificationTargetParams'");
             }
-            if (args?.position === undefined && !opts.urn) {
-                throw new Error("Missing required property 'position'");
-            }
             resourceInputs["delay"] = args?.delay;
             resourceInputs["escalationPolicyId"] = args?.escalationPolicyId;
             resourceInputs["escalationPolicyPathId"] = args?.escalationPolicyPathId;
@@ -260,5 +257,5 @@ export interface EscalationLevelArgs {
     /**
      * Position of the escalation policy level
      */
-    position: pulumi.Input<number>;
+    position?: pulumi.Input<number | undefined>;
 }

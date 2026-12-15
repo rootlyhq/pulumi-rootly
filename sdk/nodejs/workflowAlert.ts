@@ -85,6 +85,14 @@ export class WorkflowAlert extends pulumi.CustomResource {
     declare public readonly description: pulumi.Output<string>;
     declare public readonly enabled: pulumi.Output<boolean | undefined>;
     declare public readonly environmentIds: pulumi.Output<string[]>;
+    /**
+     * Slack channels notified when a run of this workflow fails. Used when `failureNotificationMode` is `custom`.
+     */
+    declare public readonly failureNotificationChannels: pulumi.Output<outputs.WorkflowAlertFailureNotificationChannel[]>;
+    /**
+     * Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failureNotificationChannels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.
+     */
+    declare public readonly failureNotificationMode: pulumi.Output<string>;
     declare public readonly functionalityIds: pulumi.Output<string[]>;
     /**
      * Owning team IDs. Requires team-scoped workflows.
@@ -121,6 +129,10 @@ export class WorkflowAlert extends pulumi.CustomResource {
      * Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.
      */
     declare public readonly repeatOns: pulumi.Output<string[]>;
+    /**
+     * When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false
+     */
+    declare public readonly runOncePerResource: pulumi.Output<boolean>;
     declare public readonly serviceIds: pulumi.Output<string[]>;
     declare public readonly severityIds: pulumi.Output<string[]>;
     /**
@@ -160,6 +172,8 @@ export class WorkflowAlert extends pulumi.CustomResource {
             resourceInputs["description"] = state?.description;
             resourceInputs["enabled"] = state?.enabled;
             resourceInputs["environmentIds"] = state?.environmentIds;
+            resourceInputs["failureNotificationChannels"] = state?.failureNotificationChannels;
+            resourceInputs["failureNotificationMode"] = state?.failureNotificationMode;
             resourceInputs["functionalityIds"] = state?.functionalityIds;
             resourceInputs["groupAssignmentIds"] = state?.groupAssignmentIds;
             resourceInputs["groupIds"] = state?.groupIds;
@@ -172,6 +186,7 @@ export class WorkflowAlert extends pulumi.CustomResource {
             resourceInputs["repeatConditionNumberOfRepeats"] = state?.repeatConditionNumberOfRepeats;
             resourceInputs["repeatEveryDuration"] = state?.repeatEveryDuration;
             resourceInputs["repeatOns"] = state?.repeatOns;
+            resourceInputs["runOncePerResource"] = state?.runOncePerResource;
             resourceInputs["serviceIds"] = state?.serviceIds;
             resourceInputs["severityIds"] = state?.severityIds;
             resourceInputs["slug"] = state?.slug;
@@ -188,6 +203,8 @@ export class WorkflowAlert extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["enabled"] = args?.enabled;
             resourceInputs["environmentIds"] = args?.environmentIds;
+            resourceInputs["failureNotificationChannels"] = args?.failureNotificationChannels;
+            resourceInputs["failureNotificationMode"] = args?.failureNotificationMode;
             resourceInputs["functionalityIds"] = args?.functionalityIds;
             resourceInputs["groupAssignmentIds"] = args?.groupAssignmentIds;
             resourceInputs["groupIds"] = args?.groupIds;
@@ -200,6 +217,7 @@ export class WorkflowAlert extends pulumi.CustomResource {
             resourceInputs["repeatConditionNumberOfRepeats"] = args?.repeatConditionNumberOfRepeats;
             resourceInputs["repeatEveryDuration"] = args?.repeatEveryDuration;
             resourceInputs["repeatOns"] = args?.repeatOns;
+            resourceInputs["runOncePerResource"] = args?.runOncePerResource;
             resourceInputs["serviceIds"] = args?.serviceIds;
             resourceInputs["severityIds"] = args?.severityIds;
             resourceInputs["slug"] = args?.slug;
@@ -236,6 +254,14 @@ export interface WorkflowAlertState {
     description?: pulumi.Input<string | undefined>;
     enabled?: pulumi.Input<boolean | undefined>;
     environmentIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Slack channels notified when a run of this workflow fails. Used when `failureNotificationMode` is `custom`.
+     */
+    failureNotificationChannels?: pulumi.Input<pulumi.Input<inputs.WorkflowAlertFailureNotificationChannel>[] | undefined>;
+    /**
+     * Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failureNotificationChannels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.
+     */
+    failureNotificationMode?: pulumi.Input<string | undefined>;
     functionalityIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Owning team IDs. Requires team-scoped workflows.
@@ -272,6 +298,10 @@ export interface WorkflowAlertState {
      * Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.
      */
     repeatOns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false
+     */
+    runOncePerResource?: pulumi.Input<boolean | undefined>;
     serviceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     severityIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -315,6 +345,14 @@ export interface WorkflowAlertArgs {
     description?: pulumi.Input<string | undefined>;
     enabled?: pulumi.Input<boolean | undefined>;
     environmentIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Slack channels notified when a run of this workflow fails. Used when `failureNotificationMode` is `custom`.
+     */
+    failureNotificationChannels?: pulumi.Input<pulumi.Input<inputs.WorkflowAlertFailureNotificationChannel>[] | undefined>;
+    /**
+     * Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failureNotificationChannels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.
+     */
+    failureNotificationMode?: pulumi.Input<string | undefined>;
     functionalityIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Owning team IDs. Requires team-scoped workflows.
@@ -351,6 +389,10 @@ export interface WorkflowAlertArgs {
      * Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.
      */
     repeatOns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false
+     */
+    runOncePerResource?: pulumi.Input<boolean | undefined>;
     serviceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     severityIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
