@@ -19,6 +19,9 @@
         "skipLibCheck": true
     },
     "files": [
+        "aiInstruction.ts",
+        "aiInvestigationRule.ts",
+        "alertConfiguration.ts",
         "alertField.ts",
         "alertGroup.ts",
         "alertRoute.ts",
@@ -128,6 +131,7 @@
         "getWorkflowGroup.ts",
         "getWorkflowTask.ts",
         "heartbeat.ts",
+        "incident.ts",
         "incidentPermissionSet.ts",
         "incidentPermissionSetBoolean.ts",
         "incidentPermissionSetResource.ts",

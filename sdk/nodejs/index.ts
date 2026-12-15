@@ -5,6 +5,21 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "./utilities";
 
 // Export members:
+export { AiInstructionArgs, AiInstructionState } from "./aiInstruction";
+export type AiInstruction = import("./aiInstruction").AiInstruction;
+export const AiInstruction: typeof import("./aiInstruction").AiInstruction = null as any;
+utilities.lazyLoad(exports, ["AiInstruction"], () => require("./aiInstruction"));
+
+export { AiInvestigationRuleArgs, AiInvestigationRuleState } from "./aiInvestigationRule";
+export type AiInvestigationRule = import("./aiInvestigationRule").AiInvestigationRule;
+export const AiInvestigationRule: typeof import("./aiInvestigationRule").AiInvestigationRule = null as any;
+utilities.lazyLoad(exports, ["AiInvestigationRule"], () => require("./aiInvestigationRule"));
+
+export { AlertConfigurationArgs, AlertConfigurationState } from "./alertConfiguration";
+export type AlertConfiguration = import("./alertConfiguration").AlertConfiguration;
+export const AlertConfiguration: typeof import("./alertConfiguration").AlertConfiguration = null as any;
+utilities.lazyLoad(exports, ["AlertConfiguration"], () => require("./alertConfiguration"));
+
 export { AlertFieldArgs, AlertFieldState } from "./alertField";
 export type AlertField = import("./alertField").AlertField;
 export const AlertField: typeof import("./alertField").AlertField = null as any;
@@ -539,6 +554,11 @@ export { HeartbeatArgs, HeartbeatState } from "./heartbeat";
 export type Heartbeat = import("./heartbeat").Heartbeat;
 export const Heartbeat: typeof import("./heartbeat").Heartbeat = null as any;
 utilities.lazyLoad(exports, ["Heartbeat"], () => require("./heartbeat"));
+
+export { IncidentArgs, IncidentState } from "./incident";
+export type Incident = import("./incident").Incident;
+export const Incident: typeof import("./incident").Incident = null as any;
+utilities.lazyLoad(exports, ["Incident"], () => require("./incident"));
 
 export { IncidentPermissionSetArgs, IncidentPermissionSetState } from "./incidentPermissionSet";
 export type IncidentPermissionSet = import("./incidentPermissionSet").IncidentPermissionSet;
@@ -1547,6 +1567,12 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "rootly:index/aiInstruction:AiInstruction":
+                return new AiInstruction(name, <any>undefined, { urn })
+            case "rootly:index/aiInvestigationRule:AiInvestigationRule":
+                return new AiInvestigationRule(name, <any>undefined, { urn })
+            case "rootly:index/alertConfiguration:AlertConfiguration":
+                return new AlertConfiguration(name, <any>undefined, { urn })
             case "rootly:index/alertField:AlertField":
                 return new AlertField(name, <any>undefined, { urn })
             case "rootly:index/alertGroup:AlertGroup":
@@ -1623,6 +1649,8 @@ const _module = {
                 return new Functionality(name, <any>undefined, { urn })
             case "rootly:index/heartbeat:Heartbeat":
                 return new Heartbeat(name, <any>undefined, { urn })
+            case "rootly:index/incident:Incident":
+                return new Incident(name, <any>undefined, { urn })
             case "rootly:index/incidentPermissionSet:IncidentPermissionSet":
                 return new IncidentPermissionSet(name, <any>undefined, { urn })
             case "rootly:index/incidentPermissionSetBoolean:IncidentPermissionSetBoolean":
@@ -2024,6 +2052,9 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("rootly", "index/aiInstruction", _module)
+pulumi.runtime.registerResourceModule("rootly", "index/aiInvestigationRule", _module)
+pulumi.runtime.registerResourceModule("rootly", "index/alertConfiguration", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/alertField", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/alertGroup", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/alertRoute", _module)
@@ -2062,6 +2093,7 @@ pulumi.runtime.registerResourceModule("rootly", "index/formSet", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/formSetCondition", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/functionality", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/heartbeat", _module)
+pulumi.runtime.registerResourceModule("rootly", "index/incident", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/incidentPermissionSet", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/incidentPermissionSetBoolean", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/incidentPermissionSetResource", _module)

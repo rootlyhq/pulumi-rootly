@@ -167,6 +167,10 @@ export class Team extends pulumi.CustomResource {
      */
     declare public readonly slug: pulumi.Output<string>;
     /**
+     * Mirror team membership changes to the Slack user groups listed in `slackAliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
+     */
+    declare public readonly syncMembersWithSlackAliases: pulumi.Output<boolean>;
+    /**
      * The user ids of the members of this team.
      */
     declare public readonly userIds: pulumi.Output<number[]>;
@@ -213,6 +217,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["slackAliases"] = state?.slackAliases;
             resourceInputs["slackChannels"] = state?.slackChannels;
             resourceInputs["slug"] = state?.slug;
+            resourceInputs["syncMembersWithSlackAliases"] = state?.syncMembersWithSlackAliases;
             resourceInputs["userIds"] = state?.userIds;
             resourceInputs["victorOpsId"] = state?.victorOpsId;
         } else {
@@ -242,6 +247,7 @@ export class Team extends pulumi.CustomResource {
             resourceInputs["slackAliases"] = args?.slackAliases;
             resourceInputs["slackChannels"] = args?.slackChannels;
             resourceInputs["slug"] = args?.slug;
+            resourceInputs["syncMembersWithSlackAliases"] = args?.syncMembersWithSlackAliases;
             resourceInputs["userIds"] = args?.userIds;
             resourceInputs["victorOpsId"] = args?.victorOpsId;
         }
@@ -354,6 +360,10 @@ export interface TeamState {
      * @deprecated `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
      */
     slug?: pulumi.Input<string | undefined>;
+    /**
+     * Mirror team membership changes to the Slack user groups listed in `slackAliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
+     */
+    syncMembersWithSlackAliases?: pulumi.Input<boolean | undefined>;
     /**
      * The user ids of the members of this team.
      */
@@ -468,6 +478,10 @@ export interface TeamArgs {
      * @deprecated `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
      */
     slug?: pulumi.Input<string | undefined>;
+    /**
+     * Mirror team membership changes to the Slack user groups listed in `slackAliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
+     */
+    syncMembersWithSlackAliases?: pulumi.Input<boolean | undefined>;
     /**
      * The user ids of the members of this team.
      */

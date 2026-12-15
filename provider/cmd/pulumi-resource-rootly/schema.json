@@ -66,6 +66,88 @@
         }
     },
     "types": {
+        "rootly:index/AiInvestigationRuleCondition:AiInvestigationRuleCondition": {
+            "properties": {
+                "field": {
+                    "type": "string",
+                    "description": "Alert: \u003cspan pulumi-lang-nodejs=\"`summary`\" pulumi-lang-dotnet=\"`Summary`\" pulumi-lang-go=\"`summary`\" pulumi-lang-python=\"`summary`\" pulumi-lang-yaml=\"`summary`\" pulumi-lang-java=\"`summary`\" pulumi-lang-hcl=\"`summary`\"\u003e`summary`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`description`\" pulumi-lang-dotnet=\"`Description`\" pulumi-lang-go=\"`description`\" pulumi-lang-python=\"`description`\" pulumi-lang-yaml=\"`description`\" pulumi-lang-java=\"`description`\" pulumi-lang-hcl=\"`description`\"\u003e`description`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`urgency`\" pulumi-lang-dotnet=\"`Urgency`\" pulumi-lang-go=\"`urgency`\" pulumi-lang-python=\"`urgency`\" pulumi-lang-yaml=\"`urgency`\" pulumi-lang-java=\"`urgency`\" pulumi-lang-hcl=\"`urgency`\"\u003e`urgency`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`source`\" pulumi-lang-dotnet=\"`Source`\" pulumi-lang-go=\"`source`\" pulumi-lang-python=\"`source`\" pulumi-lang-yaml=\"`source`\" pulumi-lang-java=\"`source`\" pulumi-lang-hcl=\"`source`\"\u003e`source`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`status`\" pulumi-lang-dotnet=\"`Status`\" pulumi-lang-go=\"`status`\" pulumi-lang-python=\"`status`\" pulumi-lang-yaml=\"`status`\" pulumi-lang-java=\"`status`\" pulumi-lang-hcl=\"`status`\"\u003e`status`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`groupStatus`\" pulumi-lang-dotnet=\"`GroupStatus`\" pulumi-lang-go=\"`groupStatus`\" pulumi-lang-python=\"`group_status`\" pulumi-lang-yaml=\"`groupStatus`\" pulumi-lang-java=\"`groupStatus`\" pulumi-lang-hcl=\"`group_status`\"\u003e`groupStatus`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`payload`\" pulumi-lang-dotnet=\"`Payload`\" pulumi-lang-go=\"`payload`\" pulumi-lang-python=\"`payload`\" pulumi-lang-yaml=\"`payload`\" pulumi-lang-java=\"`payload`\" pulumi-lang-hcl=\"`payload`\"\u003e`payload`\u003c/span\u003e or `alert_field:\u003cUUID\u003e`. Incident: \u003cspan pulumi-lang-nodejs=\"`severity`\" pulumi-lang-dotnet=\"`Severity`\" pulumi-lang-go=\"`severity`\" pulumi-lang-python=\"`severity`\" pulumi-lang-yaml=\"`severity`\" pulumi-lang-java=\"`severity`\" pulumi-lang-hcl=\"`severity`\"\u003e`severity`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`services`\" pulumi-lang-dotnet=\"`Services`\" pulumi-lang-go=\"`services`\" pulumi-lang-python=\"`services`\" pulumi-lang-yaml=\"`services`\" pulumi-lang-java=\"`services`\" pulumi-lang-hcl=\"`services`\"\u003e`services`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`groups`\" pulumi-lang-dotnet=\"`Groups`\" pulumi-lang-go=\"`groups`\" pulumi-lang-python=\"`groups`\" pulumi-lang-yaml=\"`groups`\" pulumi-lang-java=\"`groups`\" pulumi-lang-hcl=\"`groups`\"\u003e`groups`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`incidentTypes`\" pulumi-lang-dotnet=\"`IncidentTypes`\" pulumi-lang-go=\"`incidentTypes`\" pulumi-lang-python=\"`incident_types`\" pulumi-lang-yaml=\"`incidentTypes`\" pulumi-lang-java=\"`incidentTypes`\" pulumi-lang-hcl=\"`incident_types`\"\u003e`incidentTypes`\u003c/span\u003e.\n"
+                },
+                "key": {
+                    "type": "string",
+                    "description": "JSON path into the payload, when \u003cspan pulumi-lang-nodejs=\"`field`\" pulumi-lang-dotnet=\"`Field`\" pulumi-lang-go=\"`field`\" pulumi-lang-python=\"`field`\" pulumi-lang-yaml=\"`field`\" pulumi-lang-java=\"`field`\" pulumi-lang-hcl=\"`field`\"\u003e`field`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`payload`\" pulumi-lang-dotnet=\"`Payload`\" pulumi-lang-go=\"`payload`\" pulumi-lang-python=\"`payload`\" pulumi-lang-yaml=\"`payload`\" pulumi-lang-java=\"`payload`\" pulumi-lang-hcl=\"`payload`\"\u003e`payload`\u003c/span\u003e.\n"
+                },
+                "operator": {
+                    "type": "string",
+                    "description": "Value must be one of \u003cspan pulumi-lang-nodejs=\"`isOneOf`\" pulumi-lang-dotnet=\"`IsOneOf`\" pulumi-lang-go=\"`isOneOf`\" pulumi-lang-python=\"`is_one_of`\" pulumi-lang-yaml=\"`isOneOf`\" pulumi-lang-java=\"`isOneOf`\" pulumi-lang-hcl=\"`is_one_of`\"\u003e`isOneOf`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`containsOneOf`\" pulumi-lang-dotnet=\"`ContainsOneOf`\" pulumi-lang-go=\"`containsOneOf`\" pulumi-lang-python=\"`contains_one_of`\" pulumi-lang-yaml=\"`containsOneOf`\" pulumi-lang-java=\"`containsOneOf`\" pulumi-lang-hcl=\"`contains_one_of`\"\u003e`containsOneOf`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`isNotOneOf`\" pulumi-lang-dotnet=\"`IsNotOneOf`\" pulumi-lang-go=\"`isNotOneOf`\" pulumi-lang-python=\"`is_not_one_of`\" pulumi-lang-yaml=\"`isNotOneOf`\" pulumi-lang-java=\"`isNotOneOf`\" pulumi-lang-hcl=\"`is_not_one_of`\"\u003e`isNotOneOf`\u003c/span\u003e.\n"
+                },
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Values to compare against.\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "field",
+                "operator",
+                "values"
+            ]
+        },
+        "rootly:index/AlertConfigurationAlertAcknowledgment:AlertConfigurationAlertAcknowledgment": {
+            "properties": {
+                "retriggerManualAlerts": {
+                    "type": "boolean",
+                    "description": "Whether alerts created from a manual page also re-trigger. Changing it is rejected with 422 until the manual page re-trigger opt-out is enabled for the team.\n"
+                },
+                "timeoutEnabled": {
+                    "type": "boolean",
+                    "description": "Re-trigger an acknowledged alert after the timeout.\n"
+                },
+                "timeoutMinutes": {
+                    "type": "integer",
+                    "description": "Minutes before an acknowledged alert re-triggers. Possible values: \u003cspan pulumi-lang-nodejs=\"`10`\" pulumi-lang-dotnet=\"`10`\" pulumi-lang-go=\"`10`\" pulumi-lang-python=\"`10`\" pulumi-lang-yaml=\"`10`\" pulumi-lang-java=\"`10`\" pulumi-lang-hcl=\"`10`\"\u003e`10`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`20`\" pulumi-lang-dotnet=\"`20`\" pulumi-lang-go=\"`20`\" pulumi-lang-python=\"`20`\" pulumi-lang-yaml=\"`20`\" pulumi-lang-java=\"`20`\" pulumi-lang-hcl=\"`20`\"\u003e`20`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`30`\" pulumi-lang-dotnet=\"`30`\" pulumi-lang-go=\"`30`\" pulumi-lang-python=\"`30`\" pulumi-lang-yaml=\"`30`\" pulumi-lang-java=\"`30`\" pulumi-lang-hcl=\"`30`\"\u003e`30`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`40`\" pulumi-lang-dotnet=\"`40`\" pulumi-lang-go=\"`40`\" pulumi-lang-python=\"`40`\" pulumi-lang-yaml=\"`40`\" pulumi-lang-java=\"`40`\" pulumi-lang-hcl=\"`40`\"\u003e`40`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`50`\" pulumi-lang-dotnet=\"`50`\" pulumi-lang-go=\"`50`\" pulumi-lang-python=\"`50`\" pulumi-lang-yaml=\"`50`\" pulumi-lang-java=\"`50`\" pulumi-lang-hcl=\"`50`\"\u003e`50`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`60`\" pulumi-lang-dotnet=\"`60`\" pulumi-lang-go=\"`60`\" pulumi-lang-python=\"`60`\" pulumi-lang-yaml=\"`60`\" pulumi-lang-java=\"`60`\" pulumi-lang-hcl=\"`60`\"\u003e`60`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`90`\" pulumi-lang-dotnet=\"`90`\" pulumi-lang-go=\"`90`\" pulumi-lang-python=\"`90`\" pulumi-lang-yaml=\"`90`\" pulumi-lang-java=\"`90`\" pulumi-lang-hcl=\"`90`\"\u003e`90`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`120`\" pulumi-lang-dotnet=\"`120`\" pulumi-lang-go=\"`120`\" pulumi-lang-python=\"`120`\" pulumi-lang-yaml=\"`120`\" pulumi-lang-java=\"`120`\" pulumi-lang-hcl=\"`120`\"\u003e`120`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`180`\" pulumi-lang-dotnet=\"`180`\" pulumi-lang-go=\"`180`\" pulumi-lang-python=\"`180`\" pulumi-lang-yaml=\"`180`\" pulumi-lang-java=\"`180`\" pulumi-lang-hcl=\"`180`\"\u003e`180`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`240`\" pulumi-lang-dotnet=\"`240`\" pulumi-lang-go=\"`240`\" pulumi-lang-python=\"`240`\" pulumi-lang-yaml=\"`240`\" pulumi-lang-java=\"`240`\" pulumi-lang-hcl=\"`240`\"\u003e`240`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`300`\" pulumi-lang-dotnet=\"`300`\" pulumi-lang-go=\"`300`\" pulumi-lang-python=\"`300`\" pulumi-lang-yaml=\"`300`\" pulumi-lang-java=\"`300`\" pulumi-lang-hcl=\"`300`\"\u003e`300`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`360`\" pulumi-lang-dotnet=\"`360`\" pulumi-lang-go=\"`360`\" pulumi-lang-python=\"`360`\" pulumi-lang-yaml=\"`360`\" pulumi-lang-java=\"`360`\" pulumi-lang-hcl=\"`360`\"\u003e`360`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`720`\" pulumi-lang-dotnet=\"`720`\" pulumi-lang-go=\"`720`\" pulumi-lang-python=\"`720`\" pulumi-lang-yaml=\"`720`\" pulumi-lang-java=\"`720`\" pulumi-lang-hcl=\"`720`\"\u003e`720`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`1440`\" pulumi-lang-dotnet=\"`1440`\" pulumi-lang-go=\"`1440`\" pulumi-lang-python=\"`1440`\" pulumi-lang-yaml=\"`1440`\" pulumi-lang-java=\"`1440`\" pulumi-lang-hcl=\"`1440`\"\u003e`1440`\u003c/span\u003e.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "retriggerManualAlerts",
+                        "timeoutEnabled",
+                        "timeoutMinutes"
+                    ]
+                }
+            }
+        },
+        "rootly:index/AlertConfigurationDefaultUserNotificationSettings:AlertConfigurationDefaultUserNotificationSettings": {
+            "properties": {
+                "audibleContactTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Channels enabled on a newly created user's audible notification rule. At least one channel is required. Possible values: \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sms`\" pulumi-lang-dotnet=\"`Sms`\" pulumi-lang-go=\"`sms`\" pulumi-lang-python=\"`sms`\" pulumi-lang-yaml=\"`sms`\" pulumi-lang-java=\"`sms`\" pulumi-lang-hcl=\"`sms`\"\u003e`sms`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`call`\" pulumi-lang-dotnet=\"`Call`\" pulumi-lang-go=\"`call`\" pulumi-lang-python=\"`call`\" pulumi-lang-yaml=\"`call`\" pulumi-lang-java=\"`call`\" pulumi-lang-hcl=\"`call`\"\u003e`call`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`device`\" pulumi-lang-dotnet=\"`Device`\" pulumi-lang-go=\"`device`\" pulumi-lang-python=\"`device`\" pulumi-lang-yaml=\"`device`\" pulumi-lang-java=\"`device`\" pulumi-lang-hcl=\"`device`\"\u003e`device`\u003c/span\u003e. At least one value is required.\n"
+                },
+                "quietContactTypes": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Channels enabled on a newly created user's quiet notification rule. At least one channel is required. Possible values: \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sms`\" pulumi-lang-dotnet=\"`Sms`\" pulumi-lang-go=\"`sms`\" pulumi-lang-python=\"`sms`\" pulumi-lang-yaml=\"`sms`\" pulumi-lang-java=\"`sms`\" pulumi-lang-hcl=\"`sms`\"\u003e`sms`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`call`\" pulumi-lang-dotnet=\"`Call`\" pulumi-lang-go=\"`call`\" pulumi-lang-python=\"`call`\" pulumi-lang-yaml=\"`call`\" pulumi-lang-java=\"`call`\" pulumi-lang-hcl=\"`call`\"\u003e`call`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`device`\" pulumi-lang-dotnet=\"`Device`\" pulumi-lang-go=\"`device`\" pulumi-lang-python=\"`device`\" pulumi-lang-yaml=\"`device`\" pulumi-lang-java=\"`device`\" pulumi-lang-hcl=\"`device`\"\u003e`device`\u003c/span\u003e. At least one value is required.\n"
+                }
+            },
+            "type": "object",
+            "language": {
+                "nodejs": {
+                    "requiredOutputs": [
+                        "audibleContactTypes",
+                        "quietContactTypes"
+                    ]
+                }
+            }
+        },
         "rootly:index/AlertGroupAttribute:AlertGroupAttribute": {
             "properties": {
                 "jsonPath": {
@@ -184,6 +266,13 @@
         },
         "rootly:index/AlertRouteRule:AlertRouteRule": {
             "properties": {
+                "alertsSourceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The alert sources this rule applies to. Each must be one of the route's \u003cspan pulumi-lang-nodejs=\"`alertsSourceIds`\" pulumi-lang-dotnet=\"`AlertsSourceIds`\" pulumi-lang-go=\"`alertsSourceIds`\" pulumi-lang-python=\"`alerts_source_ids`\" pulumi-lang-yaml=\"`alertsSourceIds`\" pulumi-lang-java=\"`alertsSourceIds`\" pulumi-lang-hcl=\"`alerts_source_ids`\"\u003e`alertsSourceIds`\u003c/span\u003e. Leave empty to apply the rule to every source on the route. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization.\n"
+                },
                 "conditionGroups": {
                     "type": "array",
                     "items": {
@@ -298,9 +387,17 @@
                     "type": "string",
                     "description": "Dynamic destinations only. The catalog the matched entity belongs to: `CatalogEntity` for a custom catalog. Value must be one of `Service`, `Group`, `Functionality`, `CatalogEntity`.\n"
                 },
+                "fallbackTargetId": {
+                    "type": "string",
+                    "description": "Dynamic destinations only. The ID of the fallback destination. Set together with \u003cspan pulumi-lang-nodejs=\"`fallbackTargetType`\" pulumi-lang-dotnet=\"`FallbackTargetType`\" pulumi-lang-go=\"`fallbackTargetType`\" pulumi-lang-python=\"`fallback_target_type`\" pulumi-lang-yaml=\"`fallbackTargetType`\" pulumi-lang-java=\"`fallbackTargetType`\" pulumi-lang-hcl=\"`fallback_target_type`\"\u003e`fallbackTargetType`\u003c/span\u003e.\n"
+                },
+                "fallbackTargetType": {
+                    "type": "string",
+                    "description": "Dynamic destinations only. The type of the destination paged when no catalog entity matches, more than one matches, or the lookup fails. Set together with \u003cspan pulumi-lang-nodejs=\"`fallbackTargetId`\" pulumi-lang-dotnet=\"`FallbackTargetId`\" pulumi-lang-go=\"`fallbackTargetId`\" pulumi-lang-python=\"`fallback_target_id`\" pulumi-lang-yaml=\"`fallbackTargetId`\" pulumi-lang-java=\"`fallbackTargetId`\" pulumi-lang-hcl=\"`fallback_target_id`\"\u003e`fallbackTargetId`\u003c/span\u003e. Only available when dynamic alert routing is enabled for the organization. Value must be one of `Service`, `Group`, `Functionality`, `EscalationPolicy`, `CatalogEntity`.\n"
+                },
                 "matchKeys": {
                     "$ref": "#/types/rootly:index/AlertRouteRuleDestinationMatchKeys:AlertRouteRuleDestinationMatchKeys",
-                    "description": "Dynamic destinations only. How an alert value is matched to a catalog entity property.\n"
+                    "description": "Dynamic destinations only. How an alert value is matched to a catalog entity property. A second match key narrows the match to entities that match both. A second match key is only available when dynamic alert routing is enabled for the organization.\n"
                 },
                 "targetId": {
                     "type": "string",
@@ -315,6 +412,14 @@
         },
         "rootly:index/AlertRouteRuleDestinationMatchKeys:AlertRouteRuleDestinationMatchKeys": {
             "properties": {
+                "ignoreCase": {
+                    "type": "boolean",
+                    "description": "Whether letter case is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.\n"
+                },
+                "ignoreWhitespace": {
+                    "type": "boolean",
+                    "description": "Whether whitespace is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.\n"
+                },
                 "propertyRef": {
                     "type": "string",
                     "description": "The catalog property to match: `builtin:\u003cname\u003e` (for example `builtin:name` or `builtin:external_id`) or the ID of a text catalog field.\n"
@@ -326,6 +431,14 @@
                 "sourceRef": {
                     "type": "string",
                     "description": "A JSONPath into the payload for \u003cspan pulumi-lang-nodejs=\"`payload`\" pulumi-lang-dotnet=\"`Payload`\" pulumi-lang-go=\"`payload`\" pulumi-lang-python=\"`payload`\" pulumi-lang-yaml=\"`payload`\" pulumi-lang-java=\"`payload`\" pulumi-lang-hcl=\"`payload`\"\u003e`payload`\u003c/span\u003e, an alert attribute name for \u003cspan pulumi-lang-nodejs=\"`attribute`\" pulumi-lang-dotnet=\"`Attribute`\" pulumi-lang-go=\"`attribute`\" pulumi-lang-python=\"`attribute`\" pulumi-lang-yaml=\"`attribute`\" pulumi-lang-java=\"`attribute`\" pulumi-lang-hcl=\"`attribute`\"\u003e`attribute`\u003c/span\u003e, or an alert field ID for \u003cspan pulumi-lang-nodejs=\"`alertField`\" pulumi-lang-dotnet=\"`AlertField`\" pulumi-lang-go=\"`alertField`\" pulumi-lang-python=\"`alert_field`\" pulumi-lang-yaml=\"`alertField`\" pulumi-lang-java=\"`alertField`\" pulumi-lang-hcl=\"`alert_field`\"\u003e`alertField`\u003c/span\u003e.\n"
+                },
+                "stripPrefix": {
+                    "type": "string",
+                    "description": "Text removed from the start of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.\n"
+                },
+                "stripSuffix": {
+                    "type": "string",
+                    "description": "Text removed from the end of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.\n"
                 }
             },
             "type": "object",
@@ -2292,7 +2405,7 @@
                 },
                 "name": {
                     "type": "string",
-                    "description": "Slack channel name\n"
+                    "description": "Slack channel name. Rootly looks it up from \u003cspan pulumi-lang-nodejs=\"`id`\" pulumi-lang-dotnet=\"`Id`\" pulumi-lang-go=\"`id`\" pulumi-lang-python=\"`id`\" pulumi-lang-yaml=\"`id`\" pulumi-lang-java=\"`id`\" pulumi-lang-hcl=\"`id`\"\u003e`id`\u003c/span\u003e, so any configured value is ignored. It will become read-only in the next major version.\n"
                 }
             },
             "type": "object",
@@ -2552,6 +2665,23 @@
                     ]
                 }
             }
+        },
+        "rootly:index/WorkflowAlertFailureNotificationChannel:WorkflowAlertFailureNotificationChannel": {
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "Slack channel ID. Liquid is allowed, for example `{{ incident.slack_channel_id }}` for the incident channel.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "Slack channel name\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "id",
+                "name"
+            ]
         },
         "rootly:index/WorkflowAlertTriggerParams:WorkflowAlertTriggerParams": {
             "properties": {
@@ -11436,6 +11566,270 @@
         }
     },
     "resources": {
+        "rootly:index/aiInstruction:AiInstruction": {
+            "description": "Manages the team-wide AI instruction for one surface. Requires a personal or organization API key (team API keys get a 404) and AI instructions enabled for the team; the \u003cspan pulumi-lang-nodejs=\"`sre`\" pulumi-lang-dotnet=\"`Sre`\" pulumi-lang-go=\"`sre`\" pulumi-lang-python=\"`sre`\" pulumi-lang-yaml=\"`sre`\" pulumi-lang-java=\"`sre`\" pulumi-lang-hcl=\"`sre`\"\u003e`sre`\u003c/span\u003e surface also needs AI SRE enabled. Import with the surface as the ID: \u003cspan pulumi-lang-nodejs=\"`global`\" pulumi-lang-dotnet=\"`Global`\" pulumi-lang-go=\"`global`\" pulumi-lang-python=\"`global`\" pulumi-lang-yaml=\"`global`\" pulumi-lang-java=\"`global`\" pulumi-lang-hcl=\"`global`\"\u003e`global`\u003c/span\u003e or \u003cspan pulumi-lang-nodejs=\"`sre`\" pulumi-lang-dotnet=\"`Sre`\" pulumi-lang-go=\"`sre`\" pulumi-lang-python=\"`sre`\" pulumi-lang-yaml=\"`sre`\" pulumi-lang-java=\"`sre`\" pulumi-lang-hcl=\"`sre`\"\u003e`sre`\u003c/span\u003e.\n\n## Example Usage\n\n```shell\nresource \"rootly_ai_instruction\" \"sre\" {\n  surface = \"sre\"\n  body    = file(\"${path.module}/ai-sre-instructions.md\")\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.AiInstruction \" pulumi-lang-dotnet=\"\nrootly.AiInstruction \" pulumi-lang-go=\"\nAiInstruction \" pulumi-lang-python=\"\nAiInstruction \" pulumi-lang-yaml=\"\nrootly.AiInstruction \" pulumi-lang-java=\"\nrootly.AiInstruction \" pulumi-lang-hcl=\"\nrootly_ai_instruction \"\u003e\nrootly.AiInstruction \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/aiInstruction:AiInstruction primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
+            "properties": {
+                "body": {
+                    "type": "string",
+                    "description": "The instruction text, at most 20,000 characters. Rootly trims leading and trailing whitespace, so a trailing newline from `file()` does not cause a diff.\n"
+                },
+                "source": {
+                    "type": "string",
+                    "description": "The active source: \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e while this resource manages it.\n"
+                },
+                "surface": {
+                    "type": "string",
+                    "description": "Which instruction to manage. Value must be one of \u003cspan pulumi-lang-nodejs=\"`global`\" pulumi-lang-dotnet=\"`Global`\" pulumi-lang-go=\"`global`\" pulumi-lang-python=\"`global`\" pulumi-lang-yaml=\"`global`\" pulumi-lang-java=\"`global`\" pulumi-lang-hcl=\"`global`\"\u003e`global`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sre`\" pulumi-lang-dotnet=\"`Sre`\" pulumi-lang-go=\"`sre`\" pulumi-lang-python=\"`sre`\" pulumi-lang-yaml=\"`sre`\" pulumi-lang-java=\"`sre`\" pulumi-lang-hcl=\"`sre`\"\u003e`sre`\u003c/span\u003e.\n"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "body",
+                "source",
+                "surface",
+                "updatedAt"
+            ],
+            "inputProperties": {
+                "body": {
+                    "type": "string",
+                    "description": "The instruction text, at most 20,000 characters. Rootly trims leading and trailing whitespace, so a trailing newline from `file()` does not cause a diff.\n"
+                },
+                "surface": {
+                    "type": "string",
+                    "description": "Which instruction to manage. Value must be one of \u003cspan pulumi-lang-nodejs=\"`global`\" pulumi-lang-dotnet=\"`Global`\" pulumi-lang-go=\"`global`\" pulumi-lang-python=\"`global`\" pulumi-lang-yaml=\"`global`\" pulumi-lang-java=\"`global`\" pulumi-lang-hcl=\"`global`\"\u003e`global`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sre`\" pulumi-lang-dotnet=\"`Sre`\" pulumi-lang-go=\"`sre`\" pulumi-lang-python=\"`sre`\" pulumi-lang-yaml=\"`sre`\" pulumi-lang-java=\"`sre`\" pulumi-lang-hcl=\"`sre`\"\u003e`sre`\u003c/span\u003e.\n",
+                    "willReplaceOnChanges": true
+                }
+            },
+            "requiredInputs": [
+                "body",
+                "surface"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AiInstruction resources.\n",
+                "properties": {
+                    "body": {
+                        "type": "string",
+                        "description": "The instruction text, at most 20,000 characters. Rootly trims leading and trailing whitespace, so a trailing newline from `file()` does not cause a diff.\n"
+                    },
+                    "source": {
+                        "type": "string",
+                        "description": "The active source: \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e while this resource manages it.\n"
+                    },
+                    "surface": {
+                        "type": "string",
+                        "description": "Which instruction to manage. Value must be one of \u003cspan pulumi-lang-nodejs=\"`global`\" pulumi-lang-dotnet=\"`Global`\" pulumi-lang-go=\"`global`\" pulumi-lang-python=\"`global`\" pulumi-lang-yaml=\"`global`\" pulumi-lang-java=\"`global`\" pulumi-lang-hcl=\"`global`\"\u003e`global`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sre`\" pulumi-lang-dotnet=\"`Sre`\" pulumi-lang-go=\"`sre`\" pulumi-lang-python=\"`sre`\" pulumi-lang-yaml=\"`sre`\" pulumi-lang-java=\"`sre`\" pulumi-lang-hcl=\"`sre`\"\u003e`sre`\u003c/span\u003e.\n",
+                        "willReplaceOnChanges": true
+                    },
+                    "updatedAt": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "rootly:index/aiInvestigationRule:AiInvestigationRule": {
+            "description": "Manages an AI SRE investigation rule: which alerts or incidents AI SRE investigates, and how. Requires a personal or organization API key (team API keys get a 404) and AI SRE enabled for the team.\n\n## Example Usage\n\n```shell\nresource \"rootly_ai_investigation_rule\" \"checkout_errors\" {\n  name             = \"Checkout error alerts\"\n  resource_type    = \"alert\"\n  status           = \"auto_run\"\n  cooldown_seconds = 900\n  instruction      = \"Start with the checkout service's recent deploys.\"\n\n  conditions {\n    field    = \"source\"\n    operator = \"is_one_of\"\n    values   = [\"datadog\"]\n  }\n\n  conditions {\n    field    = \"payload\"\n    key      = \"service\"\n    operator = \"is_one_of\"\n    values   = [\"checkout\"]\n  }\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.AiInvestigationRule \" pulumi-lang-dotnet=\"\nrootly.AiInvestigationRule \" pulumi-lang-go=\"\nAiInvestigationRule \" pulumi-lang-python=\"\nAiInvestigationRule \" pulumi-lang-yaml=\"\nrootly.AiInvestigationRule \" pulumi-lang-java=\"\nrootly.AiInvestigationRule \" pulumi-lang-hcl=\"\nrootly_ai_investigation_rule \"\u003e\nrootly.AiInvestigationRule \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/aiInvestigationRule:AiInvestigationRule primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
+            "properties": {
+                "conditions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rootly:index/AiInvestigationRuleCondition:AiInvestigationRuleCondition"
+                    },
+                    "description": "All conditions must match. Leave empty to match every alert or incident of \u003cspan pulumi-lang-nodejs=\"`resourceType`\" pulumi-lang-dotnet=\"`ResourceType`\" pulumi-lang-go=\"`resourceType`\" pulumi-lang-python=\"`resource_type`\" pulumi-lang-yaml=\"`resourceType`\" pulumi-lang-java=\"`resourceType`\" pulumi-lang-hcl=\"`resource_type`\"\u003e`resourceType`\u003c/span\u003e.\n"
+                },
+                "cooldownSeconds": {
+                    "type": "integer",
+                    "description": "Minimum seconds between auto-run investigations for this rule. Defaults to 0.\n"
+                },
+                "instruction": {
+                    "type": "string",
+                    "description": "Extra instruction AI SRE follows when this rule matches.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The rule name.\n"
+                },
+                "position": {
+                    "type": "integer",
+                    "description": "Evaluation order; the first matching rule wins. Creating or deleting other rules can shift it, so leave it unset unless order matters.\n"
+                },
+                "resourceType": {
+                    "type": "string",
+                    "description": "What the rule matches. Value must be one of \u003cspan pulumi-lang-nodejs=\"`alert`\" pulumi-lang-dotnet=\"`Alert`\" pulumi-lang-go=\"`alert`\" pulumi-lang-python=\"`alert`\" pulumi-lang-yaml=\"`alert`\" pulumi-lang-java=\"`alert`\" pulumi-lang-hcl=\"`alert`\"\u003e`alert`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`incident`\" pulumi-lang-dotnet=\"`Incident`\" pulumi-lang-go=\"`incident`\" pulumi-lang-python=\"`incident`\" pulumi-lang-yaml=\"`incident`\" pulumi-lang-java=\"`incident`\" pulumi-lang-hcl=\"`incident`\"\u003e`incident`\u003c/span\u003e.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Value must be one of \u003cspan pulumi-lang-nodejs=\"`manual`\" pulumi-lang-dotnet=\"`Manual`\" pulumi-lang-go=\"`manual`\" pulumi-lang-python=\"`manual`\" pulumi-lang-yaml=\"`manual`\" pulumi-lang-java=\"`manual`\" pulumi-lang-hcl=\"`manual`\"\u003e`manual`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`autoRun`\" pulumi-lang-dotnet=\"`AutoRun`\" pulumi-lang-go=\"`autoRun`\" pulumi-lang-python=\"`auto_run`\" pulumi-lang-yaml=\"`autoRun`\" pulumi-lang-java=\"`autoRun`\" pulumi-lang-hcl=\"`auto_run`\"\u003e`autoRun`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`paused`\" pulumi-lang-dotnet=\"`Paused`\" pulumi-lang-go=\"`paused`\" pulumi-lang-python=\"`paused`\" pulumi-lang-yaml=\"`paused`\" pulumi-lang-java=\"`paused`\" pulumi-lang-hcl=\"`paused`\"\u003e`paused`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`manual`\" pulumi-lang-dotnet=\"`Manual`\" pulumi-lang-go=\"`manual`\" pulumi-lang-python=\"`manual`\" pulumi-lang-yaml=\"`manual`\" pulumi-lang-java=\"`manual`\" pulumi-lang-hcl=\"`manual`\"\u003e`manual`\u003c/span\u003e.\n"
+                }
+            },
+            "required": [
+                "cooldownSeconds",
+                "name",
+                "position",
+                "resourceType",
+                "status"
+            ],
+            "inputProperties": {
+                "conditions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rootly:index/AiInvestigationRuleCondition:AiInvestigationRuleCondition"
+                    },
+                    "description": "All conditions must match. Leave empty to match every alert or incident of \u003cspan pulumi-lang-nodejs=\"`resourceType`\" pulumi-lang-dotnet=\"`ResourceType`\" pulumi-lang-go=\"`resourceType`\" pulumi-lang-python=\"`resource_type`\" pulumi-lang-yaml=\"`resourceType`\" pulumi-lang-java=\"`resourceType`\" pulumi-lang-hcl=\"`resource_type`\"\u003e`resourceType`\u003c/span\u003e.\n"
+                },
+                "cooldownSeconds": {
+                    "type": "integer",
+                    "description": "Minimum seconds between auto-run investigations for this rule. Defaults to 0.\n"
+                },
+                "instruction": {
+                    "type": "string",
+                    "description": "Extra instruction AI SRE follows when this rule matches.\n"
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The rule name.\n"
+                },
+                "position": {
+                    "type": "integer",
+                    "description": "Evaluation order; the first matching rule wins. Creating or deleting other rules can shift it, so leave it unset unless order matters.\n"
+                },
+                "resourceType": {
+                    "type": "string",
+                    "description": "What the rule matches. Value must be one of \u003cspan pulumi-lang-nodejs=\"`alert`\" pulumi-lang-dotnet=\"`Alert`\" pulumi-lang-go=\"`alert`\" pulumi-lang-python=\"`alert`\" pulumi-lang-yaml=\"`alert`\" pulumi-lang-java=\"`alert`\" pulumi-lang-hcl=\"`alert`\"\u003e`alert`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`incident`\" pulumi-lang-dotnet=\"`Incident`\" pulumi-lang-go=\"`incident`\" pulumi-lang-python=\"`incident`\" pulumi-lang-yaml=\"`incident`\" pulumi-lang-java=\"`incident`\" pulumi-lang-hcl=\"`incident`\"\u003e`incident`\u003c/span\u003e.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "Value must be one of \u003cspan pulumi-lang-nodejs=\"`manual`\" pulumi-lang-dotnet=\"`Manual`\" pulumi-lang-go=\"`manual`\" pulumi-lang-python=\"`manual`\" pulumi-lang-yaml=\"`manual`\" pulumi-lang-java=\"`manual`\" pulumi-lang-hcl=\"`manual`\"\u003e`manual`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`autoRun`\" pulumi-lang-dotnet=\"`AutoRun`\" pulumi-lang-go=\"`autoRun`\" pulumi-lang-python=\"`auto_run`\" pulumi-lang-yaml=\"`autoRun`\" pulumi-lang-java=\"`autoRun`\" pulumi-lang-hcl=\"`auto_run`\"\u003e`autoRun`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`paused`\" pulumi-lang-dotnet=\"`Paused`\" pulumi-lang-go=\"`paused`\" pulumi-lang-python=\"`paused`\" pulumi-lang-yaml=\"`paused`\" pulumi-lang-java=\"`paused`\" pulumi-lang-hcl=\"`paused`\"\u003e`paused`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`manual`\" pulumi-lang-dotnet=\"`Manual`\" pulumi-lang-go=\"`manual`\" pulumi-lang-python=\"`manual`\" pulumi-lang-yaml=\"`manual`\" pulumi-lang-java=\"`manual`\" pulumi-lang-hcl=\"`manual`\"\u003e`manual`\u003c/span\u003e.\n"
+                }
+            },
+            "requiredInputs": [
+                "resourceType"
+            ],
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AiInvestigationRule resources.\n",
+                "properties": {
+                    "conditions": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/rootly:index/AiInvestigationRuleCondition:AiInvestigationRuleCondition"
+                        },
+                        "description": "All conditions must match. Leave empty to match every alert or incident of \u003cspan pulumi-lang-nodejs=\"`resourceType`\" pulumi-lang-dotnet=\"`ResourceType`\" pulumi-lang-go=\"`resourceType`\" pulumi-lang-python=\"`resource_type`\" pulumi-lang-yaml=\"`resourceType`\" pulumi-lang-java=\"`resourceType`\" pulumi-lang-hcl=\"`resource_type`\"\u003e`resourceType`\u003c/span\u003e.\n"
+                    },
+                    "cooldownSeconds": {
+                        "type": "integer",
+                        "description": "Minimum seconds between auto-run investigations for this rule. Defaults to 0.\n"
+                    },
+                    "instruction": {
+                        "type": "string",
+                        "description": "Extra instruction AI SRE follows when this rule matches.\n"
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The rule name.\n"
+                    },
+                    "position": {
+                        "type": "integer",
+                        "description": "Evaluation order; the first matching rule wins. Creating or deleting other rules can shift it, so leave it unset unless order matters.\n"
+                    },
+                    "resourceType": {
+                        "type": "string",
+                        "description": "What the rule matches. Value must be one of \u003cspan pulumi-lang-nodejs=\"`alert`\" pulumi-lang-dotnet=\"`Alert`\" pulumi-lang-go=\"`alert`\" pulumi-lang-python=\"`alert`\" pulumi-lang-yaml=\"`alert`\" pulumi-lang-java=\"`alert`\" pulumi-lang-hcl=\"`alert`\"\u003e`alert`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`incident`\" pulumi-lang-dotnet=\"`Incident`\" pulumi-lang-go=\"`incident`\" pulumi-lang-python=\"`incident`\" pulumi-lang-yaml=\"`incident`\" pulumi-lang-java=\"`incident`\" pulumi-lang-hcl=\"`incident`\"\u003e`incident`\u003c/span\u003e.\n"
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "Value must be one of \u003cspan pulumi-lang-nodejs=\"`manual`\" pulumi-lang-dotnet=\"`Manual`\" pulumi-lang-go=\"`manual`\" pulumi-lang-python=\"`manual`\" pulumi-lang-yaml=\"`manual`\" pulumi-lang-java=\"`manual`\" pulumi-lang-hcl=\"`manual`\"\u003e`manual`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`autoRun`\" pulumi-lang-dotnet=\"`AutoRun`\" pulumi-lang-go=\"`autoRun`\" pulumi-lang-python=\"`auto_run`\" pulumi-lang-yaml=\"`autoRun`\" pulumi-lang-java=\"`autoRun`\" pulumi-lang-hcl=\"`auto_run`\"\u003e`autoRun`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`paused`\" pulumi-lang-dotnet=\"`Paused`\" pulumi-lang-go=\"`paused`\" pulumi-lang-python=\"`paused`\" pulumi-lang-yaml=\"`paused`\" pulumi-lang-java=\"`paused`\" pulumi-lang-hcl=\"`paused`\"\u003e`paused`\u003c/span\u003e. Defaults to \u003cspan pulumi-lang-nodejs=\"`manual`\" pulumi-lang-dotnet=\"`Manual`\" pulumi-lang-go=\"`manual`\" pulumi-lang-python=\"`manual`\" pulumi-lang-yaml=\"`manual`\" pulumi-lang-java=\"`manual`\" pulumi-lang-hcl=\"`manual`\"\u003e`manual`\u003c/span\u003e.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "rootly:index/alertConfiguration:AlertConfiguration": {
+            "description": "Manages the organization's alert configuration. There is one per organization: creating this resource adopts the existing record, and destroying it only removes it from Terraform state without resetting anything in Rootly.\n\n## Example Usage\n\n```shell\nresource \"rootly_alert_configuration\" \"default\" {\n  # Requires a feature that must be enabled for your organization.\n  default_user_notification_settings = {\n    audible_contact_types = [\"call\", \"sms\", \"device\"] # High urgency\n    quiet_contact_types   = [\"email\", \"device\"]       # Low urgency\n  }\n\n  alert_acknowledgment = {\n    timeout_enabled         = true\n    timeout_minutes         = 30\n    retrigger_manual_alerts = false\n  }\n\n  manual_paging_form_settings = [\"user\", \"team\", \"escalation_policy\"]\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.AlertConfiguration \" pulumi-lang-dotnet=\"\nrootly.AlertConfiguration \" pulumi-lang-go=\"\nAlertConfiguration \" pulumi-lang-python=\"\nAlertConfiguration \" pulumi-lang-yaml=\"\nrootly.AlertConfiguration \" pulumi-lang-java=\"\nrootly.AlertConfiguration \" pulumi-lang-hcl=\"\nrootly_alert_configuration \"\u003e\nrootly.AlertConfiguration \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/alertConfiguration:AlertConfiguration primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nAn organization has a single alert configuration, so the import ID is ignored. Use any non-empty value.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
+            "properties": {
+                "alertAcknowledgment": {
+                    "$ref": "#/types/rootly:index/AlertConfigurationAlertAcknowledgment:AlertConfigurationAlertAcknowledgment",
+                    "description": "Re-trigger behaviour for acknowledged alerts. Replaces the stored object as a whole.\n"
+                },
+                "defaultUserNotificationSettings": {
+                    "$ref": "#/types/rootly:index/AlertConfigurationDefaultUserNotificationSettings:AlertConfigurationDefaultUserNotificationSettings",
+                    "description": "Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Only available to organizations with organization-wide default notification settings enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.\n"
+                },
+                "manualPagingFormSettings": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Stored entity types for the manual paging form, as configured; at least one is required. The form itself may hide a type the team cannot use yet, such as functionality. Possible values: \u003cspan pulumi-lang-nodejs=\"`escalationPolicy`\" pulumi-lang-dotnet=\"`EscalationPolicy`\" pulumi-lang-go=\"`escalationPolicy`\" pulumi-lang-python=\"`escalation_policy`\" pulumi-lang-yaml=\"`escalationPolicy`\" pulumi-lang-java=\"`escalationPolicy`\" pulumi-lang-hcl=\"`escalation_policy`\"\u003e`escalationPolicy`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`functionality`\" pulumi-lang-dotnet=\"`Functionality`\" pulumi-lang-go=\"`functionality`\" pulumi-lang-python=\"`functionality`\" pulumi-lang-yaml=\"`functionality`\" pulumi-lang-java=\"`functionality`\" pulumi-lang-hcl=\"`functionality`\"\u003e`functionality`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`service`\" pulumi-lang-dotnet=\"`Service`\" pulumi-lang-go=\"`service`\" pulumi-lang-python=\"`service`\" pulumi-lang-yaml=\"`service`\" pulumi-lang-java=\"`service`\" pulumi-lang-hcl=\"`service`\"\u003e`service`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`team`\" pulumi-lang-dotnet=\"`Team`\" pulumi-lang-go=\"`team`\" pulumi-lang-python=\"`team`\" pulumi-lang-yaml=\"`team`\" pulumi-lang-java=\"`team`\" pulumi-lang-hcl=\"`team`\"\u003e`team`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\" pulumi-lang-hcl=\"`user`\"\u003e`user`\u003c/span\u003e.\n"
+                },
+                "manualPagingUrgencyIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Only available to organizations with the manual paging urgency allowlist enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.\n"
+                }
+            },
+            "required": [
+                "alertAcknowledgment",
+                "defaultUserNotificationSettings",
+                "manualPagingFormSettings",
+                "manualPagingUrgencyIds"
+            ],
+            "inputProperties": {
+                "alertAcknowledgment": {
+                    "$ref": "#/types/rootly:index/AlertConfigurationAlertAcknowledgment:AlertConfigurationAlertAcknowledgment",
+                    "description": "Re-trigger behaviour for acknowledged alerts. Replaces the stored object as a whole.\n"
+                },
+                "defaultUserNotificationSettings": {
+                    "$ref": "#/types/rootly:index/AlertConfigurationDefaultUserNotificationSettings:AlertConfigurationDefaultUserNotificationSettings",
+                    "description": "Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Only available to organizations with organization-wide default notification settings enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.\n"
+                },
+                "manualPagingFormSettings": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Stored entity types for the manual paging form, as configured; at least one is required. The form itself may hide a type the team cannot use yet, such as functionality. Possible values: \u003cspan pulumi-lang-nodejs=\"`escalationPolicy`\" pulumi-lang-dotnet=\"`EscalationPolicy`\" pulumi-lang-go=\"`escalationPolicy`\" pulumi-lang-python=\"`escalation_policy`\" pulumi-lang-yaml=\"`escalationPolicy`\" pulumi-lang-java=\"`escalationPolicy`\" pulumi-lang-hcl=\"`escalation_policy`\"\u003e`escalationPolicy`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`functionality`\" pulumi-lang-dotnet=\"`Functionality`\" pulumi-lang-go=\"`functionality`\" pulumi-lang-python=\"`functionality`\" pulumi-lang-yaml=\"`functionality`\" pulumi-lang-java=\"`functionality`\" pulumi-lang-hcl=\"`functionality`\"\u003e`functionality`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`service`\" pulumi-lang-dotnet=\"`Service`\" pulumi-lang-go=\"`service`\" pulumi-lang-python=\"`service`\" pulumi-lang-yaml=\"`service`\" pulumi-lang-java=\"`service`\" pulumi-lang-hcl=\"`service`\"\u003e`service`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`team`\" pulumi-lang-dotnet=\"`Team`\" pulumi-lang-go=\"`team`\" pulumi-lang-python=\"`team`\" pulumi-lang-yaml=\"`team`\" pulumi-lang-java=\"`team`\" pulumi-lang-hcl=\"`team`\"\u003e`team`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\" pulumi-lang-hcl=\"`user`\"\u003e`user`\u003c/span\u003e.\n"
+                },
+                "manualPagingUrgencyIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Only available to organizations with the manual paging urgency allowlist enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.\n"
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering AlertConfiguration resources.\n",
+                "properties": {
+                    "alertAcknowledgment": {
+                        "$ref": "#/types/rootly:index/AlertConfigurationAlertAcknowledgment:AlertConfigurationAlertAcknowledgment",
+                        "description": "Re-trigger behaviour for acknowledged alerts. Replaces the stored object as a whole.\n"
+                    },
+                    "defaultUserNotificationSettings": {
+                        "$ref": "#/types/rootly:index/AlertConfigurationDefaultUserNotificationSettings:AlertConfigurationDefaultUserNotificationSettings",
+                        "description": "Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Only available to organizations with organization-wide default notification settings enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.\n"
+                    },
+                    "manualPagingFormSettings": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Stored entity types for the manual paging form, as configured; at least one is required. The form itself may hide a type the team cannot use yet, such as functionality. Possible values: \u003cspan pulumi-lang-nodejs=\"`escalationPolicy`\" pulumi-lang-dotnet=\"`EscalationPolicy`\" pulumi-lang-go=\"`escalationPolicy`\" pulumi-lang-python=\"`escalation_policy`\" pulumi-lang-yaml=\"`escalationPolicy`\" pulumi-lang-java=\"`escalationPolicy`\" pulumi-lang-hcl=\"`escalation_policy`\"\u003e`escalationPolicy`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`functionality`\" pulumi-lang-dotnet=\"`Functionality`\" pulumi-lang-go=\"`functionality`\" pulumi-lang-python=\"`functionality`\" pulumi-lang-yaml=\"`functionality`\" pulumi-lang-java=\"`functionality`\" pulumi-lang-hcl=\"`functionality`\"\u003e`functionality`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`service`\" pulumi-lang-dotnet=\"`Service`\" pulumi-lang-go=\"`service`\" pulumi-lang-python=\"`service`\" pulumi-lang-yaml=\"`service`\" pulumi-lang-java=\"`service`\" pulumi-lang-hcl=\"`service`\"\u003e`service`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`team`\" pulumi-lang-dotnet=\"`Team`\" pulumi-lang-go=\"`team`\" pulumi-lang-python=\"`team`\" pulumi-lang-yaml=\"`team`\" pulumi-lang-java=\"`team`\" pulumi-lang-hcl=\"`team`\"\u003e`team`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`user`\" pulumi-lang-dotnet=\"`User`\" pulumi-lang-go=\"`user`\" pulumi-lang-python=\"`user`\" pulumi-lang-yaml=\"`user`\" pulumi-lang-java=\"`user`\" pulumi-lang-hcl=\"`user`\"\u003e`user`\u003c/span\u003e.\n"
+                    },
+                    "manualPagingUrgencyIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Only available to organizations with the manual paging urgency allowlist enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
         "rootly:index/alertField:AlertField": {
             "description": "## Example Usage\n\n```shell\nresource \"rootly_alert_field\" \"cloud_region\" {\n  label = \"Cloud Region\"\n  kind  = \"select\"\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.AlertField \" pulumi-lang-dotnet=\"\nrootly.AlertField \" pulumi-lang-go=\"\nAlertField \" pulumi-lang-python=\"\nAlertField \" pulumi-lang-yaml=\"\nrootly.AlertField \" pulumi-lang-java=\"\nrootly.AlertField \" pulumi-lang-hcl=\"\nrootly_alert_field \"\u003e\nrootly.AlertField \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/alertField:AlertField primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
             "properties": {
@@ -11724,7 +12118,7 @@
             }
         },
         "rootly:index/alertRoute:AlertRoute": {
-            "description": "## Example Usage\n\n```shell\ndata \"rootly_user\" \"user_1\" {\n  email = \"john@example.com\"\n}\n\n# Create teams and escalation policies to set as destinations/owner teams\nresource \"rootly_team\" \"on_call_team\" {\n  name     = \"On-Call Team\"\n  user_ids = [data.rootly_user.user_1.id]\n}\n\nresource \"rootly_team\" \"security_team\" {\n  name     = \"Security Team\"\n  user_ids = [data.rootly_user.user_1.id]\n}\n\nresource \"rootly_escalation_policy\" \"production_ep\" {\n  name      = \"Production Escalation\"\n  group_ids = [rootly_team.on_call_team.id]\n}\n\nresource \"rootly_escalation_policy\" \"security_ep\" {\n  name      = \"Security Escalation\"\n  group_ids = [rootly_team.security_team.id]\n}\n\n# Create alert fields for rule conditions\nresource \"rootly_alert_field\" \"severity_field\" {\n  name = \"Severity\"\n}\n\nresource \"rootly_alert_field\" \"service_field\" {\n  name = \"Service\"\n}\n\n# Create alert source to route from\nresource \"rootly_alerts_source\" \"monitoring_source\" {\n  name        = \"Production Monitoring\"\n  source_type = \"generic_webhook\"\n\n  alert_source_fields_attributes {\n    alert_field_id = \"538914bc-27d5-40d4-944b-ab1d71cc59b6\" # Built-in title field\n    template_body  = \"{{ alert.title }}\"\n  }\n\n  alert_source_fields_attributes {\n    alert_field_id = resource.rootly_alert_field.severity_field.id\n    template_body  = \"{{ alert.severity }}\"\n  }\n}\n\n# Create alert route with multiple rules\nresource \"rootly_alert_route\" \"production_route\" {\n  name              = \"Production Alert Routing\"\n  alerts_source_ids = [resource.rootly_alerts_source.monitoring_source.id]\n  owning_team_ids   = [resource.rootly_team.on_call_team.id]\n  enabled           = true\n\n  rules {\n    name = \"High Severity Route\"\n    destinations {\n      target_type = \"EscalationPolicy\"\n      target_id   = rootly_escalation_policy.production_ep.id\n    }\n    condition_groups {\n      position = 1\n      conditions {\n        conditionable_type            = \"AlertField\"\n        conditionable_id              = resource.rootly_alert_field.severity_field.id\n        property_field_type           = \"alert_field\"\n        property_field_condition_type = \"is_one_of\"\n        property_field_values         = [\"sev0\", \"sev1\"]\n      }\n    }\n  }\n\n  rules {\n    name = \"Security Route\"\n    destinations {\n      target_type = \"EscalationPolicy\"\n      target_id   = rootly_escalation_policy.security_ep.id\n    }\n    condition_groups {\n      position = 1\n      conditions {\n        conditionable_type            = \"AlertField\"\n        conditionable_id              = resource.rootly_alert_field.service_field.id\n        property_field_type           = \"alert_field\"\n        property_field_condition_type = \"contains\"\n        property_field_value          = \"security\"\n      }\n    }\n  }\n\n  rules {\n    name = \"Owning Service Route\"\n    destinations {\n      target_type  = \"dynamic\"\n      catalog_type = \"Service\"\n      match_keys {\n        property_ref = \"builtin:name\"\n        source_kind  = \"payload\"\n        source_ref   = \"$.service\"\n      }\n    }\n    condition_groups {\n      position = 1\n      conditions {\n        property_field_type           = \"payload\"\n        property_field_name           = \"$.environment\"\n        property_field_condition_type = \"is_one_of\"\n        property_field_values         = [\"production\"]\n      }\n    }\n  }\n\n  rules {\n    name       = \"Ignore Test Alerts\"\n    non_paging = true\n    condition_groups {\n      position = 1\n      conditions {\n        property_field_type           = \"payload\"\n        property_field_name           = \"$.environment\"\n        property_field_condition_type = \"is_one_of\"\n        property_field_values         = [\"test\"]\n      }\n    }\n  }\n\n  rules {\n    destinations {\n      target_type = \"EscalationPolicy\"\n      target_id   = rootly_escalation_policy.production_ep.id\n    }\n    fallback_rule = true\n  }\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.AlertRoute \" pulumi-lang-dotnet=\"\nrootly.AlertRoute \" pulumi-lang-go=\"\nAlertRoute \" pulumi-lang-python=\"\nAlertRoute \" pulumi-lang-yaml=\"\nrootly.AlertRoute \" pulumi-lang-java=\"\nrootly.AlertRoute \" pulumi-lang-hcl=\"\nrootly_alert_route \"\u003e\nrootly.AlertRoute \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/alertRoute:AlertRoute primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
+            "description": "## Example Usage\n\n```shell\ndata \"rootly_user\" \"user_1\" {\n  email = \"john@example.com\"\n}\n\n# Create teams and escalation policies to set as destinations/owner teams\nresource \"rootly_team\" \"on_call_team\" {\n  name     = \"On-Call Team\"\n  user_ids = [data.rootly_user.user_1.id]\n}\n\nresource \"rootly_team\" \"security_team\" {\n  name     = \"Security Team\"\n  user_ids = [data.rootly_user.user_1.id]\n}\n\nresource \"rootly_escalation_policy\" \"production_ep\" {\n  name      = \"Production Escalation\"\n  group_ids = [rootly_team.on_call_team.id]\n}\n\nresource \"rootly_escalation_policy\" \"security_ep\" {\n  name      = \"Security Escalation\"\n  group_ids = [rootly_team.security_team.id]\n}\n\n# Create alert fields for rule conditions\nresource \"rootly_alert_field\" \"severity_field\" {\n  name = \"Severity\"\n}\n\nresource \"rootly_alert_field\" \"service_field\" {\n  name = \"Service\"\n}\n\n# Create alert source to route from\nresource \"rootly_alerts_source\" \"monitoring_source\" {\n  name        = \"Production Monitoring\"\n  source_type = \"generic_webhook\"\n\n  alert_source_fields_attributes {\n    alert_field_id = \"538914bc-27d5-40d4-944b-ab1d71cc59b6\" # Built-in title field\n    template_body  = \"{{ alert.title }}\"\n  }\n\n  alert_source_fields_attributes {\n    alert_field_id = resource.rootly_alert_field.severity_field.id\n    template_body  = \"{{ alert.severity }}\"\n  }\n}\n\n# Create alert route with multiple rules\nresource \"rootly_alert_route\" \"production_route\" {\n  name              = \"Production Alert Routing\"\n  alerts_source_ids = [resource.rootly_alerts_source.monitoring_source.id]\n  owning_team_ids   = [resource.rootly_team.on_call_team.id]\n  enabled           = true\n\n  rules {\n    name = \"High Severity Route\"\n    destinations {\n      target_type = \"EscalationPolicy\"\n      target_id   = rootly_escalation_policy.production_ep.id\n    }\n    condition_groups {\n      position = 1\n      conditions {\n        conditionable_type            = \"AlertField\"\n        conditionable_id              = resource.rootly_alert_field.severity_field.id\n        property_field_type           = \"alert_field\"\n        property_field_condition_type = \"is_one_of\"\n        property_field_values         = [\"sev0\", \"sev1\"]\n      }\n    }\n  }\n\n  rules {\n    name = \"Security Route\"\n    destinations {\n      target_type = \"EscalationPolicy\"\n      target_id   = rootly_escalation_policy.security_ep.id\n    }\n    condition_groups {\n      position = 1\n      conditions {\n        conditionable_type            = \"AlertField\"\n        conditionable_id              = resource.rootly_alert_field.service_field.id\n        property_field_type           = \"alert_field\"\n        property_field_condition_type = \"contains\"\n        property_field_value          = \"security\"\n      }\n    }\n  }\n\n  rules {\n    name              = \"Owning Service Route\"\n    alerts_source_ids = [resource.rootly_alerts_source.monitoring_source.id]\n    destinations {\n      target_type          = \"dynamic\"\n      catalog_type         = \"Service\"\n      fallback_target_type = \"EscalationPolicy\"\n      fallback_target_id   = rootly_escalation_policy.production_ep.id\n      match_keys {\n        property_ref = \"builtin:name\"\n        source_kind  = \"payload\"\n        source_ref   = \"$.service\"\n        strip_prefix = \"svc-\"\n      }\n    }\n    condition_groups {\n      position = 1\n      conditions {\n        property_field_type           = \"payload\"\n        property_field_name           = \"$.environment\"\n        property_field_condition_type = \"is_one_of\"\n        property_field_values         = [\"production\"]\n      }\n    }\n  }\n\n  rules {\n    name       = \"Ignore Test Alerts\"\n    non_paging = true\n    condition_groups {\n      position = 1\n      conditions {\n        property_field_type           = \"payload\"\n        property_field_name           = \"$.environment\"\n        property_field_condition_type = \"is_one_of\"\n        property_field_values         = [\"test\"]\n      }\n    }\n  }\n\n  rules {\n    destinations {\n      target_type = \"EscalationPolicy\"\n      target_id   = rootly_escalation_policy.production_ep.id\n    }\n    fallback_rule = true\n  }\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.AlertRoute \" pulumi-lang-dotnet=\"\nrootly.AlertRoute \" pulumi-lang-go=\"\nAlertRoute \" pulumi-lang-python=\"\nAlertRoute \" pulumi-lang-yaml=\"\nrootly.AlertRoute \" pulumi-lang-java=\"\nrootly.AlertRoute \" pulumi-lang-hcl=\"\nrootly_alert_route \"\u003e\nrootly.AlertRoute \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/alertRoute:AlertRoute primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
             "properties": {
                 "alertsSourceIds": {
                     "type": "array",
@@ -12114,7 +12508,7 @@
                     "items": {
                         "$ref": "#/types/rootly:index/AlertsSourceAlertSourceUrgencyRulesAttribute:AlertsSourceAlertSourceUrgencyRulesAttribute"
                     },
-                    "description": "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload\n"
+                    "description": "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For \u003cspan pulumi-lang-nodejs=\"`kibana`\" pulumi-lang-dotnet=\"`Kibana`\" pulumi-lang-go=\"`kibana`\" pulumi-lang-python=\"`kibana`\" pulumi-lang-yaml=\"`kibana`\" pulumi-lang-java=\"`kibana`\" pulumi-lang-hcl=\"`kibana`\"\u003e`kibana`\u003c/span\u003e sources, leaving this unset keeps the urgency rules Rootly creates with the source\n"
                 },
                 "alertTemplateAttributes": {
                     "$ref": "#/types/rootly:index/AlertsSourceAlertTemplateAttributes:AlertsSourceAlertTemplateAttributes",
@@ -12147,6 +12541,10 @@
                 "email": {
                     "type": "string",
                     "description": "The email generated for email alert sources\n"
+                },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.\n"
                 },
                 "name": {
                     "type": "string",
@@ -12170,7 +12568,7 @@
                 },
                 "sourceType": {
                     "type": "string",
-                    "description": "The alert source type. Value must be one of \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appDynamics`\" pulumi-lang-dotnet=\"`AppDynamics`\" pulumi-lang-go=\"`appDynamics`\" pulumi-lang-python=\"`app_dynamics`\" pulumi-lang-yaml=\"`appDynamics`\" pulumi-lang-java=\"`appDynamics`\" pulumi-lang-hcl=\"`app_dynamics`\"\u003e`appDynamics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`catchpoint`\" pulumi-lang-dotnet=\"`Catchpoint`\" pulumi-lang-go=\"`catchpoint`\" pulumi-lang-python=\"`catchpoint`\" pulumi-lang-yaml=\"`catchpoint`\" pulumi-lang-java=\"`catchpoint`\" pulumi-lang-hcl=\"`catchpoint`\"\u003e`catchpoint`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`datadog`\" pulumi-lang-dotnet=\"`Datadog`\" pulumi-lang-go=\"`datadog`\" pulumi-lang-python=\"`datadog`\" pulumi-lang-yaml=\"`datadog`\" pulumi-lang-java=\"`datadog`\" pulumi-lang-hcl=\"`datadog`\"\u003e`datadog`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`dynatrace`\" pulumi-lang-dotnet=\"`Dynatrace`\" pulumi-lang-go=\"`dynatrace`\" pulumi-lang-python=\"`dynatrace`\" pulumi-lang-yaml=\"`dynatrace`\" pulumi-lang-java=\"`dynatrace`\" pulumi-lang-hcl=\"`dynatrace`\"\u003e`dynatrace`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`alertmanager`\" pulumi-lang-dotnet=\"`Alertmanager`\" pulumi-lang-go=\"`alertmanager`\" pulumi-lang-python=\"`alertmanager`\" pulumi-lang-yaml=\"`alertmanager`\" pulumi-lang-java=\"`alertmanager`\" pulumi-lang-hcl=\"`alertmanager`\"\u003e`alertmanager`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`googleCloud`\" pulumi-lang-dotnet=\"`GoogleCloud`\" pulumi-lang-go=\"`googleCloud`\" pulumi-lang-python=\"`google_cloud`\" pulumi-lang-yaml=\"`googleCloud`\" pulumi-lang-java=\"`googleCloud`\" pulumi-lang-hcl=\"`google_cloud`\"\u003e`googleCloud`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`grafana`\" pulumi-lang-dotnet=\"`Grafana`\" pulumi-lang-go=\"`grafana`\" pulumi-lang-python=\"`grafana`\" pulumi-lang-yaml=\"`grafana`\" pulumi-lang-java=\"`grafana`\" pulumi-lang-hcl=\"`grafana`\"\u003e`grafana`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sentry`\" pulumi-lang-dotnet=\"`Sentry`\" pulumi-lang-go=\"`sentry`\" pulumi-lang-python=\"`sentry`\" pulumi-lang-yaml=\"`sentry`\" pulumi-lang-java=\"`sentry`\" pulumi-lang-hcl=\"`sentry`\"\u003e`sentry`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`genericWebhook`\" pulumi-lang-dotnet=\"`GenericWebhook`\" pulumi-lang-go=\"`genericWebhook`\" pulumi-lang-python=\"`generic_webhook`\" pulumi-lang-yaml=\"`genericWebhook`\" pulumi-lang-java=\"`genericWebhook`\" pulumi-lang-hcl=\"`generic_webhook`\"\u003e`genericWebhook`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudWatch`\" pulumi-lang-dotnet=\"`CloudWatch`\" pulumi-lang-go=\"`cloudWatch`\" pulumi-lang-python=\"`cloud_watch`\" pulumi-lang-yaml=\"`cloudWatch`\" pulumi-lang-java=\"`cloudWatch`\" pulumi-lang-hcl=\"`cloud_watch`\"\u003e`cloudWatch`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`awsSns`\" pulumi-lang-dotnet=\"`AwsSns`\" pulumi-lang-go=\"`awsSns`\" pulumi-lang-python=\"`aws_sns`\" pulumi-lang-yaml=\"`awsSns`\" pulumi-lang-java=\"`awsSns`\" pulumi-lang-hcl=\"`aws_sns`\"\u003e`awsSns`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`checkly`\" pulumi-lang-dotnet=\"`Checkly`\" pulumi-lang-go=\"`checkly`\" pulumi-lang-python=\"`checkly`\" pulumi-lang-yaml=\"`checkly`\" pulumi-lang-java=\"`checkly`\" pulumi-lang-hcl=\"`checkly`\"\u003e`checkly`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`azure`\" pulumi-lang-dotnet=\"`Azure`\" pulumi-lang-go=\"`azure`\" pulumi-lang-python=\"`azure`\" pulumi-lang-yaml=\"`azure`\" pulumi-lang-java=\"`azure`\" pulumi-lang-hcl=\"`azure`\"\u003e`azure`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`newRelic`\" pulumi-lang-dotnet=\"`NewRelic`\" pulumi-lang-go=\"`newRelic`\" pulumi-lang-python=\"`new_relic`\" pulumi-lang-yaml=\"`newRelic`\" pulumi-lang-java=\"`newRelic`\" pulumi-lang-hcl=\"`new_relic`\"\u003e`newRelic`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`splunk`\" pulumi-lang-dotnet=\"`Splunk`\" pulumi-lang-go=\"`splunk`\" pulumi-lang-python=\"`splunk`\" pulumi-lang-yaml=\"`splunk`\" pulumi-lang-java=\"`splunk`\" pulumi-lang-hcl=\"`splunk`\"\u003e`splunk`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`chronosphere`\" pulumi-lang-dotnet=\"`Chronosphere`\" pulumi-lang-go=\"`chronosphere`\" pulumi-lang-python=\"`chronosphere`\" pulumi-lang-yaml=\"`chronosphere`\" pulumi-lang-java=\"`chronosphere`\" pulumi-lang-hcl=\"`chronosphere`\"\u003e`chronosphere`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appOptics`\" pulumi-lang-dotnet=\"`AppOptics`\" pulumi-lang-go=\"`appOptics`\" pulumi-lang-python=\"`app_optics`\" pulumi-lang-yaml=\"`appOptics`\" pulumi-lang-java=\"`appOptics`\" pulumi-lang-hcl=\"`app_optics`\"\u003e`appOptics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bugSnag`\" pulumi-lang-dotnet=\"`BugSnag`\" pulumi-lang-go=\"`bugSnag`\" pulumi-lang-python=\"`bug_snag`\" pulumi-lang-yaml=\"`bugSnag`\" pulumi-lang-java=\"`bugSnag`\" pulumi-lang-hcl=\"`bug_snag`\"\u003e`bugSnag`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`honeycomb`\" pulumi-lang-dotnet=\"`Honeycomb`\" pulumi-lang-go=\"`honeycomb`\" pulumi-lang-python=\"`honeycomb`\" pulumi-lang-yaml=\"`honeycomb`\" pulumi-lang-java=\"`honeycomb`\" pulumi-lang-hcl=\"`honeycomb`\"\u003e`honeycomb`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`monteCarlo`\" pulumi-lang-dotnet=\"`MonteCarlo`\" pulumi-lang-go=\"`monteCarlo`\" pulumi-lang-python=\"`monte_carlo`\" pulumi-lang-yaml=\"`monteCarlo`\" pulumi-lang-java=\"`monteCarlo`\" pulumi-lang-hcl=\"`monte_carlo`\"\u003e`monteCarlo`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`nagios`\" pulumi-lang-dotnet=\"`Nagios`\" pulumi-lang-go=\"`nagios`\" pulumi-lang-python=\"`nagios`\" pulumi-lang-yaml=\"`nagios`\" pulumi-lang-java=\"`nagios`\" pulumi-lang-hcl=\"`nagios`\"\u003e`nagios`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`prtg`\" pulumi-lang-dotnet=\"`Prtg`\" pulumi-lang-go=\"`prtg`\" pulumi-lang-python=\"`prtg`\" pulumi-lang-yaml=\"`prtg`\" pulumi-lang-java=\"`prtg`\" pulumi-lang-hcl=\"`prtg`\"\u003e`prtg`\u003c/span\u003e.\n"
+                    "description": "The alert source type. Value must be one of \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appDynamics`\" pulumi-lang-dotnet=\"`AppDynamics`\" pulumi-lang-go=\"`appDynamics`\" pulumi-lang-python=\"`app_dynamics`\" pulumi-lang-yaml=\"`appDynamics`\" pulumi-lang-java=\"`appDynamics`\" pulumi-lang-hcl=\"`app_dynamics`\"\u003e`appDynamics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`catchpoint`\" pulumi-lang-dotnet=\"`Catchpoint`\" pulumi-lang-go=\"`catchpoint`\" pulumi-lang-python=\"`catchpoint`\" pulumi-lang-yaml=\"`catchpoint`\" pulumi-lang-java=\"`catchpoint`\" pulumi-lang-hcl=\"`catchpoint`\"\u003e`catchpoint`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`kibana`\" pulumi-lang-dotnet=\"`Kibana`\" pulumi-lang-go=\"`kibana`\" pulumi-lang-python=\"`kibana`\" pulumi-lang-yaml=\"`kibana`\" pulumi-lang-java=\"`kibana`\" pulumi-lang-hcl=\"`kibana`\"\u003e`kibana`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`datadog`\" pulumi-lang-dotnet=\"`Datadog`\" pulumi-lang-go=\"`datadog`\" pulumi-lang-python=\"`datadog`\" pulumi-lang-yaml=\"`datadog`\" pulumi-lang-java=\"`datadog`\" pulumi-lang-hcl=\"`datadog`\"\u003e`datadog`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`dynatrace`\" pulumi-lang-dotnet=\"`Dynatrace`\" pulumi-lang-go=\"`dynatrace`\" pulumi-lang-python=\"`dynatrace`\" pulumi-lang-yaml=\"`dynatrace`\" pulumi-lang-java=\"`dynatrace`\" pulumi-lang-hcl=\"`dynatrace`\"\u003e`dynatrace`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`alertmanager`\" pulumi-lang-dotnet=\"`Alertmanager`\" pulumi-lang-go=\"`alertmanager`\" pulumi-lang-python=\"`alertmanager`\" pulumi-lang-yaml=\"`alertmanager`\" pulumi-lang-java=\"`alertmanager`\" pulumi-lang-hcl=\"`alertmanager`\"\u003e`alertmanager`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`googleCloud`\" pulumi-lang-dotnet=\"`GoogleCloud`\" pulumi-lang-go=\"`googleCloud`\" pulumi-lang-python=\"`google_cloud`\" pulumi-lang-yaml=\"`googleCloud`\" pulumi-lang-java=\"`googleCloud`\" pulumi-lang-hcl=\"`google_cloud`\"\u003e`googleCloud`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`grafana`\" pulumi-lang-dotnet=\"`Grafana`\" pulumi-lang-go=\"`grafana`\" pulumi-lang-python=\"`grafana`\" pulumi-lang-yaml=\"`grafana`\" pulumi-lang-java=\"`grafana`\" pulumi-lang-hcl=\"`grafana`\"\u003e`grafana`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sentry`\" pulumi-lang-dotnet=\"`Sentry`\" pulumi-lang-go=\"`sentry`\" pulumi-lang-python=\"`sentry`\" pulumi-lang-yaml=\"`sentry`\" pulumi-lang-java=\"`sentry`\" pulumi-lang-hcl=\"`sentry`\"\u003e`sentry`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`genericWebhook`\" pulumi-lang-dotnet=\"`GenericWebhook`\" pulumi-lang-go=\"`genericWebhook`\" pulumi-lang-python=\"`generic_webhook`\" pulumi-lang-yaml=\"`genericWebhook`\" pulumi-lang-java=\"`genericWebhook`\" pulumi-lang-hcl=\"`generic_webhook`\"\u003e`genericWebhook`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudWatch`\" pulumi-lang-dotnet=\"`CloudWatch`\" pulumi-lang-go=\"`cloudWatch`\" pulumi-lang-python=\"`cloud_watch`\" pulumi-lang-yaml=\"`cloudWatch`\" pulumi-lang-java=\"`cloudWatch`\" pulumi-lang-hcl=\"`cloud_watch`\"\u003e`cloudWatch`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`awsSns`\" pulumi-lang-dotnet=\"`AwsSns`\" pulumi-lang-go=\"`awsSns`\" pulumi-lang-python=\"`aws_sns`\" pulumi-lang-yaml=\"`awsSns`\" pulumi-lang-java=\"`awsSns`\" pulumi-lang-hcl=\"`aws_sns`\"\u003e`awsSns`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`checkly`\" pulumi-lang-dotnet=\"`Checkly`\" pulumi-lang-go=\"`checkly`\" pulumi-lang-python=\"`checkly`\" pulumi-lang-yaml=\"`checkly`\" pulumi-lang-java=\"`checkly`\" pulumi-lang-hcl=\"`checkly`\"\u003e`checkly`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`azure`\" pulumi-lang-dotnet=\"`Azure`\" pulumi-lang-go=\"`azure`\" pulumi-lang-python=\"`azure`\" pulumi-lang-yaml=\"`azure`\" pulumi-lang-java=\"`azure`\" pulumi-lang-hcl=\"`azure`\"\u003e`azure`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`newRelic`\" pulumi-lang-dotnet=\"`NewRelic`\" pulumi-lang-go=\"`newRelic`\" pulumi-lang-python=\"`new_relic`\" pulumi-lang-yaml=\"`newRelic`\" pulumi-lang-java=\"`newRelic`\" pulumi-lang-hcl=\"`new_relic`\"\u003e`newRelic`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`splunk`\" pulumi-lang-dotnet=\"`Splunk`\" pulumi-lang-go=\"`splunk`\" pulumi-lang-python=\"`splunk`\" pulumi-lang-yaml=\"`splunk`\" pulumi-lang-java=\"`splunk`\" pulumi-lang-hcl=\"`splunk`\"\u003e`splunk`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`chronosphere`\" pulumi-lang-dotnet=\"`Chronosphere`\" pulumi-lang-go=\"`chronosphere`\" pulumi-lang-python=\"`chronosphere`\" pulumi-lang-yaml=\"`chronosphere`\" pulumi-lang-java=\"`chronosphere`\" pulumi-lang-hcl=\"`chronosphere`\"\u003e`chronosphere`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appOptics`\" pulumi-lang-dotnet=\"`AppOptics`\" pulumi-lang-go=\"`appOptics`\" pulumi-lang-python=\"`app_optics`\" pulumi-lang-yaml=\"`appOptics`\" pulumi-lang-java=\"`appOptics`\" pulumi-lang-hcl=\"`app_optics`\"\u003e`appOptics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bugSnag`\" pulumi-lang-dotnet=\"`BugSnag`\" pulumi-lang-go=\"`bugSnag`\" pulumi-lang-python=\"`bug_snag`\" pulumi-lang-yaml=\"`bugSnag`\" pulumi-lang-java=\"`bugSnag`\" pulumi-lang-hcl=\"`bug_snag`\"\u003e`bugSnag`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`honeycomb`\" pulumi-lang-dotnet=\"`Honeycomb`\" pulumi-lang-go=\"`honeycomb`\" pulumi-lang-python=\"`honeycomb`\" pulumi-lang-yaml=\"`honeycomb`\" pulumi-lang-java=\"`honeycomb`\" pulumi-lang-hcl=\"`honeycomb`\"\u003e`honeycomb`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`monteCarlo`\" pulumi-lang-dotnet=\"`MonteCarlo`\" pulumi-lang-go=\"`monteCarlo`\" pulumi-lang-python=\"`monte_carlo`\" pulumi-lang-yaml=\"`monteCarlo`\" pulumi-lang-java=\"`monteCarlo`\" pulumi-lang-hcl=\"`monte_carlo`\"\u003e`monteCarlo`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`nagios`\" pulumi-lang-dotnet=\"`Nagios`\" pulumi-lang-go=\"`nagios`\" pulumi-lang-python=\"`nagios`\" pulumi-lang-yaml=\"`nagios`\" pulumi-lang-java=\"`nagios`\" pulumi-lang-hcl=\"`nagios`\"\u003e`nagios`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`prtg`\" pulumi-lang-dotnet=\"`Prtg`\" pulumi-lang-go=\"`prtg`\" pulumi-lang-python=\"`prtg`\" pulumi-lang-yaml=\"`prtg`\" pulumi-lang-java=\"`prtg`\" pulumi-lang-hcl=\"`prtg`\"\u003e`prtg`\u003c/span\u003e.\n"
                 },
                 "sourceableAttributes": {
                     "$ref": "#/types/rootly:index/AlertsSourceSourceableAttributes:AlertsSourceSourceableAttributes",
@@ -12194,6 +12592,7 @@
                 "deduplicationKeyPath",
                 "deduplicationKeyRegexp",
                 "email",
+                "enabled",
                 "name",
                 "resolutionRuleAttributes",
                 "secret",
@@ -12214,7 +12613,7 @@
                     "items": {
                         "$ref": "#/types/rootly:index/AlertsSourceAlertSourceUrgencyRulesAttribute:AlertsSourceAlertSourceUrgencyRulesAttribute"
                     },
-                    "description": "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload\n"
+                    "description": "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For \u003cspan pulumi-lang-nodejs=\"`kibana`\" pulumi-lang-dotnet=\"`Kibana`\" pulumi-lang-go=\"`kibana`\" pulumi-lang-python=\"`kibana`\" pulumi-lang-yaml=\"`kibana`\" pulumi-lang-java=\"`kibana`\" pulumi-lang-hcl=\"`kibana`\"\u003e`kibana`\u003c/span\u003e sources, leaving this unset keeps the urgency rules Rootly creates with the source\n"
                 },
                 "alertTemplateAttributes": {
                     "$ref": "#/types/rootly:index/AlertsSourceAlertTemplateAttributes:AlertsSourceAlertTemplateAttributes",
@@ -12248,6 +12647,10 @@
                     "type": "string",
                     "description": "The email generated for email alert sources\n"
                 },
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.\n"
+                },
                 "name": {
                     "type": "string",
                     "description": "The name of the alert source\n"
@@ -12265,7 +12668,7 @@
                 },
                 "sourceType": {
                     "type": "string",
-                    "description": "The alert source type. Value must be one of \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appDynamics`\" pulumi-lang-dotnet=\"`AppDynamics`\" pulumi-lang-go=\"`appDynamics`\" pulumi-lang-python=\"`app_dynamics`\" pulumi-lang-yaml=\"`appDynamics`\" pulumi-lang-java=\"`appDynamics`\" pulumi-lang-hcl=\"`app_dynamics`\"\u003e`appDynamics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`catchpoint`\" pulumi-lang-dotnet=\"`Catchpoint`\" pulumi-lang-go=\"`catchpoint`\" pulumi-lang-python=\"`catchpoint`\" pulumi-lang-yaml=\"`catchpoint`\" pulumi-lang-java=\"`catchpoint`\" pulumi-lang-hcl=\"`catchpoint`\"\u003e`catchpoint`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`datadog`\" pulumi-lang-dotnet=\"`Datadog`\" pulumi-lang-go=\"`datadog`\" pulumi-lang-python=\"`datadog`\" pulumi-lang-yaml=\"`datadog`\" pulumi-lang-java=\"`datadog`\" pulumi-lang-hcl=\"`datadog`\"\u003e`datadog`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`dynatrace`\" pulumi-lang-dotnet=\"`Dynatrace`\" pulumi-lang-go=\"`dynatrace`\" pulumi-lang-python=\"`dynatrace`\" pulumi-lang-yaml=\"`dynatrace`\" pulumi-lang-java=\"`dynatrace`\" pulumi-lang-hcl=\"`dynatrace`\"\u003e`dynatrace`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`alertmanager`\" pulumi-lang-dotnet=\"`Alertmanager`\" pulumi-lang-go=\"`alertmanager`\" pulumi-lang-python=\"`alertmanager`\" pulumi-lang-yaml=\"`alertmanager`\" pulumi-lang-java=\"`alertmanager`\" pulumi-lang-hcl=\"`alertmanager`\"\u003e`alertmanager`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`googleCloud`\" pulumi-lang-dotnet=\"`GoogleCloud`\" pulumi-lang-go=\"`googleCloud`\" pulumi-lang-python=\"`google_cloud`\" pulumi-lang-yaml=\"`googleCloud`\" pulumi-lang-java=\"`googleCloud`\" pulumi-lang-hcl=\"`google_cloud`\"\u003e`googleCloud`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`grafana`\" pulumi-lang-dotnet=\"`Grafana`\" pulumi-lang-go=\"`grafana`\" pulumi-lang-python=\"`grafana`\" pulumi-lang-yaml=\"`grafana`\" pulumi-lang-java=\"`grafana`\" pulumi-lang-hcl=\"`grafana`\"\u003e`grafana`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sentry`\" pulumi-lang-dotnet=\"`Sentry`\" pulumi-lang-go=\"`sentry`\" pulumi-lang-python=\"`sentry`\" pulumi-lang-yaml=\"`sentry`\" pulumi-lang-java=\"`sentry`\" pulumi-lang-hcl=\"`sentry`\"\u003e`sentry`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`genericWebhook`\" pulumi-lang-dotnet=\"`GenericWebhook`\" pulumi-lang-go=\"`genericWebhook`\" pulumi-lang-python=\"`generic_webhook`\" pulumi-lang-yaml=\"`genericWebhook`\" pulumi-lang-java=\"`genericWebhook`\" pulumi-lang-hcl=\"`generic_webhook`\"\u003e`genericWebhook`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudWatch`\" pulumi-lang-dotnet=\"`CloudWatch`\" pulumi-lang-go=\"`cloudWatch`\" pulumi-lang-python=\"`cloud_watch`\" pulumi-lang-yaml=\"`cloudWatch`\" pulumi-lang-java=\"`cloudWatch`\" pulumi-lang-hcl=\"`cloud_watch`\"\u003e`cloudWatch`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`awsSns`\" pulumi-lang-dotnet=\"`AwsSns`\" pulumi-lang-go=\"`awsSns`\" pulumi-lang-python=\"`aws_sns`\" pulumi-lang-yaml=\"`awsSns`\" pulumi-lang-java=\"`awsSns`\" pulumi-lang-hcl=\"`aws_sns`\"\u003e`awsSns`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`checkly`\" pulumi-lang-dotnet=\"`Checkly`\" pulumi-lang-go=\"`checkly`\" pulumi-lang-python=\"`checkly`\" pulumi-lang-yaml=\"`checkly`\" pulumi-lang-java=\"`checkly`\" pulumi-lang-hcl=\"`checkly`\"\u003e`checkly`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`azure`\" pulumi-lang-dotnet=\"`Azure`\" pulumi-lang-go=\"`azure`\" pulumi-lang-python=\"`azure`\" pulumi-lang-yaml=\"`azure`\" pulumi-lang-java=\"`azure`\" pulumi-lang-hcl=\"`azure`\"\u003e`azure`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`newRelic`\" pulumi-lang-dotnet=\"`NewRelic`\" pulumi-lang-go=\"`newRelic`\" pulumi-lang-python=\"`new_relic`\" pulumi-lang-yaml=\"`newRelic`\" pulumi-lang-java=\"`newRelic`\" pulumi-lang-hcl=\"`new_relic`\"\u003e`newRelic`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`splunk`\" pulumi-lang-dotnet=\"`Splunk`\" pulumi-lang-go=\"`splunk`\" pulumi-lang-python=\"`splunk`\" pulumi-lang-yaml=\"`splunk`\" pulumi-lang-java=\"`splunk`\" pulumi-lang-hcl=\"`splunk`\"\u003e`splunk`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`chronosphere`\" pulumi-lang-dotnet=\"`Chronosphere`\" pulumi-lang-go=\"`chronosphere`\" pulumi-lang-python=\"`chronosphere`\" pulumi-lang-yaml=\"`chronosphere`\" pulumi-lang-java=\"`chronosphere`\" pulumi-lang-hcl=\"`chronosphere`\"\u003e`chronosphere`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appOptics`\" pulumi-lang-dotnet=\"`AppOptics`\" pulumi-lang-go=\"`appOptics`\" pulumi-lang-python=\"`app_optics`\" pulumi-lang-yaml=\"`appOptics`\" pulumi-lang-java=\"`appOptics`\" pulumi-lang-hcl=\"`app_optics`\"\u003e`appOptics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bugSnag`\" pulumi-lang-dotnet=\"`BugSnag`\" pulumi-lang-go=\"`bugSnag`\" pulumi-lang-python=\"`bug_snag`\" pulumi-lang-yaml=\"`bugSnag`\" pulumi-lang-java=\"`bugSnag`\" pulumi-lang-hcl=\"`bug_snag`\"\u003e`bugSnag`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`honeycomb`\" pulumi-lang-dotnet=\"`Honeycomb`\" pulumi-lang-go=\"`honeycomb`\" pulumi-lang-python=\"`honeycomb`\" pulumi-lang-yaml=\"`honeycomb`\" pulumi-lang-java=\"`honeycomb`\" pulumi-lang-hcl=\"`honeycomb`\"\u003e`honeycomb`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`monteCarlo`\" pulumi-lang-dotnet=\"`MonteCarlo`\" pulumi-lang-go=\"`monteCarlo`\" pulumi-lang-python=\"`monte_carlo`\" pulumi-lang-yaml=\"`monteCarlo`\" pulumi-lang-java=\"`monteCarlo`\" pulumi-lang-hcl=\"`monte_carlo`\"\u003e`monteCarlo`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`nagios`\" pulumi-lang-dotnet=\"`Nagios`\" pulumi-lang-go=\"`nagios`\" pulumi-lang-python=\"`nagios`\" pulumi-lang-yaml=\"`nagios`\" pulumi-lang-java=\"`nagios`\" pulumi-lang-hcl=\"`nagios`\"\u003e`nagios`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`prtg`\" pulumi-lang-dotnet=\"`Prtg`\" pulumi-lang-go=\"`prtg`\" pulumi-lang-python=\"`prtg`\" pulumi-lang-yaml=\"`prtg`\" pulumi-lang-java=\"`prtg`\" pulumi-lang-hcl=\"`prtg`\"\u003e`prtg`\u003c/span\u003e.\n",
+                    "description": "The alert source type. Value must be one of \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appDynamics`\" pulumi-lang-dotnet=\"`AppDynamics`\" pulumi-lang-go=\"`appDynamics`\" pulumi-lang-python=\"`app_dynamics`\" pulumi-lang-yaml=\"`appDynamics`\" pulumi-lang-java=\"`appDynamics`\" pulumi-lang-hcl=\"`app_dynamics`\"\u003e`appDynamics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`catchpoint`\" pulumi-lang-dotnet=\"`Catchpoint`\" pulumi-lang-go=\"`catchpoint`\" pulumi-lang-python=\"`catchpoint`\" pulumi-lang-yaml=\"`catchpoint`\" pulumi-lang-java=\"`catchpoint`\" pulumi-lang-hcl=\"`catchpoint`\"\u003e`catchpoint`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`kibana`\" pulumi-lang-dotnet=\"`Kibana`\" pulumi-lang-go=\"`kibana`\" pulumi-lang-python=\"`kibana`\" pulumi-lang-yaml=\"`kibana`\" pulumi-lang-java=\"`kibana`\" pulumi-lang-hcl=\"`kibana`\"\u003e`kibana`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`datadog`\" pulumi-lang-dotnet=\"`Datadog`\" pulumi-lang-go=\"`datadog`\" pulumi-lang-python=\"`datadog`\" pulumi-lang-yaml=\"`datadog`\" pulumi-lang-java=\"`datadog`\" pulumi-lang-hcl=\"`datadog`\"\u003e`datadog`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`dynatrace`\" pulumi-lang-dotnet=\"`Dynatrace`\" pulumi-lang-go=\"`dynatrace`\" pulumi-lang-python=\"`dynatrace`\" pulumi-lang-yaml=\"`dynatrace`\" pulumi-lang-java=\"`dynatrace`\" pulumi-lang-hcl=\"`dynatrace`\"\u003e`dynatrace`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`alertmanager`\" pulumi-lang-dotnet=\"`Alertmanager`\" pulumi-lang-go=\"`alertmanager`\" pulumi-lang-python=\"`alertmanager`\" pulumi-lang-yaml=\"`alertmanager`\" pulumi-lang-java=\"`alertmanager`\" pulumi-lang-hcl=\"`alertmanager`\"\u003e`alertmanager`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`googleCloud`\" pulumi-lang-dotnet=\"`GoogleCloud`\" pulumi-lang-go=\"`googleCloud`\" pulumi-lang-python=\"`google_cloud`\" pulumi-lang-yaml=\"`googleCloud`\" pulumi-lang-java=\"`googleCloud`\" pulumi-lang-hcl=\"`google_cloud`\"\u003e`googleCloud`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`grafana`\" pulumi-lang-dotnet=\"`Grafana`\" pulumi-lang-go=\"`grafana`\" pulumi-lang-python=\"`grafana`\" pulumi-lang-yaml=\"`grafana`\" pulumi-lang-java=\"`grafana`\" pulumi-lang-hcl=\"`grafana`\"\u003e`grafana`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sentry`\" pulumi-lang-dotnet=\"`Sentry`\" pulumi-lang-go=\"`sentry`\" pulumi-lang-python=\"`sentry`\" pulumi-lang-yaml=\"`sentry`\" pulumi-lang-java=\"`sentry`\" pulumi-lang-hcl=\"`sentry`\"\u003e`sentry`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`genericWebhook`\" pulumi-lang-dotnet=\"`GenericWebhook`\" pulumi-lang-go=\"`genericWebhook`\" pulumi-lang-python=\"`generic_webhook`\" pulumi-lang-yaml=\"`genericWebhook`\" pulumi-lang-java=\"`genericWebhook`\" pulumi-lang-hcl=\"`generic_webhook`\"\u003e`genericWebhook`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudWatch`\" pulumi-lang-dotnet=\"`CloudWatch`\" pulumi-lang-go=\"`cloudWatch`\" pulumi-lang-python=\"`cloud_watch`\" pulumi-lang-yaml=\"`cloudWatch`\" pulumi-lang-java=\"`cloudWatch`\" pulumi-lang-hcl=\"`cloud_watch`\"\u003e`cloudWatch`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`awsSns`\" pulumi-lang-dotnet=\"`AwsSns`\" pulumi-lang-go=\"`awsSns`\" pulumi-lang-python=\"`aws_sns`\" pulumi-lang-yaml=\"`awsSns`\" pulumi-lang-java=\"`awsSns`\" pulumi-lang-hcl=\"`aws_sns`\"\u003e`awsSns`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`checkly`\" pulumi-lang-dotnet=\"`Checkly`\" pulumi-lang-go=\"`checkly`\" pulumi-lang-python=\"`checkly`\" pulumi-lang-yaml=\"`checkly`\" pulumi-lang-java=\"`checkly`\" pulumi-lang-hcl=\"`checkly`\"\u003e`checkly`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`azure`\" pulumi-lang-dotnet=\"`Azure`\" pulumi-lang-go=\"`azure`\" pulumi-lang-python=\"`azure`\" pulumi-lang-yaml=\"`azure`\" pulumi-lang-java=\"`azure`\" pulumi-lang-hcl=\"`azure`\"\u003e`azure`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`newRelic`\" pulumi-lang-dotnet=\"`NewRelic`\" pulumi-lang-go=\"`newRelic`\" pulumi-lang-python=\"`new_relic`\" pulumi-lang-yaml=\"`newRelic`\" pulumi-lang-java=\"`newRelic`\" pulumi-lang-hcl=\"`new_relic`\"\u003e`newRelic`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`splunk`\" pulumi-lang-dotnet=\"`Splunk`\" pulumi-lang-go=\"`splunk`\" pulumi-lang-python=\"`splunk`\" pulumi-lang-yaml=\"`splunk`\" pulumi-lang-java=\"`splunk`\" pulumi-lang-hcl=\"`splunk`\"\u003e`splunk`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`chronosphere`\" pulumi-lang-dotnet=\"`Chronosphere`\" pulumi-lang-go=\"`chronosphere`\" pulumi-lang-python=\"`chronosphere`\" pulumi-lang-yaml=\"`chronosphere`\" pulumi-lang-java=\"`chronosphere`\" pulumi-lang-hcl=\"`chronosphere`\"\u003e`chronosphere`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appOptics`\" pulumi-lang-dotnet=\"`AppOptics`\" pulumi-lang-go=\"`appOptics`\" pulumi-lang-python=\"`app_optics`\" pulumi-lang-yaml=\"`appOptics`\" pulumi-lang-java=\"`appOptics`\" pulumi-lang-hcl=\"`app_optics`\"\u003e`appOptics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bugSnag`\" pulumi-lang-dotnet=\"`BugSnag`\" pulumi-lang-go=\"`bugSnag`\" pulumi-lang-python=\"`bug_snag`\" pulumi-lang-yaml=\"`bugSnag`\" pulumi-lang-java=\"`bugSnag`\" pulumi-lang-hcl=\"`bug_snag`\"\u003e`bugSnag`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`honeycomb`\" pulumi-lang-dotnet=\"`Honeycomb`\" pulumi-lang-go=\"`honeycomb`\" pulumi-lang-python=\"`honeycomb`\" pulumi-lang-yaml=\"`honeycomb`\" pulumi-lang-java=\"`honeycomb`\" pulumi-lang-hcl=\"`honeycomb`\"\u003e`honeycomb`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`monteCarlo`\" pulumi-lang-dotnet=\"`MonteCarlo`\" pulumi-lang-go=\"`monteCarlo`\" pulumi-lang-python=\"`monte_carlo`\" pulumi-lang-yaml=\"`monteCarlo`\" pulumi-lang-java=\"`monteCarlo`\" pulumi-lang-hcl=\"`monte_carlo`\"\u003e`monteCarlo`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`nagios`\" pulumi-lang-dotnet=\"`Nagios`\" pulumi-lang-go=\"`nagios`\" pulumi-lang-python=\"`nagios`\" pulumi-lang-yaml=\"`nagios`\" pulumi-lang-java=\"`nagios`\" pulumi-lang-hcl=\"`nagios`\"\u003e`nagios`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`prtg`\" pulumi-lang-dotnet=\"`Prtg`\" pulumi-lang-go=\"`prtg`\" pulumi-lang-python=\"`prtg`\" pulumi-lang-yaml=\"`prtg`\" pulumi-lang-java=\"`prtg`\" pulumi-lang-hcl=\"`prtg`\"\u003e`prtg`\u003c/span\u003e.\n",
                     "willReplaceOnChanges": true
                 },
                 "sourceableAttributes": {
@@ -12296,7 +12699,7 @@
                         "items": {
                             "$ref": "#/types/rootly:index/AlertsSourceAlertSourceUrgencyRulesAttribute:AlertsSourceAlertSourceUrgencyRulesAttribute"
                         },
-                        "description": "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload\n"
+                        "description": "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For \u003cspan pulumi-lang-nodejs=\"`kibana`\" pulumi-lang-dotnet=\"`Kibana`\" pulumi-lang-go=\"`kibana`\" pulumi-lang-python=\"`kibana`\" pulumi-lang-yaml=\"`kibana`\" pulumi-lang-java=\"`kibana`\" pulumi-lang-hcl=\"`kibana`\"\u003e`kibana`\u003c/span\u003e sources, leaving this unset keeps the urgency rules Rootly creates with the source\n"
                     },
                     "alertTemplateAttributes": {
                         "$ref": "#/types/rootly:index/AlertsSourceAlertTemplateAttributes:AlertsSourceAlertTemplateAttributes",
@@ -12330,6 +12733,10 @@
                         "type": "string",
                         "description": "The email generated for email alert sources\n"
                     },
+                    "enabled": {
+                        "type": "boolean",
+                        "description": "Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.\n"
+                    },
                     "name": {
                         "type": "string",
                         "description": "The name of the alert source\n"
@@ -12352,7 +12759,7 @@
                     },
                     "sourceType": {
                         "type": "string",
-                        "description": "The alert source type. Value must be one of \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appDynamics`\" pulumi-lang-dotnet=\"`AppDynamics`\" pulumi-lang-go=\"`appDynamics`\" pulumi-lang-python=\"`app_dynamics`\" pulumi-lang-yaml=\"`appDynamics`\" pulumi-lang-java=\"`appDynamics`\" pulumi-lang-hcl=\"`app_dynamics`\"\u003e`appDynamics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`catchpoint`\" pulumi-lang-dotnet=\"`Catchpoint`\" pulumi-lang-go=\"`catchpoint`\" pulumi-lang-python=\"`catchpoint`\" pulumi-lang-yaml=\"`catchpoint`\" pulumi-lang-java=\"`catchpoint`\" pulumi-lang-hcl=\"`catchpoint`\"\u003e`catchpoint`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`datadog`\" pulumi-lang-dotnet=\"`Datadog`\" pulumi-lang-go=\"`datadog`\" pulumi-lang-python=\"`datadog`\" pulumi-lang-yaml=\"`datadog`\" pulumi-lang-java=\"`datadog`\" pulumi-lang-hcl=\"`datadog`\"\u003e`datadog`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`dynatrace`\" pulumi-lang-dotnet=\"`Dynatrace`\" pulumi-lang-go=\"`dynatrace`\" pulumi-lang-python=\"`dynatrace`\" pulumi-lang-yaml=\"`dynatrace`\" pulumi-lang-java=\"`dynatrace`\" pulumi-lang-hcl=\"`dynatrace`\"\u003e`dynatrace`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`alertmanager`\" pulumi-lang-dotnet=\"`Alertmanager`\" pulumi-lang-go=\"`alertmanager`\" pulumi-lang-python=\"`alertmanager`\" pulumi-lang-yaml=\"`alertmanager`\" pulumi-lang-java=\"`alertmanager`\" pulumi-lang-hcl=\"`alertmanager`\"\u003e`alertmanager`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`googleCloud`\" pulumi-lang-dotnet=\"`GoogleCloud`\" pulumi-lang-go=\"`googleCloud`\" pulumi-lang-python=\"`google_cloud`\" pulumi-lang-yaml=\"`googleCloud`\" pulumi-lang-java=\"`googleCloud`\" pulumi-lang-hcl=\"`google_cloud`\"\u003e`googleCloud`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`grafana`\" pulumi-lang-dotnet=\"`Grafana`\" pulumi-lang-go=\"`grafana`\" pulumi-lang-python=\"`grafana`\" pulumi-lang-yaml=\"`grafana`\" pulumi-lang-java=\"`grafana`\" pulumi-lang-hcl=\"`grafana`\"\u003e`grafana`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sentry`\" pulumi-lang-dotnet=\"`Sentry`\" pulumi-lang-go=\"`sentry`\" pulumi-lang-python=\"`sentry`\" pulumi-lang-yaml=\"`sentry`\" pulumi-lang-java=\"`sentry`\" pulumi-lang-hcl=\"`sentry`\"\u003e`sentry`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`genericWebhook`\" pulumi-lang-dotnet=\"`GenericWebhook`\" pulumi-lang-go=\"`genericWebhook`\" pulumi-lang-python=\"`generic_webhook`\" pulumi-lang-yaml=\"`genericWebhook`\" pulumi-lang-java=\"`genericWebhook`\" pulumi-lang-hcl=\"`generic_webhook`\"\u003e`genericWebhook`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudWatch`\" pulumi-lang-dotnet=\"`CloudWatch`\" pulumi-lang-go=\"`cloudWatch`\" pulumi-lang-python=\"`cloud_watch`\" pulumi-lang-yaml=\"`cloudWatch`\" pulumi-lang-java=\"`cloudWatch`\" pulumi-lang-hcl=\"`cloud_watch`\"\u003e`cloudWatch`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`awsSns`\" pulumi-lang-dotnet=\"`AwsSns`\" pulumi-lang-go=\"`awsSns`\" pulumi-lang-python=\"`aws_sns`\" pulumi-lang-yaml=\"`awsSns`\" pulumi-lang-java=\"`awsSns`\" pulumi-lang-hcl=\"`aws_sns`\"\u003e`awsSns`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`checkly`\" pulumi-lang-dotnet=\"`Checkly`\" pulumi-lang-go=\"`checkly`\" pulumi-lang-python=\"`checkly`\" pulumi-lang-yaml=\"`checkly`\" pulumi-lang-java=\"`checkly`\" pulumi-lang-hcl=\"`checkly`\"\u003e`checkly`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`azure`\" pulumi-lang-dotnet=\"`Azure`\" pulumi-lang-go=\"`azure`\" pulumi-lang-python=\"`azure`\" pulumi-lang-yaml=\"`azure`\" pulumi-lang-java=\"`azure`\" pulumi-lang-hcl=\"`azure`\"\u003e`azure`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`newRelic`\" pulumi-lang-dotnet=\"`NewRelic`\" pulumi-lang-go=\"`newRelic`\" pulumi-lang-python=\"`new_relic`\" pulumi-lang-yaml=\"`newRelic`\" pulumi-lang-java=\"`newRelic`\" pulumi-lang-hcl=\"`new_relic`\"\u003e`newRelic`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`splunk`\" pulumi-lang-dotnet=\"`Splunk`\" pulumi-lang-go=\"`splunk`\" pulumi-lang-python=\"`splunk`\" pulumi-lang-yaml=\"`splunk`\" pulumi-lang-java=\"`splunk`\" pulumi-lang-hcl=\"`splunk`\"\u003e`splunk`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`chronosphere`\" pulumi-lang-dotnet=\"`Chronosphere`\" pulumi-lang-go=\"`chronosphere`\" pulumi-lang-python=\"`chronosphere`\" pulumi-lang-yaml=\"`chronosphere`\" pulumi-lang-java=\"`chronosphere`\" pulumi-lang-hcl=\"`chronosphere`\"\u003e`chronosphere`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appOptics`\" pulumi-lang-dotnet=\"`AppOptics`\" pulumi-lang-go=\"`appOptics`\" pulumi-lang-python=\"`app_optics`\" pulumi-lang-yaml=\"`appOptics`\" pulumi-lang-java=\"`appOptics`\" pulumi-lang-hcl=\"`app_optics`\"\u003e`appOptics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bugSnag`\" pulumi-lang-dotnet=\"`BugSnag`\" pulumi-lang-go=\"`bugSnag`\" pulumi-lang-python=\"`bug_snag`\" pulumi-lang-yaml=\"`bugSnag`\" pulumi-lang-java=\"`bugSnag`\" pulumi-lang-hcl=\"`bug_snag`\"\u003e`bugSnag`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`honeycomb`\" pulumi-lang-dotnet=\"`Honeycomb`\" pulumi-lang-go=\"`honeycomb`\" pulumi-lang-python=\"`honeycomb`\" pulumi-lang-yaml=\"`honeycomb`\" pulumi-lang-java=\"`honeycomb`\" pulumi-lang-hcl=\"`honeycomb`\"\u003e`honeycomb`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`monteCarlo`\" pulumi-lang-dotnet=\"`MonteCarlo`\" pulumi-lang-go=\"`monteCarlo`\" pulumi-lang-python=\"`monte_carlo`\" pulumi-lang-yaml=\"`monteCarlo`\" pulumi-lang-java=\"`monteCarlo`\" pulumi-lang-hcl=\"`monte_carlo`\"\u003e`monteCarlo`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`nagios`\" pulumi-lang-dotnet=\"`Nagios`\" pulumi-lang-go=\"`nagios`\" pulumi-lang-python=\"`nagios`\" pulumi-lang-yaml=\"`nagios`\" pulumi-lang-java=\"`nagios`\" pulumi-lang-hcl=\"`nagios`\"\u003e`nagios`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`prtg`\" pulumi-lang-dotnet=\"`Prtg`\" pulumi-lang-go=\"`prtg`\" pulumi-lang-python=\"`prtg`\" pulumi-lang-yaml=\"`prtg`\" pulumi-lang-java=\"`prtg`\" pulumi-lang-hcl=\"`prtg`\"\u003e`prtg`\u003c/span\u003e.\n",
+                        "description": "The alert source type. Value must be one of \u003cspan pulumi-lang-nodejs=\"`email`\" pulumi-lang-dotnet=\"`Email`\" pulumi-lang-go=\"`email`\" pulumi-lang-python=\"`email`\" pulumi-lang-yaml=\"`email`\" pulumi-lang-java=\"`email`\" pulumi-lang-hcl=\"`email`\"\u003e`email`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appDynamics`\" pulumi-lang-dotnet=\"`AppDynamics`\" pulumi-lang-go=\"`appDynamics`\" pulumi-lang-python=\"`app_dynamics`\" pulumi-lang-yaml=\"`appDynamics`\" pulumi-lang-java=\"`appDynamics`\" pulumi-lang-hcl=\"`app_dynamics`\"\u003e`appDynamics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`catchpoint`\" pulumi-lang-dotnet=\"`Catchpoint`\" pulumi-lang-go=\"`catchpoint`\" pulumi-lang-python=\"`catchpoint`\" pulumi-lang-yaml=\"`catchpoint`\" pulumi-lang-java=\"`catchpoint`\" pulumi-lang-hcl=\"`catchpoint`\"\u003e`catchpoint`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudflare`\" pulumi-lang-dotnet=\"`Cloudflare`\" pulumi-lang-go=\"`cloudflare`\" pulumi-lang-python=\"`cloudflare`\" pulumi-lang-yaml=\"`cloudflare`\" pulumi-lang-java=\"`cloudflare`\" pulumi-lang-hcl=\"`cloudflare`\"\u003e`cloudflare`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`kibana`\" pulumi-lang-dotnet=\"`Kibana`\" pulumi-lang-go=\"`kibana`\" pulumi-lang-python=\"`kibana`\" pulumi-lang-yaml=\"`kibana`\" pulumi-lang-java=\"`kibana`\" pulumi-lang-hcl=\"`kibana`\"\u003e`kibana`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`datadog`\" pulumi-lang-dotnet=\"`Datadog`\" pulumi-lang-go=\"`datadog`\" pulumi-lang-python=\"`datadog`\" pulumi-lang-yaml=\"`datadog`\" pulumi-lang-java=\"`datadog`\" pulumi-lang-hcl=\"`datadog`\"\u003e`datadog`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`dynatrace`\" pulumi-lang-dotnet=\"`Dynatrace`\" pulumi-lang-go=\"`dynatrace`\" pulumi-lang-python=\"`dynatrace`\" pulumi-lang-yaml=\"`dynatrace`\" pulumi-lang-java=\"`dynatrace`\" pulumi-lang-hcl=\"`dynatrace`\"\u003e`dynatrace`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`alertmanager`\" pulumi-lang-dotnet=\"`Alertmanager`\" pulumi-lang-go=\"`alertmanager`\" pulumi-lang-python=\"`alertmanager`\" pulumi-lang-yaml=\"`alertmanager`\" pulumi-lang-java=\"`alertmanager`\" pulumi-lang-hcl=\"`alertmanager`\"\u003e`alertmanager`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`googleCloud`\" pulumi-lang-dotnet=\"`GoogleCloud`\" pulumi-lang-go=\"`googleCloud`\" pulumi-lang-python=\"`google_cloud`\" pulumi-lang-yaml=\"`googleCloud`\" pulumi-lang-java=\"`googleCloud`\" pulumi-lang-hcl=\"`google_cloud`\"\u003e`googleCloud`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`grafana`\" pulumi-lang-dotnet=\"`Grafana`\" pulumi-lang-go=\"`grafana`\" pulumi-lang-python=\"`grafana`\" pulumi-lang-yaml=\"`grafana`\" pulumi-lang-java=\"`grafana`\" pulumi-lang-hcl=\"`grafana`\"\u003e`grafana`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`sentry`\" pulumi-lang-dotnet=\"`Sentry`\" pulumi-lang-go=\"`sentry`\" pulumi-lang-python=\"`sentry`\" pulumi-lang-yaml=\"`sentry`\" pulumi-lang-java=\"`sentry`\" pulumi-lang-hcl=\"`sentry`\"\u003e`sentry`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`genericWebhook`\" pulumi-lang-dotnet=\"`GenericWebhook`\" pulumi-lang-go=\"`genericWebhook`\" pulumi-lang-python=\"`generic_webhook`\" pulumi-lang-yaml=\"`genericWebhook`\" pulumi-lang-java=\"`genericWebhook`\" pulumi-lang-hcl=\"`generic_webhook`\"\u003e`genericWebhook`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cloudWatch`\" pulumi-lang-dotnet=\"`CloudWatch`\" pulumi-lang-go=\"`cloudWatch`\" pulumi-lang-python=\"`cloud_watch`\" pulumi-lang-yaml=\"`cloudWatch`\" pulumi-lang-java=\"`cloudWatch`\" pulumi-lang-hcl=\"`cloud_watch`\"\u003e`cloudWatch`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`awsSns`\" pulumi-lang-dotnet=\"`AwsSns`\" pulumi-lang-go=\"`awsSns`\" pulumi-lang-python=\"`aws_sns`\" pulumi-lang-yaml=\"`awsSns`\" pulumi-lang-java=\"`awsSns`\" pulumi-lang-hcl=\"`aws_sns`\"\u003e`awsSns`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`checkly`\" pulumi-lang-dotnet=\"`Checkly`\" pulumi-lang-go=\"`checkly`\" pulumi-lang-python=\"`checkly`\" pulumi-lang-yaml=\"`checkly`\" pulumi-lang-java=\"`checkly`\" pulumi-lang-hcl=\"`checkly`\"\u003e`checkly`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`azure`\" pulumi-lang-dotnet=\"`Azure`\" pulumi-lang-go=\"`azure`\" pulumi-lang-python=\"`azure`\" pulumi-lang-yaml=\"`azure`\" pulumi-lang-java=\"`azure`\" pulumi-lang-hcl=\"`azure`\"\u003e`azure`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`newRelic`\" pulumi-lang-dotnet=\"`NewRelic`\" pulumi-lang-go=\"`newRelic`\" pulumi-lang-python=\"`new_relic`\" pulumi-lang-yaml=\"`newRelic`\" pulumi-lang-java=\"`newRelic`\" pulumi-lang-hcl=\"`new_relic`\"\u003e`newRelic`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`splunk`\" pulumi-lang-dotnet=\"`Splunk`\" pulumi-lang-go=\"`splunk`\" pulumi-lang-python=\"`splunk`\" pulumi-lang-yaml=\"`splunk`\" pulumi-lang-java=\"`splunk`\" pulumi-lang-hcl=\"`splunk`\"\u003e`splunk`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`chronosphere`\" pulumi-lang-dotnet=\"`Chronosphere`\" pulumi-lang-go=\"`chronosphere`\" pulumi-lang-python=\"`chronosphere`\" pulumi-lang-yaml=\"`chronosphere`\" pulumi-lang-java=\"`chronosphere`\" pulumi-lang-hcl=\"`chronosphere`\"\u003e`chronosphere`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`appOptics`\" pulumi-lang-dotnet=\"`AppOptics`\" pulumi-lang-go=\"`appOptics`\" pulumi-lang-python=\"`app_optics`\" pulumi-lang-yaml=\"`appOptics`\" pulumi-lang-java=\"`appOptics`\" pulumi-lang-hcl=\"`app_optics`\"\u003e`appOptics`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`bugSnag`\" pulumi-lang-dotnet=\"`BugSnag`\" pulumi-lang-go=\"`bugSnag`\" pulumi-lang-python=\"`bug_snag`\" pulumi-lang-yaml=\"`bugSnag`\" pulumi-lang-java=\"`bugSnag`\" pulumi-lang-hcl=\"`bug_snag`\"\u003e`bugSnag`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`honeycomb`\" pulumi-lang-dotnet=\"`Honeycomb`\" pulumi-lang-go=\"`honeycomb`\" pulumi-lang-python=\"`honeycomb`\" pulumi-lang-yaml=\"`honeycomb`\" pulumi-lang-java=\"`honeycomb`\" pulumi-lang-hcl=\"`honeycomb`\"\u003e`honeycomb`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`monteCarlo`\" pulumi-lang-dotnet=\"`MonteCarlo`\" pulumi-lang-go=\"`monteCarlo`\" pulumi-lang-python=\"`monte_carlo`\" pulumi-lang-yaml=\"`monteCarlo`\" pulumi-lang-java=\"`monteCarlo`\" pulumi-lang-hcl=\"`monte_carlo`\"\u003e`monteCarlo`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`nagios`\" pulumi-lang-dotnet=\"`Nagios`\" pulumi-lang-go=\"`nagios`\" pulumi-lang-python=\"`nagios`\" pulumi-lang-yaml=\"`nagios`\" pulumi-lang-java=\"`nagios`\" pulumi-lang-hcl=\"`nagios`\"\u003e`nagios`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`prtg`\" pulumi-lang-dotnet=\"`Prtg`\" pulumi-lang-go=\"`prtg`\" pulumi-lang-python=\"`prtg`\" pulumi-lang-yaml=\"`prtg`\" pulumi-lang-java=\"`prtg`\" pulumi-lang-hcl=\"`prtg`\"\u003e`prtg`\u003c/span\u003e.\n",
                         "willReplaceOnChanges": true
                     },
                     "sourceableAttributes": {
@@ -14852,8 +15259,7 @@
             },
             "requiredInputs": [
                 "escalationPolicyId",
-                "notificationTargetParams",
-                "position"
+                "notificationTargetParams"
             ],
             "stateInputs": {
                 "description": "Input properties used for looking up and filtering EscalationLevel resources.\n",
@@ -16740,6 +17146,182 @@
                     "status": {
                         "type": "string",
                         "description": "Value must be one of \u003cspan pulumi-lang-nodejs=\"`waiting`\" pulumi-lang-dotnet=\"`Waiting`\" pulumi-lang-go=\"`waiting`\" pulumi-lang-python=\"`waiting`\" pulumi-lang-yaml=\"`waiting`\" pulumi-lang-java=\"`waiting`\" pulumi-lang-hcl=\"`waiting`\"\u003e`waiting`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`expired`\" pulumi-lang-dotnet=\"`Expired`\" pulumi-lang-go=\"`expired`\" pulumi-lang-python=\"`expired`\" pulumi-lang-yaml=\"`expired`\" pulumi-lang-java=\"`expired`\" pulumi-lang-hcl=\"`expired`\"\u003e`expired`\u003c/span\u003e.\n"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "rootly:index/incident:Incident": {
+            "description": "Manages an incident. Set `kind = \"scheduled\"` with \u003cspan pulumi-lang-nodejs=\"`scheduledFor`\" pulumi-lang-dotnet=\"`ScheduledFor`\" pulumi-lang-go=\"`scheduledFor`\" pulumi-lang-python=\"`scheduled_for`\" pulumi-lang-yaml=\"`scheduledFor`\" pulumi-lang-java=\"`scheduledFor`\" pulumi-lang-hcl=\"`scheduled_for`\"\u003e`scheduledFor`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduledUntil`\" pulumi-lang-dotnet=\"`ScheduledUntil`\" pulumi-lang-go=\"`scheduledUntil`\" pulumi-lang-python=\"`scheduled_until`\" pulumi-lang-yaml=\"`scheduledUntil`\" pulumi-lang-java=\"`scheduledUntil`\" pulumi-lang-hcl=\"`scheduled_until`\"\u003e`scheduledUntil`\u003c/span\u003e and \u003cspan pulumi-lang-nodejs=\"`mutedServiceIds`\" pulumi-lang-dotnet=\"`MutedServiceIds`\" pulumi-lang-go=\"`mutedServiceIds`\" pulumi-lang-python=\"`muted_service_ids`\" pulumi-lang-yaml=\"`mutedServiceIds`\" pulumi-lang-java=\"`mutedServiceIds`\" pulumi-lang-hcl=\"`muted_service_ids`\"\u003e`mutedServiceIds`\u003c/span\u003e to model a maintenance window that mutes paging for the given services.\n\n## Example Usage\n\n```shell\nresource \"rootly_service\" \"api\" {\n  name = \"api\"\n}\n\n# Maintenance window that mutes paging for the api service while it runs.\nresource \"rootly_incident\" \"maintenance\" {\n  title             = \"Database upgrade\"\n  kind              = \"scheduled\"\n  scheduled_for     = \"2030-01-01T01:00:00Z\"\n  scheduled_until   = \"2030-01-01T03:00:00Z\"\n  muted_service_ids = [rootly_service.api.id]\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.Incident \" pulumi-lang-dotnet=\"\nrootly.Incident \" pulumi-lang-go=\"\nIncident \" pulumi-lang-python=\"\nIncident \" pulumi-lang-yaml=\"\nrootly.Incident \" pulumi-lang-java=\"\nrootly.Incident \" pulumi-lang-hcl=\"\nrootly_incident \"\u003e\nrootly.Incident \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command.\n\n```sh\n$ pulumi import rootly:index/incident:Incident primary a816421c-6ceb-481a-87c4-585e47451f24\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nLocate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.\n\nHCL can be generated from the import block using the `-generate-config-out` flag.\n\n```sh\npulumi preview -generate-config-out=generated.tf\n```\n\n",
+            "properties": {
+                "kind": {
+                    "type": "string",
+                    "description": "The kind of the incident. Value must be one of \u003cspan pulumi-lang-nodejs=\"`test`\" pulumi-lang-dotnet=\"`Test`\" pulumi-lang-go=\"`test`\" pulumi-lang-python=\"`test`\" pulumi-lang-yaml=\"`test`\" pulumi-lang-java=\"`test`\" pulumi-lang-hcl=\"`test`\"\u003e`test`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`testSub`\" pulumi-lang-dotnet=\"`TestSub`\" pulumi-lang-go=\"`testSub`\" pulumi-lang-python=\"`test_sub`\" pulumi-lang-yaml=\"`testSub`\" pulumi-lang-java=\"`testSub`\" pulumi-lang-hcl=\"`test_sub`\"\u003e`testSub`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`example`\" pulumi-lang-dotnet=\"`Example`\" pulumi-lang-go=\"`example`\" pulumi-lang-python=\"`example`\" pulumi-lang-yaml=\"`example`\" pulumi-lang-java=\"`example`\" pulumi-lang-hcl=\"`example`\"\u003e`example`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`exampleSub`\" pulumi-lang-dotnet=\"`ExampleSub`\" pulumi-lang-go=\"`exampleSub`\" pulumi-lang-python=\"`example_sub`\" pulumi-lang-yaml=\"`exampleSub`\" pulumi-lang-java=\"`exampleSub`\" pulumi-lang-hcl=\"`example_sub`\"\u003e`exampleSub`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`normalSub`\" pulumi-lang-dotnet=\"`NormalSub`\" pulumi-lang-go=\"`normalSub`\" pulumi-lang-python=\"`normal_sub`\" pulumi-lang-yaml=\"`normalSub`\" pulumi-lang-java=\"`normalSub`\" pulumi-lang-hcl=\"`normal_sub`\"\u003e`normalSub`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`backfilled`\" pulumi-lang-dotnet=\"`Backfilled`\" pulumi-lang-go=\"`backfilled`\" pulumi-lang-python=\"`backfilled`\" pulumi-lang-yaml=\"`backfilled`\" pulumi-lang-java=\"`backfilled`\" pulumi-lang-hcl=\"`backfilled`\"\u003e`backfilled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduled`\" pulumi-lang-dotnet=\"`Scheduled`\" pulumi-lang-go=\"`scheduled`\" pulumi-lang-python=\"`scheduled`\" pulumi-lang-yaml=\"`scheduled`\" pulumi-lang-java=\"`scheduled`\" pulumi-lang-hcl=\"`scheduled`\"\u003e`scheduled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduledSub`\" pulumi-lang-dotnet=\"`ScheduledSub`\" pulumi-lang-go=\"`scheduledSub`\" pulumi-lang-python=\"`scheduled_sub`\" pulumi-lang-yaml=\"`scheduledSub`\" pulumi-lang-java=\"`scheduledSub`\" pulumi-lang-hcl=\"`scheduled_sub`\"\u003e`scheduledSub`\u003c/span\u003e.\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Labels to attach to the incident.\n"
+                },
+                "mutedServiceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The service IDs to mute alerts for during maintenance. Alerts for these services are still triggered and attached to the incident, but won't page responders.\n"
+                },
+                "private": {
+                    "type": "boolean",
+                    "description": "Whether the incident is private. Once an incident is private it cannot be made public again, so changing this from \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e is an error. Value must be one of true or false.\n"
+                },
+                "publicTitle": {
+                    "type": "string",
+                    "description": "The public title of the incident.\n"
+                },
+                "scheduledFor": {
+                    "type": "string",
+                    "description": "Date of when the maintenance begins, in RFC 3339 format.\n"
+                },
+                "scheduledUntil": {
+                    "type": "string",
+                    "description": "Date of when the maintenance ends, in RFC 3339 format.\n"
+                },
+                "startedAt": {
+                    "type": "string",
+                    "description": "Date of start, in RFC 3339 format.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "The status of the incident. Value must be one of \u003cspan pulumi-lang-nodejs=\"`inTriage`\" pulumi-lang-dotnet=\"`InTriage`\" pulumi-lang-go=\"`inTriage`\" pulumi-lang-python=\"`in_triage`\" pulumi-lang-yaml=\"`inTriage`\" pulumi-lang-java=\"`inTriage`\" pulumi-lang-hcl=\"`in_triage`\"\u003e`inTriage`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`started`\" pulumi-lang-dotnet=\"`Started`\" pulumi-lang-go=\"`started`\" pulumi-lang-python=\"`started`\" pulumi-lang-yaml=\"`started`\" pulumi-lang-java=\"`started`\" pulumi-lang-hcl=\"`started`\"\u003e`started`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`detected`\" pulumi-lang-dotnet=\"`Detected`\" pulumi-lang-go=\"`detected`\" pulumi-lang-python=\"`detected`\" pulumi-lang-yaml=\"`detected`\" pulumi-lang-java=\"`detected`\" pulumi-lang-hcl=\"`detected`\"\u003e`detected`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`acknowledged`\" pulumi-lang-dotnet=\"`Acknowledged`\" pulumi-lang-go=\"`acknowledged`\" pulumi-lang-python=\"`acknowledged`\" pulumi-lang-yaml=\"`acknowledged`\" pulumi-lang-java=\"`acknowledged`\" pulumi-lang-hcl=\"`acknowledged`\"\u003e`acknowledged`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`mitigated`\" pulumi-lang-dotnet=\"`Mitigated`\" pulumi-lang-go=\"`mitigated`\" pulumi-lang-python=\"`mitigated`\" pulumi-lang-yaml=\"`mitigated`\" pulumi-lang-java=\"`mitigated`\" pulumi-lang-hcl=\"`mitigated`\"\u003e`mitigated`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`resolved`\" pulumi-lang-dotnet=\"`Resolved`\" pulumi-lang-go=\"`resolved`\" pulumi-lang-python=\"`resolved`\" pulumi-lang-yaml=\"`resolved`\" pulumi-lang-java=\"`resolved`\" pulumi-lang-hcl=\"`resolved`\"\u003e`resolved`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`closed`\" pulumi-lang-dotnet=\"`Closed`\" pulumi-lang-go=\"`closed`\" pulumi-lang-python=\"`closed`\" pulumi-lang-yaml=\"`closed`\" pulumi-lang-java=\"`closed`\" pulumi-lang-hcl=\"`closed`\"\u003e`closed`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cancelled`\" pulumi-lang-dotnet=\"`Cancelled`\" pulumi-lang-go=\"`cancelled`\" pulumi-lang-python=\"`cancelled`\" pulumi-lang-yaml=\"`cancelled`\" pulumi-lang-java=\"`cancelled`\" pulumi-lang-hcl=\"`cancelled`\"\u003e`cancelled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduled`\" pulumi-lang-dotnet=\"`Scheduled`\" pulumi-lang-go=\"`scheduled`\" pulumi-lang-python=\"`scheduled`\" pulumi-lang-yaml=\"`scheduled`\" pulumi-lang-java=\"`scheduled`\" pulumi-lang-hcl=\"`scheduled`\"\u003e`scheduled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`inProgress`\" pulumi-lang-dotnet=\"`InProgress`\" pulumi-lang-go=\"`inProgress`\" pulumi-lang-python=\"`in_progress`\" pulumi-lang-yaml=\"`inProgress`\" pulumi-lang-java=\"`inProgress`\" pulumi-lang-hcl=\"`in_progress`\"\u003e`inProgress`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`completed`\" pulumi-lang-dotnet=\"`Completed`\" pulumi-lang-go=\"`completed`\" pulumi-lang-python=\"`completed`\" pulumi-lang-yaml=\"`completed`\" pulumi-lang-java=\"`completed`\" pulumi-lang-hcl=\"`completed`\"\u003e`completed`\u003c/span\u003e.\n"
+                },
+                "summary": {
+                    "type": "string",
+                    "description": "The summary of the incident.\n"
+                },
+                "title": {
+                    "type": "string",
+                    "description": "The title of the incident. Rootly autogenerates one if unset.\n"
+                }
+            },
+            "required": [
+                "kind",
+                "labels",
+                "mutedServiceIds",
+                "private",
+                "publicTitle",
+                "scheduledFor",
+                "scheduledUntil",
+                "startedAt",
+                "status",
+                "summary",
+                "title"
+            ],
+            "inputProperties": {
+                "kind": {
+                    "type": "string",
+                    "description": "The kind of the incident. Value must be one of \u003cspan pulumi-lang-nodejs=\"`test`\" pulumi-lang-dotnet=\"`Test`\" pulumi-lang-go=\"`test`\" pulumi-lang-python=\"`test`\" pulumi-lang-yaml=\"`test`\" pulumi-lang-java=\"`test`\" pulumi-lang-hcl=\"`test`\"\u003e`test`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`testSub`\" pulumi-lang-dotnet=\"`TestSub`\" pulumi-lang-go=\"`testSub`\" pulumi-lang-python=\"`test_sub`\" pulumi-lang-yaml=\"`testSub`\" pulumi-lang-java=\"`testSub`\" pulumi-lang-hcl=\"`test_sub`\"\u003e`testSub`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`example`\" pulumi-lang-dotnet=\"`Example`\" pulumi-lang-go=\"`example`\" pulumi-lang-python=\"`example`\" pulumi-lang-yaml=\"`example`\" pulumi-lang-java=\"`example`\" pulumi-lang-hcl=\"`example`\"\u003e`example`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`exampleSub`\" pulumi-lang-dotnet=\"`ExampleSub`\" pulumi-lang-go=\"`exampleSub`\" pulumi-lang-python=\"`example_sub`\" pulumi-lang-yaml=\"`exampleSub`\" pulumi-lang-java=\"`exampleSub`\" pulumi-lang-hcl=\"`example_sub`\"\u003e`exampleSub`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`normalSub`\" pulumi-lang-dotnet=\"`NormalSub`\" pulumi-lang-go=\"`normalSub`\" pulumi-lang-python=\"`normal_sub`\" pulumi-lang-yaml=\"`normalSub`\" pulumi-lang-java=\"`normalSub`\" pulumi-lang-hcl=\"`normal_sub`\"\u003e`normalSub`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`backfilled`\" pulumi-lang-dotnet=\"`Backfilled`\" pulumi-lang-go=\"`backfilled`\" pulumi-lang-python=\"`backfilled`\" pulumi-lang-yaml=\"`backfilled`\" pulumi-lang-java=\"`backfilled`\" pulumi-lang-hcl=\"`backfilled`\"\u003e`backfilled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduled`\" pulumi-lang-dotnet=\"`Scheduled`\" pulumi-lang-go=\"`scheduled`\" pulumi-lang-python=\"`scheduled`\" pulumi-lang-yaml=\"`scheduled`\" pulumi-lang-java=\"`scheduled`\" pulumi-lang-hcl=\"`scheduled`\"\u003e`scheduled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduledSub`\" pulumi-lang-dotnet=\"`ScheduledSub`\" pulumi-lang-go=\"`scheduledSub`\" pulumi-lang-python=\"`scheduled_sub`\" pulumi-lang-yaml=\"`scheduledSub`\" pulumi-lang-java=\"`scheduledSub`\" pulumi-lang-hcl=\"`scheduled_sub`\"\u003e`scheduledSub`\u003c/span\u003e.\n"
+                },
+                "labels": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Labels to attach to the incident.\n"
+                },
+                "mutedServiceIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The service IDs to mute alerts for during maintenance. Alerts for these services are still triggered and attached to the incident, but won't page responders.\n"
+                },
+                "private": {
+                    "type": "boolean",
+                    "description": "Whether the incident is private. Once an incident is private it cannot be made public again, so changing this from \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e is an error. Value must be one of true or false.\n"
+                },
+                "publicTitle": {
+                    "type": "string",
+                    "description": "The public title of the incident.\n"
+                },
+                "scheduledFor": {
+                    "type": "string",
+                    "description": "Date of when the maintenance begins, in RFC 3339 format.\n"
+                },
+                "scheduledUntil": {
+                    "type": "string",
+                    "description": "Date of when the maintenance ends, in RFC 3339 format.\n"
+                },
+                "startedAt": {
+                    "type": "string",
+                    "description": "Date of start, in RFC 3339 format.\n"
+                },
+                "status": {
+                    "type": "string",
+                    "description": "The status of the incident. Value must be one of \u003cspan pulumi-lang-nodejs=\"`inTriage`\" pulumi-lang-dotnet=\"`InTriage`\" pulumi-lang-go=\"`inTriage`\" pulumi-lang-python=\"`in_triage`\" pulumi-lang-yaml=\"`inTriage`\" pulumi-lang-java=\"`inTriage`\" pulumi-lang-hcl=\"`in_triage`\"\u003e`inTriage`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`started`\" pulumi-lang-dotnet=\"`Started`\" pulumi-lang-go=\"`started`\" pulumi-lang-python=\"`started`\" pulumi-lang-yaml=\"`started`\" pulumi-lang-java=\"`started`\" pulumi-lang-hcl=\"`started`\"\u003e`started`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`detected`\" pulumi-lang-dotnet=\"`Detected`\" pulumi-lang-go=\"`detected`\" pulumi-lang-python=\"`detected`\" pulumi-lang-yaml=\"`detected`\" pulumi-lang-java=\"`detected`\" pulumi-lang-hcl=\"`detected`\"\u003e`detected`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`acknowledged`\" pulumi-lang-dotnet=\"`Acknowledged`\" pulumi-lang-go=\"`acknowledged`\" pulumi-lang-python=\"`acknowledged`\" pulumi-lang-yaml=\"`acknowledged`\" pulumi-lang-java=\"`acknowledged`\" pulumi-lang-hcl=\"`acknowledged`\"\u003e`acknowledged`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`mitigated`\" pulumi-lang-dotnet=\"`Mitigated`\" pulumi-lang-go=\"`mitigated`\" pulumi-lang-python=\"`mitigated`\" pulumi-lang-yaml=\"`mitigated`\" pulumi-lang-java=\"`mitigated`\" pulumi-lang-hcl=\"`mitigated`\"\u003e`mitigated`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`resolved`\" pulumi-lang-dotnet=\"`Resolved`\" pulumi-lang-go=\"`resolved`\" pulumi-lang-python=\"`resolved`\" pulumi-lang-yaml=\"`resolved`\" pulumi-lang-java=\"`resolved`\" pulumi-lang-hcl=\"`resolved`\"\u003e`resolved`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`closed`\" pulumi-lang-dotnet=\"`Closed`\" pulumi-lang-go=\"`closed`\" pulumi-lang-python=\"`closed`\" pulumi-lang-yaml=\"`closed`\" pulumi-lang-java=\"`closed`\" pulumi-lang-hcl=\"`closed`\"\u003e`closed`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cancelled`\" pulumi-lang-dotnet=\"`Cancelled`\" pulumi-lang-go=\"`cancelled`\" pulumi-lang-python=\"`cancelled`\" pulumi-lang-yaml=\"`cancelled`\" pulumi-lang-java=\"`cancelled`\" pulumi-lang-hcl=\"`cancelled`\"\u003e`cancelled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduled`\" pulumi-lang-dotnet=\"`Scheduled`\" pulumi-lang-go=\"`scheduled`\" pulumi-lang-python=\"`scheduled`\" pulumi-lang-yaml=\"`scheduled`\" pulumi-lang-java=\"`scheduled`\" pulumi-lang-hcl=\"`scheduled`\"\u003e`scheduled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`inProgress`\" pulumi-lang-dotnet=\"`InProgress`\" pulumi-lang-go=\"`inProgress`\" pulumi-lang-python=\"`in_progress`\" pulumi-lang-yaml=\"`inProgress`\" pulumi-lang-java=\"`inProgress`\" pulumi-lang-hcl=\"`in_progress`\"\u003e`inProgress`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`completed`\" pulumi-lang-dotnet=\"`Completed`\" pulumi-lang-go=\"`completed`\" pulumi-lang-python=\"`completed`\" pulumi-lang-yaml=\"`completed`\" pulumi-lang-java=\"`completed`\" pulumi-lang-hcl=\"`completed`\"\u003e`completed`\u003c/span\u003e.\n"
+                },
+                "summary": {
+                    "type": "string",
+                    "description": "The summary of the incident.\n"
+                },
+                "title": {
+                    "type": "string",
+                    "description": "The title of the incident. Rootly autogenerates one if unset.\n"
+                }
+            },
+            "stateInputs": {
+                "description": "Input properties used for looking up and filtering Incident resources.\n",
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "description": "The kind of the incident. Value must be one of \u003cspan pulumi-lang-nodejs=\"`test`\" pulumi-lang-dotnet=\"`Test`\" pulumi-lang-go=\"`test`\" pulumi-lang-python=\"`test`\" pulumi-lang-yaml=\"`test`\" pulumi-lang-java=\"`test`\" pulumi-lang-hcl=\"`test`\"\u003e`test`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`testSub`\" pulumi-lang-dotnet=\"`TestSub`\" pulumi-lang-go=\"`testSub`\" pulumi-lang-python=\"`test_sub`\" pulumi-lang-yaml=\"`testSub`\" pulumi-lang-java=\"`testSub`\" pulumi-lang-hcl=\"`test_sub`\"\u003e`testSub`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`example`\" pulumi-lang-dotnet=\"`Example`\" pulumi-lang-go=\"`example`\" pulumi-lang-python=\"`example`\" pulumi-lang-yaml=\"`example`\" pulumi-lang-java=\"`example`\" pulumi-lang-hcl=\"`example`\"\u003e`example`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`exampleSub`\" pulumi-lang-dotnet=\"`ExampleSub`\" pulumi-lang-go=\"`exampleSub`\" pulumi-lang-python=\"`example_sub`\" pulumi-lang-yaml=\"`exampleSub`\" pulumi-lang-java=\"`exampleSub`\" pulumi-lang-hcl=\"`example_sub`\"\u003e`exampleSub`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`normal`\" pulumi-lang-dotnet=\"`Normal`\" pulumi-lang-go=\"`normal`\" pulumi-lang-python=\"`normal`\" pulumi-lang-yaml=\"`normal`\" pulumi-lang-java=\"`normal`\" pulumi-lang-hcl=\"`normal`\"\u003e`normal`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`normalSub`\" pulumi-lang-dotnet=\"`NormalSub`\" pulumi-lang-go=\"`normalSub`\" pulumi-lang-python=\"`normal_sub`\" pulumi-lang-yaml=\"`normalSub`\" pulumi-lang-java=\"`normalSub`\" pulumi-lang-hcl=\"`normal_sub`\"\u003e`normalSub`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`backfilled`\" pulumi-lang-dotnet=\"`Backfilled`\" pulumi-lang-go=\"`backfilled`\" pulumi-lang-python=\"`backfilled`\" pulumi-lang-yaml=\"`backfilled`\" pulumi-lang-java=\"`backfilled`\" pulumi-lang-hcl=\"`backfilled`\"\u003e`backfilled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduled`\" pulumi-lang-dotnet=\"`Scheduled`\" pulumi-lang-go=\"`scheduled`\" pulumi-lang-python=\"`scheduled`\" pulumi-lang-yaml=\"`scheduled`\" pulumi-lang-java=\"`scheduled`\" pulumi-lang-hcl=\"`scheduled`\"\u003e`scheduled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduledSub`\" pulumi-lang-dotnet=\"`ScheduledSub`\" pulumi-lang-go=\"`scheduledSub`\" pulumi-lang-python=\"`scheduled_sub`\" pulumi-lang-yaml=\"`scheduledSub`\" pulumi-lang-java=\"`scheduledSub`\" pulumi-lang-hcl=\"`scheduled_sub`\"\u003e`scheduledSub`\u003c/span\u003e.\n"
+                    },
+                    "labels": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "Labels to attach to the incident.\n"
+                    },
+                    "mutedServiceIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "description": "The service IDs to mute alerts for during maintenance. Alerts for these services are still triggered and attached to the incident, but won't page responders.\n"
+                    },
+                    "private": {
+                        "type": "boolean",
+                        "description": "Whether the incident is private. Once an incident is private it cannot be made public again, so changing this from \u003cspan pulumi-lang-nodejs=\"`true`\" pulumi-lang-dotnet=\"`True`\" pulumi-lang-go=\"`true`\" pulumi-lang-python=\"`true`\" pulumi-lang-yaml=\"`true`\" pulumi-lang-java=\"`true`\" pulumi-lang-hcl=\"`true`\"\u003e`true`\u003c/span\u003e to \u003cspan pulumi-lang-nodejs=\"`false`\" pulumi-lang-dotnet=\"`False`\" pulumi-lang-go=\"`false`\" pulumi-lang-python=\"`false`\" pulumi-lang-yaml=\"`false`\" pulumi-lang-java=\"`false`\" pulumi-lang-hcl=\"`false`\"\u003e`false`\u003c/span\u003e is an error. Value must be one of true or false.\n"
+                    },
+                    "publicTitle": {
+                        "type": "string",
+                        "description": "The public title of the incident.\n"
+                    },
+                    "scheduledFor": {
+                        "type": "string",
+                        "description": "Date of when the maintenance begins, in RFC 3339 format.\n"
+                    },
+                    "scheduledUntil": {
+                        "type": "string",
+                        "description": "Date of when the maintenance ends, in RFC 3339 format.\n"
+                    },
+                    "startedAt": {
+                        "type": "string",
+                        "description": "Date of start, in RFC 3339 format.\n"
+                    },
+                    "status": {
+                        "type": "string",
+                        "description": "The status of the incident. Value must be one of \u003cspan pulumi-lang-nodejs=\"`inTriage`\" pulumi-lang-dotnet=\"`InTriage`\" pulumi-lang-go=\"`inTriage`\" pulumi-lang-python=\"`in_triage`\" pulumi-lang-yaml=\"`inTriage`\" pulumi-lang-java=\"`inTriage`\" pulumi-lang-hcl=\"`in_triage`\"\u003e`inTriage`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`started`\" pulumi-lang-dotnet=\"`Started`\" pulumi-lang-go=\"`started`\" pulumi-lang-python=\"`started`\" pulumi-lang-yaml=\"`started`\" pulumi-lang-java=\"`started`\" pulumi-lang-hcl=\"`started`\"\u003e`started`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`detected`\" pulumi-lang-dotnet=\"`Detected`\" pulumi-lang-go=\"`detected`\" pulumi-lang-python=\"`detected`\" pulumi-lang-yaml=\"`detected`\" pulumi-lang-java=\"`detected`\" pulumi-lang-hcl=\"`detected`\"\u003e`detected`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`acknowledged`\" pulumi-lang-dotnet=\"`Acknowledged`\" pulumi-lang-go=\"`acknowledged`\" pulumi-lang-python=\"`acknowledged`\" pulumi-lang-yaml=\"`acknowledged`\" pulumi-lang-java=\"`acknowledged`\" pulumi-lang-hcl=\"`acknowledged`\"\u003e`acknowledged`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`mitigated`\" pulumi-lang-dotnet=\"`Mitigated`\" pulumi-lang-go=\"`mitigated`\" pulumi-lang-python=\"`mitigated`\" pulumi-lang-yaml=\"`mitigated`\" pulumi-lang-java=\"`mitigated`\" pulumi-lang-hcl=\"`mitigated`\"\u003e`mitigated`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`resolved`\" pulumi-lang-dotnet=\"`Resolved`\" pulumi-lang-go=\"`resolved`\" pulumi-lang-python=\"`resolved`\" pulumi-lang-yaml=\"`resolved`\" pulumi-lang-java=\"`resolved`\" pulumi-lang-hcl=\"`resolved`\"\u003e`resolved`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`closed`\" pulumi-lang-dotnet=\"`Closed`\" pulumi-lang-go=\"`closed`\" pulumi-lang-python=\"`closed`\" pulumi-lang-yaml=\"`closed`\" pulumi-lang-java=\"`closed`\" pulumi-lang-hcl=\"`closed`\"\u003e`closed`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`cancelled`\" pulumi-lang-dotnet=\"`Cancelled`\" pulumi-lang-go=\"`cancelled`\" pulumi-lang-python=\"`cancelled`\" pulumi-lang-yaml=\"`cancelled`\" pulumi-lang-java=\"`cancelled`\" pulumi-lang-hcl=\"`cancelled`\"\u003e`cancelled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`scheduled`\" pulumi-lang-dotnet=\"`Scheduled`\" pulumi-lang-go=\"`scheduled`\" pulumi-lang-python=\"`scheduled`\" pulumi-lang-yaml=\"`scheduled`\" pulumi-lang-java=\"`scheduled`\" pulumi-lang-hcl=\"`scheduled`\"\u003e`scheduled`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`inProgress`\" pulumi-lang-dotnet=\"`InProgress`\" pulumi-lang-go=\"`inProgress`\" pulumi-lang-python=\"`in_progress`\" pulumi-lang-yaml=\"`inProgress`\" pulumi-lang-java=\"`inProgress`\" pulumi-lang-hcl=\"`in_progress`\"\u003e`inProgress`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`completed`\" pulumi-lang-dotnet=\"`Completed`\" pulumi-lang-go=\"`completed`\" pulumi-lang-python=\"`completed`\" pulumi-lang-yaml=\"`completed`\" pulumi-lang-java=\"`completed`\" pulumi-lang-hcl=\"`completed`\"\u003e`completed`\u003c/span\u003e.\n"
+                    },
+                    "summary": {
+                        "type": "string",
+                        "description": "The summary of the incident.\n"
+                    },
+                    "title": {
+                        "type": "string",
+                        "description": "The title of the incident. Rootly autogenerates one if unset.\n"
                     }
                 },
                 "type": "object"
@@ -22867,6 +23449,10 @@
                     "type": "string",
                     "deprecationMessage": "\u003cspan pulumi-lang-nodejs=\"`slug`\" pulumi-lang-dotnet=\"`Slug`\" pulumi-lang-go=\"`slug`\" pulumi-lang-python=\"`slug`\" pulumi-lang-yaml=\"`slug`\" pulumi-lang-java=\"`slug`\" pulumi-lang-hcl=\"`slug`\"\u003e`slug`\u003c/span\u003e is derived from \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration."
                 },
+                "syncMembersWithSlackAliases": {
+                    "type": "boolean",
+                    "description": "Mirror team membership changes to the Slack user groups listed in \u003cspan pulumi-lang-nodejs=\"`slackAliases`\" pulumi-lang-dotnet=\"`SlackAliases`\" pulumi-lang-go=\"`slackAliases`\" pulumi-lang-python=\"`slack_aliases`\" pulumi-lang-yaml=\"`slackAliases`\" pulumi-lang-java=\"`slackAliases`\" pulumi-lang-hcl=\"`slack_aliases`\"\u003e`slackAliases`\u003c/span\u003e. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false\n"
+                },
                 "userIds": {
                     "type": "array",
                     "items": {
@@ -22901,6 +23487,7 @@
                 "scheduleOverridePolicy",
                 "serviceNowCiSysId",
                 "slug",
+                "syncMembersWithSlackAliases",
                 "userIds",
                 "victorOpsId"
             ],
@@ -23019,6 +23606,10 @@
                 "slug": {
                     "type": "string",
                     "deprecationMessage": "\u003cspan pulumi-lang-nodejs=\"`slug`\" pulumi-lang-dotnet=\"`Slug`\" pulumi-lang-go=\"`slug`\" pulumi-lang-python=\"`slug`\" pulumi-lang-yaml=\"`slug`\" pulumi-lang-java=\"`slug`\" pulumi-lang-hcl=\"`slug`\"\u003e`slug`\u003c/span\u003e is derived from \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration."
+                },
+                "syncMembersWithSlackAliases": {
+                    "type": "boolean",
+                    "description": "Mirror team membership changes to the Slack user groups listed in \u003cspan pulumi-lang-nodejs=\"`slackAliases`\" pulumi-lang-dotnet=\"`SlackAliases`\" pulumi-lang-go=\"`slackAliases`\" pulumi-lang-python=\"`slack_aliases`\" pulumi-lang-yaml=\"`slackAliases`\" pulumi-lang-java=\"`slackAliases`\" pulumi-lang-hcl=\"`slack_aliases`\"\u003e`slackAliases`\u003c/span\u003e. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false\n"
                 },
                 "userIds": {
                     "type": "array",
@@ -23149,6 +23740,10 @@
                     "slug": {
                         "type": "string",
                         "deprecationMessage": "\u003cspan pulumi-lang-nodejs=\"`slug`\" pulumi-lang-dotnet=\"`Slug`\" pulumi-lang-go=\"`slug`\" pulumi-lang-python=\"`slug`\" pulumi-lang-yaml=\"`slug`\" pulumi-lang-java=\"`slug`\" pulumi-lang-hcl=\"`slug`\"\u003e`slug`\u003c/span\u003e is derived from \u003cspan pulumi-lang-nodejs=\"`name`\" pulumi-lang-dotnet=\"`Name`\" pulumi-lang-go=\"`name`\" pulumi-lang-python=\"`name`\" pulumi-lang-yaml=\"`name`\" pulumi-lang-java=\"`name`\" pulumi-lang-hcl=\"`name`\"\u003e`name`\u003c/span\u003e and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration."
+                    },
+                    "syncMembersWithSlackAliases": {
+                        "type": "boolean",
+                        "description": "Mirror team membership changes to the Slack user groups listed in \u003cspan pulumi-lang-nodejs=\"`slackAliases`\" pulumi-lang-dotnet=\"`SlackAliases`\" pulumi-lang-go=\"`slackAliases`\" pulumi-lang-python=\"`slack_aliases`\" pulumi-lang-yaml=\"`slackAliases`\" pulumi-lang-java=\"`slackAliases`\" pulumi-lang-hcl=\"`slack_aliases`\"\u003e`slackAliases`\u003c/span\u003e. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false\n"
                     },
                     "userIds": {
                         "type": "array",
@@ -24126,6 +24721,17 @@
                         "type": "string"
                     }
                 },
+                "failureNotificationChannels": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rootly:index/WorkflowAlertFailureNotificationChannel:WorkflowAlertFailureNotificationChannel"
+                    },
+                    "description": "Slack channels notified when a run of this workflow fails. Used when \u003cspan pulumi-lang-nodejs=\"`failureNotificationMode`\" pulumi-lang-dotnet=\"`FailureNotificationMode`\" pulumi-lang-go=\"`failureNotificationMode`\" pulumi-lang-python=\"`failure_notification_mode`\" pulumi-lang-yaml=\"`failureNotificationMode`\" pulumi-lang-java=\"`failureNotificationMode`\" pulumi-lang-hcl=\"`failure_notification_mode`\"\u003e`failureNotificationMode`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e.\n"
+                },
+                "failureNotificationMode": {
+                    "type": "string",
+                    "description": "Where failure notifications for this workflow are sent. \u003cspan pulumi-lang-nodejs=\"`inherit`\" pulumi-lang-dotnet=\"`Inherit`\" pulumi-lang-go=\"`inherit`\" pulumi-lang-python=\"`inherit`\" pulumi-lang-yaml=\"`inherit`\" pulumi-lang-java=\"`inherit`\" pulumi-lang-hcl=\"`inherit`\"\u003e`inherit`\u003c/span\u003e uses the account default channel, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e uses \u003cspan pulumi-lang-nodejs=\"`failureNotificationChannels`\" pulumi-lang-dotnet=\"`FailureNotificationChannels`\" pulumi-lang-go=\"`failureNotificationChannels`\" pulumi-lang-python=\"`failure_notification_channels`\" pulumi-lang-yaml=\"`failureNotificationChannels`\" pulumi-lang-java=\"`failureNotificationChannels`\" pulumi-lang-hcl=\"`failure_notification_channels`\"\u003e`failureNotificationChannels`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`off`\" pulumi-lang-dotnet=\"`Off`\" pulumi-lang-go=\"`off`\" pulumi-lang-python=\"`off`\" pulumi-lang-yaml=\"`off`\" pulumi-lang-java=\"`off`\" pulumi-lang-hcl=\"`off`\"\u003e`off`\u003c/span\u003e suppresses them. Value must be one of \u003cspan pulumi-lang-nodejs=\"`inherit`\" pulumi-lang-dotnet=\"`Inherit`\" pulumi-lang-go=\"`inherit`\" pulumi-lang-python=\"`inherit`\" pulumi-lang-yaml=\"`inherit`\" pulumi-lang-java=\"`inherit`\" pulumi-lang-hcl=\"`inherit`\"\u003e`inherit`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`off`\" pulumi-lang-dotnet=\"`Off`\" pulumi-lang-go=\"`off`\" pulumi-lang-python=\"`off`\" pulumi-lang-yaml=\"`off`\" pulumi-lang-java=\"`off`\" pulumi-lang-hcl=\"`off`\"\u003e`off`\u003c/span\u003e.\n"
+                },
                 "functionalityIds": {
                     "type": "array",
                     "items": {
@@ -24187,6 +24793,10 @@
                         "type": "string"
                     },
                     "description": "Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.\n"
+                },
+                "runOncePerResource": {
+                    "type": "boolean",
+                    "description": "When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false\n"
                 },
                 "serviceIds": {
                     "type": "array",
@@ -24230,6 +24840,8 @@
                 "continuouslyRepeat",
                 "description",
                 "environmentIds",
+                "failureNotificationChannels",
+                "failureNotificationMode",
                 "functionalityIds",
                 "groupAssignmentIds",
                 "groupIds",
@@ -24242,6 +24854,7 @@
                 "repeatConditionNumberOfRepeats",
                 "repeatEveryDuration",
                 "repeatOns",
+                "runOncePerResource",
                 "serviceIds",
                 "severityIds",
                 "slug",
@@ -24281,6 +24894,17 @@
                     "items": {
                         "type": "string"
                     }
+                },
+                "failureNotificationChannels": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rootly:index/WorkflowAlertFailureNotificationChannel:WorkflowAlertFailureNotificationChannel"
+                    },
+                    "description": "Slack channels notified when a run of this workflow fails. Used when \u003cspan pulumi-lang-nodejs=\"`failureNotificationMode`\" pulumi-lang-dotnet=\"`FailureNotificationMode`\" pulumi-lang-go=\"`failureNotificationMode`\" pulumi-lang-python=\"`failure_notification_mode`\" pulumi-lang-yaml=\"`failureNotificationMode`\" pulumi-lang-java=\"`failureNotificationMode`\" pulumi-lang-hcl=\"`failure_notification_mode`\"\u003e`failureNotificationMode`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e.\n"
+                },
+                "failureNotificationMode": {
+                    "type": "string",
+                    "description": "Where failure notifications for this workflow are sent. \u003cspan pulumi-lang-nodejs=\"`inherit`\" pulumi-lang-dotnet=\"`Inherit`\" pulumi-lang-go=\"`inherit`\" pulumi-lang-python=\"`inherit`\" pulumi-lang-yaml=\"`inherit`\" pulumi-lang-java=\"`inherit`\" pulumi-lang-hcl=\"`inherit`\"\u003e`inherit`\u003c/span\u003e uses the account default channel, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e uses \u003cspan pulumi-lang-nodejs=\"`failureNotificationChannels`\" pulumi-lang-dotnet=\"`FailureNotificationChannels`\" pulumi-lang-go=\"`failureNotificationChannels`\" pulumi-lang-python=\"`failure_notification_channels`\" pulumi-lang-yaml=\"`failureNotificationChannels`\" pulumi-lang-java=\"`failureNotificationChannels`\" pulumi-lang-hcl=\"`failure_notification_channels`\"\u003e`failureNotificationChannels`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`off`\" pulumi-lang-dotnet=\"`Off`\" pulumi-lang-go=\"`off`\" pulumi-lang-python=\"`off`\" pulumi-lang-yaml=\"`off`\" pulumi-lang-java=\"`off`\" pulumi-lang-hcl=\"`off`\"\u003e`off`\u003c/span\u003e suppresses them. Value must be one of \u003cspan pulumi-lang-nodejs=\"`inherit`\" pulumi-lang-dotnet=\"`Inherit`\" pulumi-lang-go=\"`inherit`\" pulumi-lang-python=\"`inherit`\" pulumi-lang-yaml=\"`inherit`\" pulumi-lang-java=\"`inherit`\" pulumi-lang-hcl=\"`inherit`\"\u003e`inherit`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`off`\" pulumi-lang-dotnet=\"`Off`\" pulumi-lang-go=\"`off`\" pulumi-lang-python=\"`off`\" pulumi-lang-yaml=\"`off`\" pulumi-lang-java=\"`off`\" pulumi-lang-hcl=\"`off`\"\u003e`off`\u003c/span\u003e.\n"
                 },
                 "functionalityIds": {
                     "type": "array",
@@ -24343,6 +24967,10 @@
                         "type": "string"
                     },
                     "description": "Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.\n"
+                },
+                "runOncePerResource": {
+                    "type": "boolean",
+                    "description": "When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false\n"
                 },
                 "serviceIds": {
                     "type": "array",
@@ -24413,6 +25041,17 @@
                             "type": "string"
                         }
                     },
+                    "failureNotificationChannels": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/rootly:index/WorkflowAlertFailureNotificationChannel:WorkflowAlertFailureNotificationChannel"
+                        },
+                        "description": "Slack channels notified when a run of this workflow fails. Used when \u003cspan pulumi-lang-nodejs=\"`failureNotificationMode`\" pulumi-lang-dotnet=\"`FailureNotificationMode`\" pulumi-lang-go=\"`failureNotificationMode`\" pulumi-lang-python=\"`failure_notification_mode`\" pulumi-lang-yaml=\"`failureNotificationMode`\" pulumi-lang-java=\"`failureNotificationMode`\" pulumi-lang-hcl=\"`failure_notification_mode`\"\u003e`failureNotificationMode`\u003c/span\u003e is \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e.\n"
+                    },
+                    "failureNotificationMode": {
+                        "type": "string",
+                        "description": "Where failure notifications for this workflow are sent. \u003cspan pulumi-lang-nodejs=\"`inherit`\" pulumi-lang-dotnet=\"`Inherit`\" pulumi-lang-go=\"`inherit`\" pulumi-lang-python=\"`inherit`\" pulumi-lang-yaml=\"`inherit`\" pulumi-lang-java=\"`inherit`\" pulumi-lang-hcl=\"`inherit`\"\u003e`inherit`\u003c/span\u003e uses the account default channel, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e uses \u003cspan pulumi-lang-nodejs=\"`failureNotificationChannels`\" pulumi-lang-dotnet=\"`FailureNotificationChannels`\" pulumi-lang-go=\"`failureNotificationChannels`\" pulumi-lang-python=\"`failure_notification_channels`\" pulumi-lang-yaml=\"`failureNotificationChannels`\" pulumi-lang-java=\"`failureNotificationChannels`\" pulumi-lang-hcl=\"`failure_notification_channels`\"\u003e`failureNotificationChannels`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`off`\" pulumi-lang-dotnet=\"`Off`\" pulumi-lang-go=\"`off`\" pulumi-lang-python=\"`off`\" pulumi-lang-yaml=\"`off`\" pulumi-lang-java=\"`off`\" pulumi-lang-hcl=\"`off`\"\u003e`off`\u003c/span\u003e suppresses them. Value must be one of \u003cspan pulumi-lang-nodejs=\"`inherit`\" pulumi-lang-dotnet=\"`Inherit`\" pulumi-lang-go=\"`inherit`\" pulumi-lang-python=\"`inherit`\" pulumi-lang-yaml=\"`inherit`\" pulumi-lang-java=\"`inherit`\" pulumi-lang-hcl=\"`inherit`\"\u003e`inherit`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`custom`\" pulumi-lang-dotnet=\"`Custom`\" pulumi-lang-go=\"`custom`\" pulumi-lang-python=\"`custom`\" pulumi-lang-yaml=\"`custom`\" pulumi-lang-java=\"`custom`\" pulumi-lang-hcl=\"`custom`\"\u003e`custom`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`off`\" pulumi-lang-dotnet=\"`Off`\" pulumi-lang-go=\"`off`\" pulumi-lang-python=\"`off`\" pulumi-lang-yaml=\"`off`\" pulumi-lang-java=\"`off`\" pulumi-lang-hcl=\"`off`\"\u003e`off`\u003c/span\u003e.\n"
+                    },
                     "functionalityIds": {
                         "type": "array",
                         "items": {
@@ -24474,6 +25113,10 @@
                             "type": "string"
                         },
                         "description": "Repeat on weekdays. Value must be one of `S`, `M`, `T`, `W`, `R`, `F`, `U`.\n"
+                    },
+                    "runOncePerResource": {
+                        "type": "boolean",
+                        "description": "When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false\n"
                     },
                     "serviceIds": {
                         "type": "array",
