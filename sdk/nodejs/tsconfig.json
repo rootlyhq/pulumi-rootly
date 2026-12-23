@@ -24,6 +24,7 @@
         "alertConfiguration.ts",
         "alertField.ts",
         "alertGroup.ts",
+        "alertGroupOrder.ts",
         "alertRoute.ts",
         "alertRoutingRule.ts",
         "alertUrgency.ts",
