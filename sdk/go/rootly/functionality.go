@@ -73,7 +73,7 @@ type Functionality struct {
 	PublicName pulumi.StringOutput `pulumi:"publicName"`
 	// Services associated with this functionality
 	ServiceIds pulumi.StringArrayOutput `pulumi:"serviceIds"`
-	// The Service Now CI sys id associated to this functionality
+	// The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
 	ServiceNowCiSysId pulumi.StringOutput `pulumi:"serviceNowCiSysId"`
 	// Slack Aliases associated with this functionality
 	SlackAliases FunctionalitySlackAliasArrayOutput `pulumi:"slackAliases"`
@@ -155,7 +155,7 @@ type functionalityState struct {
 	PublicName *string `pulumi:"publicName"`
 	// Services associated with this functionality
 	ServiceIds []string `pulumi:"serviceIds"`
-	// The Service Now CI sys id associated to this functionality
+	// The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
 	ServiceNowCiSysId *string `pulumi:"serviceNowCiSysId"`
 	// Slack Aliases associated with this functionality
 	SlackAliases []FunctionalitySlackAlias `pulumi:"slackAliases"`
@@ -208,7 +208,7 @@ type FunctionalityState struct {
 	PublicName pulumi.StringPtrInput
 	// Services associated with this functionality
 	ServiceIds pulumi.StringArrayInput
-	// The Service Now CI sys id associated to this functionality
+	// The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
 	ServiceNowCiSysId pulumi.StringPtrInput
 	// Slack Aliases associated with this functionality
 	SlackAliases FunctionalitySlackAliasArrayInput
@@ -269,7 +269,7 @@ type functionalityArgs struct {
 	PublicName *string `pulumi:"publicName"`
 	// Services associated with this functionality
 	ServiceIds []string `pulumi:"serviceIds"`
-	// The Service Now CI sys id associated to this functionality
+	// The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
 	ServiceNowCiSysId *string `pulumi:"serviceNowCiSysId"`
 	// Slack Aliases associated with this functionality
 	SlackAliases []FunctionalitySlackAlias `pulumi:"slackAliases"`
@@ -321,7 +321,7 @@ type FunctionalityArgs struct {
 	PublicName pulumi.StringPtrInput
 	// Services associated with this functionality
 	ServiceIds pulumi.StringArrayInput
-	// The Service Now CI sys id associated to this functionality
+	// The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
 	ServiceNowCiSysId pulumi.StringPtrInput
 	// Slack Aliases associated with this functionality
 	SlackAliases FunctionalitySlackAliasArrayInput
@@ -520,7 +520,7 @@ func (o FunctionalityOutput) ServiceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Functionality) pulumi.StringArrayOutput { return v.ServiceIds }).(pulumi.StringArrayOutput)
 }
 
-// The Service Now CI sys id associated to this functionality
+// The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
 func (o FunctionalityOutput) ServiceNowCiSysId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Functionality) pulumi.StringOutput { return v.ServiceNowCiSysId }).(pulumi.StringOutput)
 }
