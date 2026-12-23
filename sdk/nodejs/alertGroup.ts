@@ -107,6 +107,10 @@ export class AlertGroup extends pulumi.CustomResource {
      */
     declare public readonly ownerGroupIds: pulumi.Output<string[] | undefined>;
     /**
+     * The rule's position in the evaluation order, starting at 1, or 0 when the rule has no position. Positions decide the evaluation order only while alert grouping rule ordering is enabled for the organization. Set the order with `rootly.AlertGroupOrder`.
+     */
+    declare public /*out*/ readonly position: pulumi.Output<number>;
+    /**
      * [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
      *
      * @deprecated `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
@@ -140,6 +144,7 @@ export class AlertGroup extends pulumi.CustomResource {
             resourceInputs["groupByAlertUrgency"] = state?.groupByAlertUrgency;
             resourceInputs["name"] = state?.name;
             resourceInputs["ownerGroupIds"] = state?.ownerGroupIds;
+            resourceInputs["position"] = state?.position;
             resourceInputs["slug"] = state?.slug;
             resourceInputs["targets"] = state?.targets;
             resourceInputs["timeWindow"] = state?.timeWindow;
@@ -157,6 +162,7 @@ export class AlertGroup extends pulumi.CustomResource {
             resourceInputs["slug"] = args?.slug;
             resourceInputs["targets"] = args?.targets;
             resourceInputs["timeWindow"] = args?.timeWindow;
+            resourceInputs["position"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(AlertGroup.__pulumiType, name, resourceInputs, opts);
@@ -207,6 +213,10 @@ export interface AlertGroupState {
      * Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization. Set this explicitly when the provider uses a team-scoped API key: omitting it makes the API assign that key's own teams, which the key cannot later clear.
      */
     ownerGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The rule's position in the evaluation order, starting at 1, or 0 when the rule has no position. Positions decide the evaluation order only while alert grouping rule ordering is enabled for the organization. Set the order with `rootly.AlertGroupOrder`.
+     */
+    position?: pulumi.Input<number | undefined>;
     /**
      * [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
      *

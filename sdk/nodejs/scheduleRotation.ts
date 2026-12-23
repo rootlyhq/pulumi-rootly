@@ -101,7 +101,7 @@ export class ScheduleRotation extends pulumi.CustomResource {
      */
     declare public readonly scheduleId: pulumi.Output<string>;
     /**
-     * Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.
+     * Schedule rotation members.
      */
     declare public readonly scheduleRotationMembers: pulumi.Output<outputs.ScheduleRotationScheduleRotationMember[] | undefined>;
     /**
@@ -211,7 +211,7 @@ export interface ScheduleRotationState {
      */
     scheduleId?: pulumi.Input<string | undefined>;
     /**
-     * Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.
+     * Schedule rotation members.
      */
     scheduleRotationMembers?: pulumi.Input<pulumi.Input<inputs.ScheduleRotationScheduleRotationMember>[] | undefined>;
     /**
@@ -269,7 +269,7 @@ export interface ScheduleRotationArgs {
      */
     scheduleId: pulumi.Input<string>;
     /**
-     * Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.
+     * Schedule rotation members.
      */
     scheduleRotationMembers?: pulumi.Input<pulumi.Input<inputs.ScheduleRotationScheduleRotationMember>[] | undefined>;
     /**

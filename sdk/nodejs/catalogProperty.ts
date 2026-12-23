@@ -70,11 +70,11 @@ export class CatalogProperty extends pulumi.CustomResource {
      */
     declare public readonly catalogType: pulumi.Output<string | undefined>;
     /**
-     * Helper text shown under the property when filling in a catalog entry.
+     * Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
+     * Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`, `slackChannel`, `slackAlias`.
      */
     declare public readonly kind: pulumi.Output<string | undefined>;
     /**
@@ -144,11 +144,11 @@ export interface CatalogPropertyState {
      */
     catalogType?: pulumi.Input<string | undefined>;
     /**
-     * Helper text shown under the property when filling in a catalog entry.
+     * Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
+     * Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`, `slackChannel`, `slackAlias`.
      */
     kind?: pulumi.Input<string | undefined>;
     /**
@@ -180,11 +180,11 @@ export interface CatalogPropertyArgs {
      */
     catalogType?: pulumi.Input<string | undefined>;
     /**
-     * Helper text shown under the property when filling in a catalog entry.
+     * Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
+     * Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`, `slackChannel`, `slackAlias`.
      */
     kind?: pulumi.Input<string | undefined>;
     /**

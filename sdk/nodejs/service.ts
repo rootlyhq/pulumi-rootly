@@ -187,9 +187,9 @@ export class Service extends pulumi.CustomResource {
      */
     declare public readonly serviceIds: pulumi.Output<string[]>;
     /**
-     * The Service Now CI sys id associated to this service
+     * The Service Now CI sys id associated to this service. Omit to preserve an existing value; set to an empty string to clear it.
      */
-    declare public readonly serviceNowCiSysId: pulumi.Output<string | undefined>;
+    declare public readonly serviceNowCiSysId: pulumi.Output<string>;
     /**
      * Slack Aliases associated with this service
      */
@@ -419,7 +419,7 @@ export interface ServiceState {
      */
     serviceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The Service Now CI sys id associated to this service
+     * The Service Now CI sys id associated to this service. Omit to preserve an existing value; set to an empty string to clear it.
      */
     serviceNowCiSysId?: pulumi.Input<string | undefined>;
     /**
@@ -559,7 +559,7 @@ export interface ServiceArgs {
      */
     serviceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The Service Now CI sys id associated to this service
+     * The Service Now CI sys id associated to this service. Omit to preserve an existing value; set to an empty string to clear it.
      */
     serviceNowCiSysId?: pulumi.Input<string | undefined>;
     /**

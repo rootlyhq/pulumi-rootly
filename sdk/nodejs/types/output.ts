@@ -130,7 +130,7 @@ export interface AlertRouteRule {
      */
     fallbackRule?: boolean;
     /**
-     * The name of the alert routing rule
+     * The name of the alert routing rule. Ignored on the fallback rule, which the server names itself.
      */
     name: string;
     /**
@@ -138,7 +138,7 @@ export interface AlertRouteRule {
      */
     nonPaging?: boolean;
     /**
-     * The position of the alert routing rule for ordering evaluation
+     * The position of the alert routing rule for ordering evaluation. Ignored on the fallback rule, which the server always places last.
      */
     position: number;
 }

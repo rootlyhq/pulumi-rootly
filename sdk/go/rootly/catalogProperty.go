@@ -36,9 +36,9 @@ type CatalogProperty struct {
 	CatalogId pulumi.StringOutput `pulumi:"catalogId"`
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType pulumi.StringPtrOutput `pulumi:"catalogType"`
-	// Helper text shown under the property when filling in a catalog entry.
+	// Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
+	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`, `slackChannel`, `slackAlias`.
 	Kind pulumi.StringPtrOutput `pulumi:"kind"`
 	// Restricts values to items of specified catalog.
 	KindCatalogId pulumi.StringOutput `pulumi:"kindCatalogId"`
@@ -84,9 +84,9 @@ type catalogPropertyState struct {
 	CatalogId *string `pulumi:"catalogId"`
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType *string `pulumi:"catalogType"`
-	// Helper text shown under the property when filling in a catalog entry.
+	// Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
 	Description *string `pulumi:"description"`
-	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
+	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`, `slackChannel`, `slackAlias`.
 	Kind *string `pulumi:"kind"`
 	// Restricts values to items of specified catalog.
 	KindCatalogId *string `pulumi:"kindCatalogId"`
@@ -103,9 +103,9 @@ type CatalogPropertyState struct {
 	CatalogId pulumi.StringPtrInput
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType pulumi.StringPtrInput
-	// Helper text shown under the property when filling in a catalog entry.
+	// Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
 	Description pulumi.StringPtrInput
-	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
+	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`, `slackChannel`, `slackAlias`.
 	Kind pulumi.StringPtrInput
 	// Restricts values to items of specified catalog.
 	KindCatalogId pulumi.StringPtrInput
@@ -132,9 +132,9 @@ type catalogPropertyArgs struct {
 	CatalogId *string `pulumi:"catalogId"`
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType *string `pulumi:"catalogType"`
-	// Helper text shown under the property when filling in a catalog entry.
+	// Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
 	Description *string `pulumi:"description"`
-	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
+	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`, `slackChannel`, `slackAlias`.
 	Kind *string `pulumi:"kind"`
 	// Restricts values to items of specified catalog.
 	KindCatalogId *string `pulumi:"kindCatalogId"`
@@ -152,9 +152,9 @@ type CatalogPropertyArgs struct {
 	CatalogId pulumi.StringPtrInput
 	// The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incidentType`, `service`, `team`.
 	CatalogType pulumi.StringPtrInput
-	// Helper text shown under the property when filling in a catalog entry.
+	// Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
 	Description pulumi.StringPtrInput
-	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
+	// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`, `slackChannel`, `slackAlias`.
 	Kind pulumi.StringPtrInput
 	// Restricts values to items of specified catalog.
 	KindCatalogId pulumi.StringPtrInput
@@ -263,12 +263,12 @@ func (o CatalogPropertyOutput) CatalogType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CatalogProperty) pulumi.StringPtrOutput { return v.CatalogType }).(pulumi.StringPtrOutput)
 }
 
-// Helper text shown under the property when filling in a catalog entry.
+// Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
 func (o CatalogPropertyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *CatalogProperty) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`.
+// Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incidentType`, `user`, `slackChannel`, `slackAlias`.
 func (o CatalogPropertyOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CatalogProperty) pulumi.StringPtrOutput { return v.Kind }).(pulumi.StringPtrOutput)
 }

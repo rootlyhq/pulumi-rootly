@@ -52,7 +52,7 @@ type ScheduleRotation struct {
 	Position pulumi.IntOutput `pulumi:"position"`
 	// The ID of parent schedule.
 	ScheduleId pulumi.StringOutput `pulumi:"scheduleId"`
-	// Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.
+	// Schedule rotation members.
 	ScheduleRotationMembers ScheduleRotationScheduleRotationMemberArrayOutput `pulumi:"scheduleRotationMembers"`
 	// handoff_time and/or handoffDay may be required, depending on schedule_rotationable_type. Please see API docs for options based on schedule_rotationable_type: https://docs.rootly.com/api-reference/schedulerotations/creates-a-schedule-rotation#response-data-attributes-schedule-rotationable-attributes
 	ScheduleRotationableAttributes ScheduleRotationScheduleRotationableAttributesOutput `pulumi:"scheduleRotationableAttributes"`
@@ -116,7 +116,7 @@ type scheduleRotationState struct {
 	Position *int `pulumi:"position"`
 	// The ID of parent schedule.
 	ScheduleId *string `pulumi:"scheduleId"`
-	// Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.
+	// Schedule rotation members.
 	ScheduleRotationMembers []ScheduleRotationScheduleRotationMember `pulumi:"scheduleRotationMembers"`
 	// handoff_time and/or handoffDay may be required, depending on schedule_rotationable_type. Please see API docs for options based on schedule_rotationable_type: https://docs.rootly.com/api-reference/schedulerotations/creates-a-schedule-rotation#response-data-attributes-schedule-rotationable-attributes
 	ScheduleRotationableAttributes *ScheduleRotationScheduleRotationableAttributes `pulumi:"scheduleRotationableAttributes"`
@@ -145,7 +145,7 @@ type ScheduleRotationState struct {
 	Position pulumi.IntPtrInput
 	// The ID of parent schedule.
 	ScheduleId pulumi.StringPtrInput
-	// Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.
+	// Schedule rotation members.
 	ScheduleRotationMembers ScheduleRotationScheduleRotationMemberArrayInput
 	// handoff_time and/or handoffDay may be required, depending on schedule_rotationable_type. Please see API docs for options based on schedule_rotationable_type: https://docs.rootly.com/api-reference/schedulerotations/creates-a-schedule-rotation#response-data-attributes-schedule-rotationable-attributes
 	ScheduleRotationableAttributes ScheduleRotationScheduleRotationableAttributesPtrInput
@@ -184,7 +184,7 @@ type scheduleRotationArgs struct {
 	Position *int `pulumi:"position"`
 	// The ID of parent schedule.
 	ScheduleId string `pulumi:"scheduleId"`
-	// Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.
+	// Schedule rotation members.
 	ScheduleRotationMembers []ScheduleRotationScheduleRotationMember `pulumi:"scheduleRotationMembers"`
 	// handoff_time and/or handoffDay may be required, depending on schedule_rotationable_type. Please see API docs for options based on schedule_rotationable_type: https://docs.rootly.com/api-reference/schedulerotations/creates-a-schedule-rotation#response-data-attributes-schedule-rotationable-attributes
 	ScheduleRotationableAttributes ScheduleRotationScheduleRotationableAttributes `pulumi:"scheduleRotationableAttributes"`
@@ -214,7 +214,7 @@ type ScheduleRotationArgs struct {
 	Position pulumi.IntPtrInput
 	// The ID of parent schedule.
 	ScheduleId pulumi.StringInput
-	// Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.
+	// Schedule rotation members.
 	ScheduleRotationMembers ScheduleRotationScheduleRotationMemberArrayInput
 	// handoff_time and/or handoffDay may be required, depending on schedule_rotationable_type. Please see API docs for options based on schedule_rotationable_type: https://docs.rootly.com/api-reference/schedulerotations/creates-a-schedule-rotation#response-data-attributes-schedule-rotationable-attributes
 	ScheduleRotationableAttributes ScheduleRotationScheduleRotationableAttributesInput
@@ -355,7 +355,7 @@ func (o ScheduleRotationOutput) ScheduleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScheduleRotation) pulumi.StringOutput { return v.ScheduleId }).(pulumi.StringOutput)
 }
 
-// Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.
+// Schedule rotation members.
 func (o ScheduleRotationOutput) ScheduleRotationMembers() ScheduleRotationScheduleRotationMemberArrayOutput {
 	return o.ApplyT(func(v *ScheduleRotation) ScheduleRotationScheduleRotationMemberArrayOutput {
 		return v.ScheduleRotationMembers

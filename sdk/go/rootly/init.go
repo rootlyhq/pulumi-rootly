@@ -31,6 +31,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AlertField{}
 	case "rootly:index/alertGroup:AlertGroup":
 		r = &AlertGroup{}
+	case "rootly:index/alertGroupOrder:AlertGroupOrder":
+		r = &AlertGroupOrder{}
 	case "rootly:index/alertRoute:AlertRoute":
 		r = &AlertRoute{}
 	case "rootly:index/alertRoutingRule:AlertRoutingRule":
@@ -555,6 +557,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"rootly",
 		"index/alertGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"rootly",
+		"index/alertGroupOrder",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
