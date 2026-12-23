@@ -30,6 +30,11 @@ export type AlertGroup = import("./alertGroup").AlertGroup;
 export const AlertGroup: typeof import("./alertGroup").AlertGroup = null as any;
 utilities.lazyLoad(exports, ["AlertGroup"], () => require("./alertGroup"));
 
+export { AlertGroupOrderArgs, AlertGroupOrderState } from "./alertGroupOrder";
+export type AlertGroupOrder = import("./alertGroupOrder").AlertGroupOrder;
+export const AlertGroupOrder: typeof import("./alertGroupOrder").AlertGroupOrder = null as any;
+utilities.lazyLoad(exports, ["AlertGroupOrder"], () => require("./alertGroupOrder"));
+
 export { AlertRouteArgs, AlertRouteState } from "./alertRoute";
 export type AlertRoute = import("./alertRoute").AlertRoute;
 export const AlertRoute: typeof import("./alertRoute").AlertRoute = null as any;
@@ -1577,6 +1582,8 @@ const _module = {
                 return new AlertField(name, <any>undefined, { urn })
             case "rootly:index/alertGroup:AlertGroup":
                 return new AlertGroup(name, <any>undefined, { urn })
+            case "rootly:index/alertGroupOrder:AlertGroupOrder":
+                return new AlertGroupOrder(name, <any>undefined, { urn })
             case "rootly:index/alertRoute:AlertRoute":
                 return new AlertRoute(name, <any>undefined, { urn })
             case "rootly:index/alertRoutingRule:AlertRoutingRule":
@@ -2057,6 +2064,7 @@ pulumi.runtime.registerResourceModule("rootly", "index/aiInvestigationRule", _mo
 pulumi.runtime.registerResourceModule("rootly", "index/alertConfiguration", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/alertField", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/alertGroup", _module)
+pulumi.runtime.registerResourceModule("rootly", "index/alertGroupOrder", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/alertRoute", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/alertRoutingRule", _module)
 pulumi.runtime.registerResourceModule("rootly", "index/alertUrgency", _module)

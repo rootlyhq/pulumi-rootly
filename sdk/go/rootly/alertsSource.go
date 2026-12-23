@@ -46,7 +46,7 @@ type AlertsSource struct {
 
 	// List of alert fields to be added to the alert source. Note: This attribute requires the alert field feature to be enabled on your account. Contact Rootly customer support if you need assistance with this feature.
 	AlertSourceFieldsAttributes AlertsSourceAlertSourceFieldsAttributeArrayOutput `pulumi:"alertSourceFieldsAttributes"`
-	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source
+	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` and `crowdstrike` sources, leaving this unset keeps the urgency rules Rootly creates with the source. Removing every block from such a source also leaves its existing urgency rules unchanged, so delete them in Rootly instead
 	AlertSourceUrgencyRulesAttributes AlertsSourceAlertSourceUrgencyRulesAttributeArrayOutput `pulumi:"alertSourceUrgencyRulesAttributes"`
 	// Note that when alert fields are enabled at the team level, alert template attributes cannot be provided. Use `alertSourceFieldsAttributes` instead.
 	AlertTemplateAttributes AlertsSourceAlertTemplateAttributesOutput `pulumi:"alertTemplateAttributes"`
@@ -74,7 +74,7 @@ type AlertsSource struct {
 	ResolutionRuleAttributes AlertsSourceResolutionRuleAttributesOutput `pulumi:"resolutionRuleAttributes"`
 	// The secret used to authenticate non-email alert sources
 	Secret pulumi.StringOutput `pulumi:"secret"`
-	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
+	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
 	SourceType pulumi.StringPtrOutput `pulumi:"sourceType"`
 	// Provide additional attributes for generic*webhook alerts source
 	SourceableAttributes AlertsSourceSourceableAttributesOutput `pulumi:"sourceableAttributes"`
@@ -120,7 +120,7 @@ func GetAlertsSource(ctx *pulumi.Context,
 type alertsSourceState struct {
 	// List of alert fields to be added to the alert source. Note: This attribute requires the alert field feature to be enabled on your account. Contact Rootly customer support if you need assistance with this feature.
 	AlertSourceFieldsAttributes []AlertsSourceAlertSourceFieldsAttribute `pulumi:"alertSourceFieldsAttributes"`
-	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source
+	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` and `crowdstrike` sources, leaving this unset keeps the urgency rules Rootly creates with the source. Removing every block from such a source also leaves its existing urgency rules unchanged, so delete them in Rootly instead
 	AlertSourceUrgencyRulesAttributes []AlertsSourceAlertSourceUrgencyRulesAttribute `pulumi:"alertSourceUrgencyRulesAttributes"`
 	// Note that when alert fields are enabled at the team level, alert template attributes cannot be provided. Use `alertSourceFieldsAttributes` instead.
 	AlertTemplateAttributes *AlertsSourceAlertTemplateAttributes `pulumi:"alertTemplateAttributes"`
@@ -148,7 +148,7 @@ type alertsSourceState struct {
 	ResolutionRuleAttributes *AlertsSourceResolutionRuleAttributes `pulumi:"resolutionRuleAttributes"`
 	// The secret used to authenticate non-email alert sources
 	Secret *string `pulumi:"secret"`
-	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
+	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
 	SourceType *string `pulumi:"sourceType"`
 	// Provide additional attributes for generic*webhook alerts source
 	SourceableAttributes *AlertsSourceSourceableAttributes `pulumi:"sourceableAttributes"`
@@ -161,7 +161,7 @@ type alertsSourceState struct {
 type AlertsSourceState struct {
 	// List of alert fields to be added to the alert source. Note: This attribute requires the alert field feature to be enabled on your account. Contact Rootly customer support if you need assistance with this feature.
 	AlertSourceFieldsAttributes AlertsSourceAlertSourceFieldsAttributeArrayInput
-	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source
+	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` and `crowdstrike` sources, leaving this unset keeps the urgency rules Rootly creates with the source. Removing every block from such a source also leaves its existing urgency rules unchanged, so delete them in Rootly instead
 	AlertSourceUrgencyRulesAttributes AlertsSourceAlertSourceUrgencyRulesAttributeArrayInput
 	// Note that when alert fields are enabled at the team level, alert template attributes cannot be provided. Use `alertSourceFieldsAttributes` instead.
 	AlertTemplateAttributes AlertsSourceAlertTemplateAttributesPtrInput
@@ -189,7 +189,7 @@ type AlertsSourceState struct {
 	ResolutionRuleAttributes AlertsSourceResolutionRuleAttributesPtrInput
 	// The secret used to authenticate non-email alert sources
 	Secret pulumi.StringPtrInput
-	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
+	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
 	SourceType pulumi.StringPtrInput
 	// Provide additional attributes for generic*webhook alerts source
 	SourceableAttributes AlertsSourceSourceableAttributesPtrInput
@@ -212,7 +212,7 @@ func AlertsSourceExists(ctx *pulumi.Context,
 type alertsSourceArgs struct {
 	// List of alert fields to be added to the alert source. Note: This attribute requires the alert field feature to be enabled on your account. Contact Rootly customer support if you need assistance with this feature.
 	AlertSourceFieldsAttributes []AlertsSourceAlertSourceFieldsAttribute `pulumi:"alertSourceFieldsAttributes"`
-	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source
+	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` and `crowdstrike` sources, leaving this unset keeps the urgency rules Rootly creates with the source. Removing every block from such a source also leaves its existing urgency rules unchanged, so delete them in Rootly instead
 	AlertSourceUrgencyRulesAttributes []AlertsSourceAlertSourceUrgencyRulesAttribute `pulumi:"alertSourceUrgencyRulesAttributes"`
 	// Note that when alert fields are enabled at the team level, alert template attributes cannot be provided. Use `alertSourceFieldsAttributes` instead.
 	AlertTemplateAttributes *AlertsSourceAlertTemplateAttributes `pulumi:"alertTemplateAttributes"`
@@ -238,7 +238,7 @@ type alertsSourceArgs struct {
 	OwnerGroupIds []string `pulumi:"ownerGroupIds"`
 	// Provide additional attributes for email alerts source
 	ResolutionRuleAttributes *AlertsSourceResolutionRuleAttributes `pulumi:"resolutionRuleAttributes"`
-	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
+	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
 	SourceType *string `pulumi:"sourceType"`
 	// Provide additional attributes for generic*webhook alerts source
 	SourceableAttributes *AlertsSourceSourceableAttributes `pulumi:"sourceableAttributes"`
@@ -252,7 +252,7 @@ type alertsSourceArgs struct {
 type AlertsSourceArgs struct {
 	// List of alert fields to be added to the alert source. Note: This attribute requires the alert field feature to be enabled on your account. Contact Rootly customer support if you need assistance with this feature.
 	AlertSourceFieldsAttributes AlertsSourceAlertSourceFieldsAttributeArrayInput
-	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source
+	// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` and `crowdstrike` sources, leaving this unset keeps the urgency rules Rootly creates with the source. Removing every block from such a source also leaves its existing urgency rules unchanged, so delete them in Rootly instead
 	AlertSourceUrgencyRulesAttributes AlertsSourceAlertSourceUrgencyRulesAttributeArrayInput
 	// Note that when alert fields are enabled at the team level, alert template attributes cannot be provided. Use `alertSourceFieldsAttributes` instead.
 	AlertTemplateAttributes AlertsSourceAlertTemplateAttributesPtrInput
@@ -278,7 +278,7 @@ type AlertsSourceArgs struct {
 	OwnerGroupIds pulumi.StringArrayInput
 	// Provide additional attributes for email alerts source
 	ResolutionRuleAttributes AlertsSourceResolutionRuleAttributesPtrInput
-	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
+	// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
 	SourceType pulumi.StringPtrInput
 	// Provide additional attributes for generic*webhook alerts source
 	SourceableAttributes AlertsSourceSourceableAttributesPtrInput
@@ -382,7 +382,7 @@ func (o AlertsSourceOutput) AlertSourceFieldsAttributes() AlertsSourceAlertSourc
 	}).(AlertsSourceAlertSourceFieldsAttributeArrayOutput)
 }
 
-// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source
+// List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` and `crowdstrike` sources, leaving this unset keeps the urgency rules Rootly creates with the source. Removing every block from such a source also leaves its existing urgency rules unchanged, so delete them in Rootly instead
 func (o AlertsSourceOutput) AlertSourceUrgencyRulesAttributes() AlertsSourceAlertSourceUrgencyRulesAttributeArrayOutput {
 	return o.ApplyT(func(v *AlertsSource) AlertsSourceAlertSourceUrgencyRulesAttributeArrayOutput {
 		return v.AlertSourceUrgencyRulesAttributes
@@ -454,7 +454,7 @@ func (o AlertsSourceOutput) Secret() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertsSource) pulumi.StringOutput { return v.Secret }).(pulumi.StringOutput)
 }
 
-// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
+// The alert source type. Value must be one of `email`, `appDynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `googleCloud`, `grafana`, `sentry`, `genericWebhook`, `cloudWatch`, `awsSns`, `checkly`, `azure`, `newRelic`, `splunk`, `chronosphere`, `appOptics`, `bugSnag`, `honeycomb`, `monteCarlo`, `nagios`, `prtg`.
 func (o AlertsSourceOutput) SourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertsSource) pulumi.StringPtrOutput { return v.SourceType }).(pulumi.StringPtrOutput)
 }

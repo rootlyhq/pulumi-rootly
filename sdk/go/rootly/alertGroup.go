@@ -55,6 +55,8 @@ type AlertGroup struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization. Set this explicitly when the provider uses a team-scoped API key: omitting it makes the API assign that key's own teams, which the key cannot later clear.
 	OwnerGroupIds pulumi.StringArrayOutput `pulumi:"ownerGroupIds"`
+	// The rule's position in the evaluation order, starting at 1, or 0 when the rule has no position. Positions decide the evaluation order only while alert grouping rule ordering is enabled for the organization. Set the order with `AlertGroupOrder`.
+	Position pulumi.IntOutput `pulumi:"position"`
 	// [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
@@ -116,6 +118,8 @@ type alertGroupState struct {
 	Name *string `pulumi:"name"`
 	// Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization. Set this explicitly when the provider uses a team-scoped API key: omitting it makes the API assign that key's own teams, which the key cannot later clear.
 	OwnerGroupIds []string `pulumi:"ownerGroupIds"`
+	// The rule's position in the evaluation order, starting at 1, or 0 when the rule has no position. Positions decide the evaluation order only while alert grouping rule ordering is enabled for the organization. Set the order with `AlertGroupOrder`.
+	Position *int `pulumi:"position"`
 	// [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
@@ -148,6 +152,8 @@ type AlertGroupState struct {
 	Name pulumi.StringPtrInput
 	// Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization. Set this explicitly when the provider uses a team-scoped API key: omitting it makes the API assign that key's own teams, which the key cannot later clear.
 	OwnerGroupIds pulumi.StringArrayInput
+	// The rule's position in the evaluation order, starting at 1, or 0 when the rule has no position. Positions decide the evaluation order only while alert grouping rule ordering is enabled for the organization. Set the order with `AlertGroupOrder`.
+	Position pulumi.IntPtrInput
 	// [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
@@ -366,6 +372,11 @@ func (o AlertGroupOutput) Name() pulumi.StringOutput {
 // Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization. Set this explicitly when the provider uses a team-scoped API key: omitting it makes the API assign that key's own teams, which the key cannot later clear.
 func (o AlertGroupOutput) OwnerGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AlertGroup) pulumi.StringArrayOutput { return v.OwnerGroupIds }).(pulumi.StringArrayOutput)
+}
+
+// The rule's position in the evaluation order, starting at 1, or 0 when the rule has no position. Positions decide the evaluation order only while alert grouping rule ordering is enabled for the organization. Set the order with `AlertGroupOrder`.
+func (o AlertGroupOutput) Position() pulumi.IntOutput {
+	return o.ApplyT(func(v *AlertGroup) pulumi.IntOutput { return v.Position }).(pulumi.IntOutput)
 }
 
 // [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.

@@ -951,11 +951,11 @@ type AlertRouteRule struct {
 	Destinations    []AlertRouteRuleDestination    `pulumi:"destinations"`
 	// Whether this is a fallback rule. Must be `true` if `conditionGroups` is not specified.
 	FallbackRule *bool `pulumi:"fallbackRule"`
-	// The name of the alert routing rule
+	// The name of the alert routing rule. Ignored on the fallback rule, which the server names itself.
 	Name *string `pulumi:"name"`
 	// Whether alerts matching this rule are left unpaged. A non-paging rule takes no destinations. Only available when dynamic alert routing is enabled for the organization.
 	NonPaging *bool `pulumi:"nonPaging"`
-	// The position of the alert routing rule for ordering evaluation
+	// The position of the alert routing rule for ordering evaluation. Ignored on the fallback rule, which the server always places last.
 	Position *int `pulumi:"position"`
 }
 
@@ -978,11 +978,11 @@ type AlertRouteRuleArgs struct {
 	Destinations    AlertRouteRuleDestinationArrayInput    `pulumi:"destinations"`
 	// Whether this is a fallback rule. Must be `true` if `conditionGroups` is not specified.
 	FallbackRule pulumi.BoolPtrInput `pulumi:"fallbackRule"`
-	// The name of the alert routing rule
+	// The name of the alert routing rule. Ignored on the fallback rule, which the server names itself.
 	Name pulumi.StringPtrInput `pulumi:"name"`
 	// Whether alerts matching this rule are left unpaged. A non-paging rule takes no destinations. Only available when dynamic alert routing is enabled for the organization.
 	NonPaging pulumi.BoolPtrInput `pulumi:"nonPaging"`
-	// The position of the alert routing rule for ordering evaluation
+	// The position of the alert routing rule for ordering evaluation. Ignored on the fallback rule, which the server always places last.
 	Position pulumi.IntPtrInput `pulumi:"position"`
 }
 
@@ -1056,7 +1056,7 @@ func (o AlertRouteRuleOutput) FallbackRule() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v AlertRouteRule) *bool { return v.FallbackRule }).(pulumi.BoolPtrOutput)
 }
 
-// The name of the alert routing rule
+// The name of the alert routing rule. Ignored on the fallback rule, which the server names itself.
 func (o AlertRouteRuleOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertRouteRule) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
@@ -1066,7 +1066,7 @@ func (o AlertRouteRuleOutput) NonPaging() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v AlertRouteRule) *bool { return v.NonPaging }).(pulumi.BoolPtrOutput)
 }
 
-// The position of the alert routing rule for ordering evaluation
+// The position of the alert routing rule for ordering evaluation. Ignored on the fallback rule, which the server always places last.
 func (o AlertRouteRuleOutput) Position() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertRouteRule) *int { return v.Position }).(pulumi.IntPtrOutput)
 }
