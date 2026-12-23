@@ -147,7 +147,7 @@ export class Functionality extends pulumi.CustomResource {
      */
     declare public readonly serviceIds: pulumi.Output<string[]>;
     /**
-     * The Service Now CI sys id associated to this functionality
+     * The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
      */
     declare public readonly serviceNowCiSysId: pulumi.Output<string>;
     /**
@@ -319,7 +319,7 @@ export interface FunctionalityState {
      */
     serviceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The Service Now CI sys id associated to this functionality
+     * The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
      */
     serviceNowCiSysId?: pulumi.Input<string | undefined>;
     /**
@@ -419,7 +419,7 @@ export interface FunctionalityArgs {
      */
     serviceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The Service Now CI sys id associated to this functionality
+     * The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
      */
     serviceNowCiSysId?: pulumi.Input<string | undefined>;
     /**

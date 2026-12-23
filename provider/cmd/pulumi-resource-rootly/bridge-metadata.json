@@ -83,6 +83,15 @@
                     }
                 }
             },
+            "rootly_alert_group_order": {
+                "current": "rootly:index/alertGroupOrder:AlertGroupOrder",
+                "majorVersion": 4,
+                "fields": {
+                    "alert_group_ids": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "rootly_alert_route": {
                 "current": "rootly:index/alertRoute:AlertRoute",
                 "majorVersion": 4,
@@ -4145,6 +4154,7 @@
             "rootly:index/alertConfiguration:AlertConfiguration": 1,
             "rootly:index/alertField:AlertField": 0,
             "rootly:index/alertGroup:AlertGroup": 0,
+            "rootly:index/alertGroupOrder:AlertGroupOrder": 0,
             "rootly:index/alertRoute:AlertRoute": 0,
             "rootly:index/alertRoutingRule:AlertRoutingRule": 0,
             "rootly:index/alertUrgency:AlertUrgency": 0,
