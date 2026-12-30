@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "./types/input";
+import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -69,6 +71,14 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly allowEmailSubscribers: pulumi.Output<boolean>;
     /**
+     * Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+     */
+    declare public readonly allowIncidentSubscriptions: pulumi.Output<boolean>;
+    /**
+     * Allow visitors to subscribe to all status page updates. Value must be one of true or false
+     */
+    declare public readonly allowPageSubscriptions: pulumi.Output<boolean>;
+    /**
      * Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
      */
     declare public readonly allowRssAtomFeeds: pulumi.Output<boolean>;
@@ -126,6 +136,10 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly headerColor: pulumi.Output<string>;
     /**
+     * How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last90Days`, `last30Days`, `last7Days`, `none`.
+     */
+    declare public readonly incidentHistoryWindow: pulumi.Output<string>;
+    /**
      * Make the status page accessible to the public. Value must be one of true or false
      */
     declare public readonly public: pulumi.Output<boolean>;
@@ -138,6 +152,26 @@ export class StatusPage extends pulumi.CustomResource {
      */
     declare public readonly publicTitle: pulumi.Output<string>;
     /**
+     * Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+     */
+    declare public readonly publicationStatus: pulumi.Output<string>;
+    /**
+     * Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+     */
+    declare public readonly resolvedIncidentBannerHours: pulumi.Output<number>;
+    /**
+     * Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
+     */
+    declare public readonly samlAccessRules: pulumi.Output<outputs.StatusPageSamlAccessRule[]>;
+    /**
+     * Whether all rules or any rule must match. Value must be one of `all`, `any`.
+     */
+    declare public readonly samlAccessRulesMatch: pulumi.Output<string>;
+    /**
+     * ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
+     */
+    declare public readonly samlConfigurationId: pulumi.Output<string>;
+    /**
      * SAML IdP certificate
      */
     declare public readonly samlIdpCert: pulumi.Output<string>;
@@ -145,6 +179,10 @@ export class StatusPage extends pulumi.CustomResource {
      * SAML IdP certificate fingerprint
      */
     declare public readonly samlIdpCertFingerprint: pulumi.Output<string>;
+    /**
+     * SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+     */
+    declare public readonly samlIdpEntityId: pulumi.Output<string>;
     /**
      * SAML IdP SLO service URL
      */
@@ -218,6 +256,8 @@ export class StatusPage extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as StatusPageState | undefined;
             resourceInputs["allowEmailSubscribers"] = state?.allowEmailSubscribers;
+            resourceInputs["allowIncidentSubscriptions"] = state?.allowIncidentSubscriptions;
+            resourceInputs["allowPageSubscriptions"] = state?.allowPageSubscriptions;
             resourceInputs["allowRssAtomFeeds"] = state?.allowRssAtomFeeds;
             resourceInputs["allowSearchEngineIndex"] = state?.allowSearchEngineIndex;
             resourceInputs["allowSmsSubscribers"] = state?.allowSmsSubscribers;
@@ -233,11 +273,18 @@ export class StatusPage extends pulumi.CustomResource {
             resourceInputs["functionalityIds"] = state?.functionalityIds;
             resourceInputs["gaTrackingId"] = state?.gaTrackingId;
             resourceInputs["headerColor"] = state?.headerColor;
+            resourceInputs["incidentHistoryWindow"] = state?.incidentHistoryWindow;
             resourceInputs["public"] = state?.public;
             resourceInputs["publicDescription"] = state?.publicDescription;
             resourceInputs["publicTitle"] = state?.publicTitle;
+            resourceInputs["publicationStatus"] = state?.publicationStatus;
+            resourceInputs["resolvedIncidentBannerHours"] = state?.resolvedIncidentBannerHours;
+            resourceInputs["samlAccessRules"] = state?.samlAccessRules;
+            resourceInputs["samlAccessRulesMatch"] = state?.samlAccessRulesMatch;
+            resourceInputs["samlConfigurationId"] = state?.samlConfigurationId;
             resourceInputs["samlIdpCert"] = state?.samlIdpCert;
             resourceInputs["samlIdpCertFingerprint"] = state?.samlIdpCertFingerprint;
+            resourceInputs["samlIdpEntityId"] = state?.samlIdpEntityId;
             resourceInputs["samlIdpSloServiceUrl"] = state?.samlIdpSloServiceUrl;
             resourceInputs["samlIdpSsoServiceUrl"] = state?.samlIdpSsoServiceUrl;
             resourceInputs["samlNameIdentifierFormat"] = state?.samlNameIdentifierFormat;
@@ -258,6 +305,8 @@ export class StatusPage extends pulumi.CustomResource {
                 throw new Error("Missing required property 'title'");
             }
             resourceInputs["allowEmailSubscribers"] = args?.allowEmailSubscribers;
+            resourceInputs["allowIncidentSubscriptions"] = args?.allowIncidentSubscriptions;
+            resourceInputs["allowPageSubscriptions"] = args?.allowPageSubscriptions;
             resourceInputs["allowRssAtomFeeds"] = args?.allowRssAtomFeeds;
             resourceInputs["allowSearchEngineIndex"] = args?.allowSearchEngineIndex;
             resourceInputs["allowSmsSubscribers"] = args?.allowSmsSubscribers;
@@ -272,11 +321,18 @@ export class StatusPage extends pulumi.CustomResource {
             resourceInputs["functionalityIds"] = args?.functionalityIds;
             resourceInputs["gaTrackingId"] = args?.gaTrackingId;
             resourceInputs["headerColor"] = args?.headerColor;
+            resourceInputs["incidentHistoryWindow"] = args?.incidentHistoryWindow;
             resourceInputs["public"] = args?.public;
             resourceInputs["publicDescription"] = args?.publicDescription;
             resourceInputs["publicTitle"] = args?.publicTitle;
+            resourceInputs["publicationStatus"] = args?.publicationStatus;
+            resourceInputs["resolvedIncidentBannerHours"] = args?.resolvedIncidentBannerHours;
+            resourceInputs["samlAccessRules"] = args?.samlAccessRules;
+            resourceInputs["samlAccessRulesMatch"] = args?.samlAccessRulesMatch;
+            resourceInputs["samlConfigurationId"] = args?.samlConfigurationId;
             resourceInputs["samlIdpCert"] = args?.samlIdpCert;
             resourceInputs["samlIdpCertFingerprint"] = args?.samlIdpCertFingerprint;
+            resourceInputs["samlIdpEntityId"] = args?.samlIdpEntityId;
             resourceInputs["samlIdpSloServiceUrl"] = args?.samlIdpSloServiceUrl;
             resourceInputs["samlIdpSsoServiceUrl"] = args?.samlIdpSsoServiceUrl;
             resourceInputs["samlNameIdentifierFormat"] = args?.samlNameIdentifierFormat;
@@ -308,6 +364,14 @@ export interface StatusPageState {
      * Allow users to receive notifications via email. Value must be one of true or false
      */
     allowEmailSubscribers?: pulumi.Input<boolean | undefined>;
+    /**
+     * Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+     */
+    allowIncidentSubscriptions?: pulumi.Input<boolean | undefined>;
+    /**
+     * Allow visitors to subscribe to all status page updates. Value must be one of true or false
+     */
+    allowPageSubscriptions?: pulumi.Input<boolean | undefined>;
     /**
      * Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
      */
@@ -366,6 +430,10 @@ export interface StatusPageState {
      */
     headerColor?: pulumi.Input<string | undefined>;
     /**
+     * How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last90Days`, `last30Days`, `last7Days`, `none`.
+     */
+    incidentHistoryWindow?: pulumi.Input<string | undefined>;
+    /**
      * Make the status page accessible to the public. Value must be one of true or false
      */
     public?: pulumi.Input<boolean | undefined>;
@@ -378,6 +446,26 @@ export interface StatusPageState {
      */
     publicTitle?: pulumi.Input<string | undefined>;
     /**
+     * Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+     */
+    publicationStatus?: pulumi.Input<string | undefined>;
+    /**
+     * Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+     */
+    resolvedIncidentBannerHours?: pulumi.Input<number | undefined>;
+    /**
+     * Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
+     */
+    samlAccessRules?: pulumi.Input<pulumi.Input<inputs.StatusPageSamlAccessRule>[] | undefined>;
+    /**
+     * Whether all rules or any rule must match. Value must be one of `all`, `any`.
+     */
+    samlAccessRulesMatch?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
+     */
+    samlConfigurationId?: pulumi.Input<string | undefined>;
+    /**
      * SAML IdP certificate
      */
     samlIdpCert?: pulumi.Input<string | undefined>;
@@ -385,6 +473,10 @@ export interface StatusPageState {
      * SAML IdP certificate fingerprint
      */
     samlIdpCertFingerprint?: pulumi.Input<string | undefined>;
+    /**
+     * SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+     */
+    samlIdpEntityId?: pulumi.Input<string | undefined>;
     /**
      * SAML IdP SLO service URL
      */
@@ -454,6 +546,14 @@ export interface StatusPageArgs {
      */
     allowEmailSubscribers?: pulumi.Input<boolean | undefined>;
     /**
+     * Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+     */
+    allowIncidentSubscriptions?: pulumi.Input<boolean | undefined>;
+    /**
+     * Allow visitors to subscribe to all status page updates. Value must be one of true or false
+     */
+    allowPageSubscriptions?: pulumi.Input<boolean | undefined>;
+    /**
      * Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
      */
     allowRssAtomFeeds?: pulumi.Input<boolean | undefined>;
@@ -507,6 +607,10 @@ export interface StatusPageArgs {
      */
     headerColor?: pulumi.Input<string | undefined>;
     /**
+     * How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last90Days`, `last30Days`, `last7Days`, `none`.
+     */
+    incidentHistoryWindow?: pulumi.Input<string | undefined>;
+    /**
      * Make the status page accessible to the public. Value must be one of true or false
      */
     public?: pulumi.Input<boolean | undefined>;
@@ -519,6 +623,26 @@ export interface StatusPageArgs {
      */
     publicTitle?: pulumi.Input<string | undefined>;
     /**
+     * Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+     */
+    publicationStatus?: pulumi.Input<string | undefined>;
+    /**
+     * Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+     */
+    resolvedIncidentBannerHours?: pulumi.Input<number | undefined>;
+    /**
+     * Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
+     */
+    samlAccessRules?: pulumi.Input<pulumi.Input<inputs.StatusPageSamlAccessRule>[] | undefined>;
+    /**
+     * Whether all rules or any rule must match. Value must be one of `all`, `any`.
+     */
+    samlAccessRulesMatch?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
+     */
+    samlConfigurationId?: pulumi.Input<string | undefined>;
+    /**
      * SAML IdP certificate
      */
     samlIdpCert?: pulumi.Input<string | undefined>;
@@ -526,6 +650,10 @@ export interface StatusPageArgs {
      * SAML IdP certificate fingerprint
      */
     samlIdpCertFingerprint?: pulumi.Input<string | undefined>;
+    /**
+     * SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+     */
+    samlIdpEntityId?: pulumi.Input<string | undefined>;
     /**
      * SAML IdP SLO service URL
      */
