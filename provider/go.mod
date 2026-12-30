@@ -8,9 +8,9 @@ replace github.com/hashicorp/terraform-plugin-sdk/v2 => github.com/pulumi/terraf
 require (
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
 	github.com/hashicorp/terraform-plugin-go v0.31.0
-	github.com/pulumi/pulumi-terraform-bridge/v3 v3.145.0
-	github.com/pulumi/pulumi/pkg/v3 v3.282.0
-	github.com/pulumi/pulumi/sdk/v3 v3.282.0
+	github.com/pulumi/pulumi-terraform-bridge/v3 v3.146.0
+	github.com/pulumi/pulumi/pkg/v3 v3.283.0
+	github.com/pulumi/pulumi/sdk/v3 v3.283.0
 	github.com/rootlyhq/terraform-provider-rootly/v5 v5.33.0
 	github.com/rootlyhq/terraform-provider-rootly/v5/pulumi-shim v0.0.0
 	github.com/stretchr/testify v1.12.1
@@ -236,6 +236,8 @@ require (
 	go.opentelemetry.io/otel v1.48.0 // indirect
 	go.opentelemetry.io/otel/bridge/opentracing v1.47.0 // indirect
 	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.24.0 // indirect
+	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.47.0 // indirect
+	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.47.0 // indirect
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.47.0 // indirect
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0 // indirect
 	go.opentelemetry.io/otel/log v1.48.0 // indirect
