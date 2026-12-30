@@ -1715,6 +1715,21 @@ export interface SlaNotificationConfiguration {
     updatedAt: string;
 }
 
+export interface StatusPageSamlAccessRule {
+    /**
+     * SAML attribute name. Required for is*any*of.
+     */
+    claim?: string;
+    /**
+     * is*any*of matches attribute values; email*domain*is*any*of matches the domain of the email NameID, not email attributes. Value must be one of `isAnyOf`, `emailDomainIsAnyOf`.
+     */
+    operator: string;
+    /**
+     * Accepted values
+     */
+    values: string[];
+}
+
 export interface TeamAlertBroadcastChannel {
     /**
      * Slack channel ID
@@ -1953,6 +1968,14 @@ export interface WorkflowAlertTriggerParams {
      */
     alertCondition?: string;
     /**
+     * Requires alert grouping on alert creation and on-call seats. Ignored otherwise. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     */
+    alertConditionGroupStatus?: string;
+    /**
+     * Value must be one of true or false
+     */
+    alertConditionGroupStatusUseRegexp: boolean;
+    /**
      * Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
      */
     alertConditionLabel?: string;
@@ -1993,6 +2016,10 @@ export interface WorkflowAlertTriggerParams {
      */
     alertConditionUrgency?: string;
     alertFieldConditions: outputs.WorkflowAlertTriggerParamsAlertFieldCondition[];
+    /**
+     * Grouping states the alert must match. `ungrouped` is shown as standalone in the workflow editor. Value must be one of `leader`, `member`, `ungrouped`.
+     */
+    alertGroupStatuses: string[];
     alertLabels: string[];
     alertPayloadConditions: outputs.WorkflowAlertTriggerParamsAlertPayloadConditions;
     alertPayloads: string[];

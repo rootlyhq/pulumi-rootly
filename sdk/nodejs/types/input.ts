@@ -1372,6 +1372,21 @@ export interface SlaNotificationConfiguration {
     updatedAt?: pulumi.Input<string | undefined>;
 }
 
+export interface StatusPageSamlAccessRule {
+    /**
+     * SAML attribute name. Required for is*any*of.
+     */
+    claim?: pulumi.Input<string | undefined>;
+    /**
+     * is*any*of matches attribute values; email*domain*is*any*of matches the domain of the email NameID, not email attributes. Value must be one of `isAnyOf`, `emailDomainIsAnyOf`.
+     */
+    operator: pulumi.Input<string>;
+    /**
+     * Accepted values
+     */
+    values: pulumi.Input<pulumi.Input<string>[]>;
+}
+
 export interface TeamAlertBroadcastChannel {
     /**
      * Slack channel ID
@@ -1610,6 +1625,14 @@ export interface WorkflowAlertTriggerParams {
      */
     alertCondition?: pulumi.Input<string | undefined>;
     /**
+     * Requires alert grouping on alert creation and on-call seats. Ignored otherwise. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+     */
+    alertConditionGroupStatus?: pulumi.Input<string | undefined>;
+    /**
+     * Value must be one of true or false
+     */
+    alertConditionGroupStatusUseRegexp?: pulumi.Input<boolean | undefined>;
+    /**
      * Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
      */
     alertConditionLabel?: pulumi.Input<string | undefined>;
@@ -1650,6 +1673,10 @@ export interface WorkflowAlertTriggerParams {
      */
     alertConditionUrgency?: pulumi.Input<string | undefined>;
     alertFieldConditions?: pulumi.Input<pulumi.Input<inputs.WorkflowAlertTriggerParamsAlertFieldCondition>[] | undefined>;
+    /**
+     * Grouping states the alert must match. `ungrouped` is shown as standalone in the workflow editor. Value must be one of `leader`, `member`, `ungrouped`.
+     */
+    alertGroupStatuses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     alertLabels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     alertPayloadConditions?: pulumi.Input<inputs.WorkflowAlertTriggerParamsAlertPayloadConditions | undefined>;
     alertPayloads?: pulumi.Input<pulumi.Input<string>[] | undefined>;

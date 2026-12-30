@@ -60,7 +60,8 @@ type AlertGroup struct {
 	// [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
-	Slug    pulumi.StringOutput         `pulumi:"slug"`
+	Slug pulumi.StringOutput `pulumi:"slug"`
+	// When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.
 	Targets AlertGroupTargetArrayOutput `pulumi:"targets"`
 	// Time window for the alert grouping
 	TimeWindow pulumi.IntOutput `pulumi:"timeWindow"`
@@ -123,7 +124,8 @@ type alertGroupState struct {
 	// [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
-	Slug    *string            `pulumi:"slug"`
+	Slug *string `pulumi:"slug"`
+	// When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.
 	Targets []AlertGroupTarget `pulumi:"targets"`
 	// Time window for the alert grouping
 	TimeWindow *int `pulumi:"timeWindow"`
@@ -157,7 +159,8 @@ type AlertGroupState struct {
 	// [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
-	Slug    pulumi.StringPtrInput
+	Slug pulumi.StringPtrInput
+	// When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.
 	Targets AlertGroupTargetArrayInput
 	// Time window for the alert grouping
 	TimeWindow pulumi.IntPtrInput
@@ -199,7 +202,8 @@ type alertGroupArgs struct {
 	// [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
-	Slug    *string            `pulumi:"slug"`
+	Slug *string `pulumi:"slug"`
+	// When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.
 	Targets []AlertGroupTarget `pulumi:"targets"`
 	// Time window for the alert grouping
 	TimeWindow *int `pulumi:"timeWindow"`
@@ -232,7 +236,8 @@ type AlertGroupArgs struct {
 	// [DEPRECATED] The slug of the alert group. Derived from `name`; any configured value is ignored.
 	//
 	// Deprecated: `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
-	Slug    pulumi.StringPtrInput
+	Slug pulumi.StringPtrInput
+	// When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.
 	Targets AlertGroupTargetArrayInput
 	// Time window for the alert grouping
 	TimeWindow pulumi.IntPtrInput
@@ -386,6 +391,7 @@ func (o AlertGroupOutput) Slug() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlertGroup) pulumi.StringOutput { return v.Slug }).(pulumi.StringOutput)
 }
 
+// When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.
 func (o AlertGroupOutput) Targets() AlertGroupTargetArrayOutput {
 	return o.ApplyT(func(v *AlertGroup) AlertGroupTargetArrayOutput { return v.Targets }).(AlertGroupTargetArrayOutput)
 }
