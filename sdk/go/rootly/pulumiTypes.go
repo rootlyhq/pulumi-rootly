@@ -11068,6 +11068,121 @@ func (o SlaNotificationConfigurationArrayOutput) Index(i pulumi.IntInput) SlaNot
 	}).(SlaNotificationConfigurationOutput)
 }
 
+type StatusPageSamlAccessRule struct {
+	// SAML attribute name. Required for is*any*of.
+	Claim *string `pulumi:"claim"`
+	// is*any*of matches attribute values; email*domain*is*any*of matches the domain of the email NameID, not email attributes. Value must be one of `isAnyOf`, `emailDomainIsAnyOf`.
+	Operator string `pulumi:"operator"`
+	// Accepted values
+	Values []string `pulumi:"values"`
+}
+
+// StatusPageSamlAccessRuleInput is an input type that accepts StatusPageSamlAccessRuleArgs and StatusPageSamlAccessRuleOutput values.
+// You can construct a concrete instance of `StatusPageSamlAccessRuleInput` via:
+//
+//	StatusPageSamlAccessRuleArgs{...}
+type StatusPageSamlAccessRuleInput interface {
+	pulumi.Input
+
+	ToStatusPageSamlAccessRuleOutput() StatusPageSamlAccessRuleOutput
+	ToStatusPageSamlAccessRuleOutputWithContext(context.Context) StatusPageSamlAccessRuleOutput
+}
+
+type StatusPageSamlAccessRuleArgs struct {
+	// SAML attribute name. Required for is*any*of.
+	Claim pulumi.StringPtrInput `pulumi:"claim"`
+	// is*any*of matches attribute values; email*domain*is*any*of matches the domain of the email NameID, not email attributes. Value must be one of `isAnyOf`, `emailDomainIsAnyOf`.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// Accepted values
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (StatusPageSamlAccessRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StatusPageSamlAccessRule)(nil)).Elem()
+}
+
+func (i StatusPageSamlAccessRuleArgs) ToStatusPageSamlAccessRuleOutput() StatusPageSamlAccessRuleOutput {
+	return i.ToStatusPageSamlAccessRuleOutputWithContext(context.Background())
+}
+
+func (i StatusPageSamlAccessRuleArgs) ToStatusPageSamlAccessRuleOutputWithContext(ctx context.Context) StatusPageSamlAccessRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StatusPageSamlAccessRuleOutput)
+}
+
+// StatusPageSamlAccessRuleArrayInput is an input type that accepts StatusPageSamlAccessRuleArray and StatusPageSamlAccessRuleArrayOutput values.
+// You can construct a concrete instance of `StatusPageSamlAccessRuleArrayInput` via:
+//
+//	StatusPageSamlAccessRuleArray{ StatusPageSamlAccessRuleArgs{...} }
+type StatusPageSamlAccessRuleArrayInput interface {
+	pulumi.Input
+
+	ToStatusPageSamlAccessRuleArrayOutput() StatusPageSamlAccessRuleArrayOutput
+	ToStatusPageSamlAccessRuleArrayOutputWithContext(context.Context) StatusPageSamlAccessRuleArrayOutput
+}
+
+type StatusPageSamlAccessRuleArray []StatusPageSamlAccessRuleInput
+
+func (StatusPageSamlAccessRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]StatusPageSamlAccessRule)(nil)).Elem()
+}
+
+func (i StatusPageSamlAccessRuleArray) ToStatusPageSamlAccessRuleArrayOutput() StatusPageSamlAccessRuleArrayOutput {
+	return i.ToStatusPageSamlAccessRuleArrayOutputWithContext(context.Background())
+}
+
+func (i StatusPageSamlAccessRuleArray) ToStatusPageSamlAccessRuleArrayOutputWithContext(ctx context.Context) StatusPageSamlAccessRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StatusPageSamlAccessRuleArrayOutput)
+}
+
+type StatusPageSamlAccessRuleOutput struct{ *pulumi.OutputState }
+
+func (StatusPageSamlAccessRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StatusPageSamlAccessRule)(nil)).Elem()
+}
+
+func (o StatusPageSamlAccessRuleOutput) ToStatusPageSamlAccessRuleOutput() StatusPageSamlAccessRuleOutput {
+	return o
+}
+
+func (o StatusPageSamlAccessRuleOutput) ToStatusPageSamlAccessRuleOutputWithContext(ctx context.Context) StatusPageSamlAccessRuleOutput {
+	return o
+}
+
+// SAML attribute name. Required for is*any*of.
+func (o StatusPageSamlAccessRuleOutput) Claim() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StatusPageSamlAccessRule) *string { return v.Claim }).(pulumi.StringPtrOutput)
+}
+
+// is*any*of matches attribute values; email*domain*is*any*of matches the domain of the email NameID, not email attributes. Value must be one of `isAnyOf`, `emailDomainIsAnyOf`.
+func (o StatusPageSamlAccessRuleOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v StatusPageSamlAccessRule) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// Accepted values
+func (o StatusPageSamlAccessRuleOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v StatusPageSamlAccessRule) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type StatusPageSamlAccessRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (StatusPageSamlAccessRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]StatusPageSamlAccessRule)(nil)).Elem()
+}
+
+func (o StatusPageSamlAccessRuleArrayOutput) ToStatusPageSamlAccessRuleArrayOutput() StatusPageSamlAccessRuleArrayOutput {
+	return o
+}
+
+func (o StatusPageSamlAccessRuleArrayOutput) ToStatusPageSamlAccessRuleArrayOutputWithContext(ctx context.Context) StatusPageSamlAccessRuleArrayOutput {
+	return o
+}
+
+func (o StatusPageSamlAccessRuleArrayOutput) Index(i pulumi.IntInput) StatusPageSamlAccessRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) StatusPageSamlAccessRule {
+		return vs[0].([]StatusPageSamlAccessRule)[vs[1].(int)]
+	}).(StatusPageSamlAccessRuleOutput)
+}
+
 type TeamAlertBroadcastChannel struct {
 	// Slack channel ID
 	Id *string `pulumi:"id"`
@@ -12860,6 +12975,10 @@ func (o WorkflowAlertFailureNotificationChannelArrayOutput) Index(i pulumi.IntIn
 type WorkflowAlertTriggerParams struct {
 	// Value must be one of `ALL`, `ANY`, `NONE`.
 	AlertCondition *string `pulumi:"alertCondition"`
+	// Requires alert grouping on alert creation and on-call seats. Ignored otherwise. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	AlertConditionGroupStatus *string `pulumi:"alertConditionGroupStatus"`
+	// Value must be one of true or false
+	AlertConditionGroupStatusUseRegexp *bool `pulumi:"alertConditionGroupStatusUseRegexp"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
 	AlertConditionLabel *string `pulumi:"alertConditionLabel"`
 	// Value must be one of true or false
@@ -12879,8 +12998,10 @@ type WorkflowAlertTriggerParams struct {
 	// Value must be one of true or false
 	AlertConditionStatusUseRegexp *bool `pulumi:"alertConditionStatusUseRegexp"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
-	AlertConditionUrgency  *string                                           `pulumi:"alertConditionUrgency"`
-	AlertFieldConditions   []WorkflowAlertTriggerParamsAlertFieldCondition   `pulumi:"alertFieldConditions"`
+	AlertConditionUrgency *string                                         `pulumi:"alertConditionUrgency"`
+	AlertFieldConditions  []WorkflowAlertTriggerParamsAlertFieldCondition `pulumi:"alertFieldConditions"`
+	// Grouping states the alert must match. `ungrouped` is shown as standalone in the workflow editor. Value must be one of `leader`, `member`, `ungrouped`.
+	AlertGroupStatuses     []string                                          `pulumi:"alertGroupStatuses"`
 	AlertLabels            []string                                          `pulumi:"alertLabels"`
 	AlertPayloadConditions *WorkflowAlertTriggerParamsAlertPayloadConditions `pulumi:"alertPayloadConditions"`
 	AlertPayloads          []string                                          `pulumi:"alertPayloads"`
@@ -12911,6 +13032,10 @@ type WorkflowAlertTriggerParamsInput interface {
 type WorkflowAlertTriggerParamsArgs struct {
 	// Value must be one of `ALL`, `ANY`, `NONE`.
 	AlertCondition pulumi.StringPtrInput `pulumi:"alertCondition"`
+	// Requires alert grouping on alert creation and on-call seats. Ignored otherwise. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+	AlertConditionGroupStatus pulumi.StringPtrInput `pulumi:"alertConditionGroupStatus"`
+	// Value must be one of true or false
+	AlertConditionGroupStatusUseRegexp pulumi.BoolPtrInput `pulumi:"alertConditionGroupStatusUseRegexp"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
 	AlertConditionLabel pulumi.StringPtrInput `pulumi:"alertConditionLabel"`
 	// Value must be one of true or false
@@ -12930,8 +13055,10 @@ type WorkflowAlertTriggerParamsArgs struct {
 	// Value must be one of true or false
 	AlertConditionStatusUseRegexp pulumi.BoolPtrInput `pulumi:"alertConditionStatusUseRegexp"`
 	// Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
-	AlertConditionUrgency  pulumi.StringPtrInput                                    `pulumi:"alertConditionUrgency"`
-	AlertFieldConditions   WorkflowAlertTriggerParamsAlertFieldConditionArrayInput  `pulumi:"alertFieldConditions"`
+	AlertConditionUrgency pulumi.StringPtrInput                                   `pulumi:"alertConditionUrgency"`
+	AlertFieldConditions  WorkflowAlertTriggerParamsAlertFieldConditionArrayInput `pulumi:"alertFieldConditions"`
+	// Grouping states the alert must match. `ungrouped` is shown as standalone in the workflow editor. Value must be one of `leader`, `member`, `ungrouped`.
+	AlertGroupStatuses     pulumi.StringArrayInput                                  `pulumi:"alertGroupStatuses"`
 	AlertLabels            pulumi.StringArrayInput                                  `pulumi:"alertLabels"`
 	AlertPayloadConditions WorkflowAlertTriggerParamsAlertPayloadConditionsPtrInput `pulumi:"alertPayloadConditions"`
 	AlertPayloads          pulumi.StringArrayInput                                  `pulumi:"alertPayloads"`
@@ -13030,6 +13157,16 @@ func (o WorkflowAlertTriggerParamsOutput) AlertCondition() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v WorkflowAlertTriggerParams) *string { return v.AlertCondition }).(pulumi.StringPtrOutput)
 }
 
+// Requires alert grouping on alert creation and on-call seats. Ignored otherwise. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+func (o WorkflowAlertTriggerParamsOutput) AlertConditionGroupStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkflowAlertTriggerParams) *string { return v.AlertConditionGroupStatus }).(pulumi.StringPtrOutput)
+}
+
+// Value must be one of true or false
+func (o WorkflowAlertTriggerParamsOutput) AlertConditionGroupStatusUseRegexp() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WorkflowAlertTriggerParams) *bool { return v.AlertConditionGroupStatusUseRegexp }).(pulumi.BoolPtrOutput)
+}
+
 // Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
 func (o WorkflowAlertTriggerParamsOutput) AlertConditionLabel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v WorkflowAlertTriggerParams) *string { return v.AlertConditionLabel }).(pulumi.StringPtrOutput)
@@ -13084,6 +13221,11 @@ func (o WorkflowAlertTriggerParamsOutput) AlertFieldConditions() WorkflowAlertTr
 	return o.ApplyT(func(v WorkflowAlertTriggerParams) []WorkflowAlertTriggerParamsAlertFieldCondition {
 		return v.AlertFieldConditions
 	}).(WorkflowAlertTriggerParamsAlertFieldConditionArrayOutput)
+}
+
+// Grouping states the alert must match. `ungrouped` is shown as standalone in the workflow editor. Value must be one of `leader`, `member`, `ungrouped`.
+func (o WorkflowAlertTriggerParamsOutput) AlertGroupStatuses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v WorkflowAlertTriggerParams) []string { return v.AlertGroupStatuses }).(pulumi.StringArrayOutput)
 }
 
 func (o WorkflowAlertTriggerParamsOutput) AlertLabels() pulumi.StringArrayOutput {
@@ -13164,6 +13306,26 @@ func (o WorkflowAlertTriggerParamsPtrOutput) AlertCondition() pulumi.StringPtrOu
 		}
 		return v.AlertCondition
 	}).(pulumi.StringPtrOutput)
+}
+
+// Requires alert grouping on alert creation and on-call seats. Ignored otherwise. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+func (o WorkflowAlertTriggerParamsPtrOutput) AlertConditionGroupStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkflowAlertTriggerParams) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AlertConditionGroupStatus
+	}).(pulumi.StringPtrOutput)
+}
+
+// Value must be one of true or false
+func (o WorkflowAlertTriggerParamsPtrOutput) AlertConditionGroupStatusUseRegexp() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkflowAlertTriggerParams) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AlertConditionGroupStatusUseRegexp
+	}).(pulumi.BoolPtrOutput)
 }
 
 // Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
@@ -13273,6 +13435,16 @@ func (o WorkflowAlertTriggerParamsPtrOutput) AlertFieldConditions() WorkflowAler
 		}
 		return v.AlertFieldConditions
 	}).(WorkflowAlertTriggerParamsAlertFieldConditionArrayOutput)
+}
+
+// Grouping states the alert must match. `ungrouped` is shown as standalone in the workflow editor. Value must be one of `leader`, `member`, `ungrouped`.
+func (o WorkflowAlertTriggerParamsPtrOutput) AlertGroupStatuses() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *WorkflowAlertTriggerParams) []string {
+		if v == nil {
+			return nil
+		}
+		return v.AlertGroupStatuses
+	}).(pulumi.StringArrayOutput)
 }
 
 func (o WorkflowAlertTriggerParamsPtrOutput) AlertLabels() pulumi.StringArrayOutput {
@@ -64038,6 +64210,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SlaConditionArrayInput)(nil)).Elem(), SlaConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SlaNotificationConfigurationInput)(nil)).Elem(), SlaNotificationConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SlaNotificationConfigurationArrayInput)(nil)).Elem(), SlaNotificationConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StatusPageSamlAccessRuleInput)(nil)).Elem(), StatusPageSamlAccessRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StatusPageSamlAccessRuleArrayInput)(nil)).Elem(), StatusPageSamlAccessRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamAlertBroadcastChannelInput)(nil)).Elem(), TeamAlertBroadcastChannelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamAlertBroadcastChannelPtrInput)(nil)).Elem(), TeamAlertBroadcastChannelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TeamIncidentBroadcastChannelInput)(nil)).Elem(), TeamIncidentBroadcastChannelArgs{})
@@ -64734,6 +64908,8 @@ func init() {
 	pulumi.RegisterOutputType(SlaConditionArrayOutput{})
 	pulumi.RegisterOutputType(SlaNotificationConfigurationOutput{})
 	pulumi.RegisterOutputType(SlaNotificationConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(StatusPageSamlAccessRuleOutput{})
+	pulumi.RegisterOutputType(StatusPageSamlAccessRuleArrayOutput{})
 	pulumi.RegisterOutputType(TeamAlertBroadcastChannelOutput{})
 	pulumi.RegisterOutputType(TeamAlertBroadcastChannelPtrOutput{})
 	pulumi.RegisterOutputType(TeamIncidentBroadcastChannelOutput{})

@@ -54,6 +54,8 @@ type AlertsSource struct {
 	AlertUrgencyId pulumi.StringOutput `pulumi:"alertUrgencyId"`
 	// Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
 	AttachOwnerGroupsToAlerts pulumi.BoolOutput `pulumi:"attachOwnerGroupsToAlerts"`
+	// CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.
+	AutoResolve pulumi.BoolOutput `pulumi:"autoResolve"`
 	// Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false
 	DeduplicateAlertsByKey pulumi.BoolOutput `pulumi:"deduplicateAlertsByKey"`
 	// Kind of deduplication key.. Value must be one of `payload`.
@@ -128,6 +130,8 @@ type alertsSourceState struct {
 	AlertUrgencyId *string `pulumi:"alertUrgencyId"`
 	// Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
 	AttachOwnerGroupsToAlerts *bool `pulumi:"attachOwnerGroupsToAlerts"`
+	// CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.
+	AutoResolve *bool `pulumi:"autoResolve"`
 	// Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false
 	DeduplicateAlertsByKey *bool `pulumi:"deduplicateAlertsByKey"`
 	// Kind of deduplication key.. Value must be one of `payload`.
@@ -169,6 +173,8 @@ type AlertsSourceState struct {
 	AlertUrgencyId pulumi.StringPtrInput
 	// Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
 	AttachOwnerGroupsToAlerts pulumi.BoolPtrInput
+	// CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.
+	AutoResolve pulumi.BoolPtrInput
 	// Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false
 	DeduplicateAlertsByKey pulumi.BoolPtrInput
 	// Kind of deduplication key.. Value must be one of `payload`.
@@ -220,6 +226,8 @@ type alertsSourceArgs struct {
 	AlertUrgencyId *string `pulumi:"alertUrgencyId"`
 	// Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
 	AttachOwnerGroupsToAlerts *bool `pulumi:"attachOwnerGroupsToAlerts"`
+	// CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.
+	AutoResolve *bool `pulumi:"autoResolve"`
 	// Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false
 	DeduplicateAlertsByKey *bool `pulumi:"deduplicateAlertsByKey"`
 	// Kind of deduplication key.. Value must be one of `payload`.
@@ -260,6 +268,8 @@ type AlertsSourceArgs struct {
 	AlertUrgencyId pulumi.StringPtrInput
 	// Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
 	AttachOwnerGroupsToAlerts pulumi.BoolPtrInput
+	// CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.
+	AutoResolve pulumi.BoolPtrInput
 	// Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false
 	DeduplicateAlertsByKey pulumi.BoolPtrInput
 	// Kind of deduplication key.. Value must be one of `payload`.
@@ -402,6 +412,11 @@ func (o AlertsSourceOutput) AlertUrgencyId() pulumi.StringOutput {
 // Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
 func (o AlertsSourceOutput) AttachOwnerGroupsToAlerts() pulumi.BoolOutput {
 	return o.ApplyT(func(v *AlertsSource) pulumi.BoolOutput { return v.AttachOwnerGroupsToAlerts }).(pulumi.BoolOutput)
+}
+
+// CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.
+func (o AlertsSourceOutput) AutoResolve() pulumi.BoolOutput {
+	return o.ApplyT(func(v *AlertsSource) pulumi.BoolOutput { return v.AutoResolve }).(pulumi.BoolOutput)
 }
 
 // Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false
