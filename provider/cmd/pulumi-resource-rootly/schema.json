@@ -2321,6 +2321,30 @@
                 }
             }
         },
+        "rootly:index/StatusPageSamlAccessRule:StatusPageSamlAccessRule": {
+            "properties": {
+                "claim": {
+                    "type": "string",
+                    "description": "SAML attribute name. Required for is*any*of.\n"
+                },
+                "operator": {
+                    "type": "string",
+                    "description": "is*any*of matches attribute values; email*domain*is*any*of matches the domain of the email NameID, not email attributes. Value must be one of \u003cspan pulumi-lang-nodejs=\"`isAnyOf`\" pulumi-lang-dotnet=\"`IsAnyOf`\" pulumi-lang-go=\"`isAnyOf`\" pulumi-lang-python=\"`is_any_of`\" pulumi-lang-yaml=\"`isAnyOf`\" pulumi-lang-java=\"`isAnyOf`\" pulumi-lang-hcl=\"`is_any_of`\"\u003e`isAnyOf`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`emailDomainIsAnyOf`\" pulumi-lang-dotnet=\"`EmailDomainIsAnyOf`\" pulumi-lang-go=\"`emailDomainIsAnyOf`\" pulumi-lang-python=\"`email_domain_is_any_of`\" pulumi-lang-yaml=\"`emailDomainIsAnyOf`\" pulumi-lang-java=\"`emailDomainIsAnyOf`\" pulumi-lang-hcl=\"`email_domain_is_any_of`\"\u003e`emailDomainIsAnyOf`\u003c/span\u003e.\n"
+                },
+                "values": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Accepted values\n"
+                }
+            },
+            "type": "object",
+            "required": [
+                "operator",
+                "values"
+            ]
+        },
         "rootly:index/TeamAlertBroadcastChannel:TeamAlertBroadcastChannel": {
             "properties": {
                 "id": {
@@ -2689,6 +2713,14 @@
                     "type": "string",
                     "description": "Value must be one of `ALL`, `ANY`, `NONE`.\n"
                 },
+                "alertConditionGroupStatus": {
+                    "type": "string",
+                    "description": "Requires alert grouping on alert creation and on-call seats. Ignored otherwise. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.\n"
+                },
+                "alertConditionGroupStatusUseRegexp": {
+                    "type": "boolean",
+                    "description": "Value must be one of true or false\n"
+                },
                 "alertConditionLabel": {
                     "type": "string",
                     "description": "Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.\n"
@@ -2734,6 +2766,13 @@
                     "items": {
                         "$ref": "#/types/rootly:index/WorkflowAlertTriggerParamsAlertFieldCondition:WorkflowAlertTriggerParamsAlertFieldCondition"
                     }
+                },
+                "alertGroupStatuses": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Grouping states the alert must match. \u003cspan pulumi-lang-nodejs=\"`ungrouped`\" pulumi-lang-dotnet=\"`Ungrouped`\" pulumi-lang-go=\"`ungrouped`\" pulumi-lang-python=\"`ungrouped`\" pulumi-lang-yaml=\"`ungrouped`\" pulumi-lang-java=\"`ungrouped`\" pulumi-lang-hcl=\"`ungrouped`\"\u003e`ungrouped`\u003c/span\u003e is shown as standalone in the workflow editor. Value must be one of \u003cspan pulumi-lang-nodejs=\"`leader`\" pulumi-lang-dotnet=\"`Leader`\" pulumi-lang-go=\"`leader`\" pulumi-lang-python=\"`leader`\" pulumi-lang-yaml=\"`leader`\" pulumi-lang-java=\"`leader`\" pulumi-lang-hcl=\"`leader`\"\u003e`leader`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`member`\" pulumi-lang-dotnet=\"`Member`\" pulumi-lang-go=\"`member`\" pulumi-lang-python=\"`member`\" pulumi-lang-yaml=\"`member`\" pulumi-lang-java=\"`member`\" pulumi-lang-hcl=\"`member`\"\u003e`member`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`ungrouped`\" pulumi-lang-dotnet=\"`Ungrouped`\" pulumi-lang-go=\"`ungrouped`\" pulumi-lang-python=\"`ungrouped`\" pulumi-lang-yaml=\"`ungrouped`\" pulumi-lang-java=\"`ungrouped`\" pulumi-lang-hcl=\"`ungrouped`\"\u003e`ungrouped`\u003c/span\u003e.\n"
                 },
                 "alertLabels": {
                     "type": "array",
@@ -2795,11 +2834,13 @@
             "language": {
                 "nodejs": {
                     "requiredOutputs": [
+                        "alertConditionGroupStatusUseRegexp",
                         "alertConditionLabelUseRegexp",
                         "alertConditionPayloadUseRegexp",
                         "alertConditionSourceUseRegexp",
                         "alertConditionStatusUseRegexp",
                         "alertFieldConditions",
+                        "alertGroupStatuses",
                         "alertLabels",
                         "alertPayloadConditions",
                         "alertPayloads",
@@ -11971,7 +12012,8 @@
                     "type": "array",
                     "items": {
                         "$ref": "#/types/rootly:index/AlertGroupTarget:AlertGroupTarget"
-                    }
+                    },
+                    "description": "When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.\n"
                 },
                 "timeWindow": {
                     "type": "integer",
@@ -11987,6 +12029,7 @@
                 "name",
                 "position",
                 "slug",
+                "targets",
                 "timeWindow"
             ],
             "inputProperties": {
@@ -12046,7 +12089,8 @@
                     "type": "array",
                     "items": {
                         "$ref": "#/types/rootly:index/AlertGroupTarget:AlertGroupTarget"
-                    }
+                    },
+                    "description": "When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.\n"
                 },
                 "timeWindow": {
                     "type": "integer",
@@ -12116,7 +12160,8 @@
                         "type": "array",
                         "items": {
                             "$ref": "#/types/rootly:index/AlertGroupTarget:AlertGroupTarget"
-                        }
+                        },
+                        "description": "When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.\n"
                     },
                     "timeWindow": {
                         "type": "integer",
@@ -12127,7 +12172,7 @@
             }
         },
         "rootly:index/alertGroupOrder:AlertGroupOrder": {
-            "description": "Sets the order in which alert groups are evaluated. Rootly puts the listed alert groups in the given order while moving as few alert groups as possible: listed ones already in that order stay where they are, and each other one moves to just after the alert group before it in the list. Alert groups that are not listed, such as ones made in the UI, keep their place relative to the ones that stay. Alert grouping rule ordering must be enabled for the organization. Removing this resource leaves the current order unchanged. A reorder of the listed alert groups made in the Rootly UI shows as a change on the next plan and is undone by the next apply. List each alert group in only one \u003cspan pulumi-lang-nodejs=\"`rootly.AlertGroupOrder`\" pulumi-lang-dotnet=\"`rootly.AlertGroupOrder`\" pulumi-lang-go=\"`AlertGroupOrder`\" pulumi-lang-python=\"`AlertGroupOrder`\" pulumi-lang-yaml=\"`rootly.AlertGroupOrder`\" pulumi-lang-java=\"`rootly.AlertGroupOrder`\" pulumi-lang-hcl=\"`rootly_alert_group_order`\"\u003e`rootly.AlertGroupOrder`\u003c/span\u003e; two resources that list the same alert group undo each other's order on every apply.\n\n## Example Usage\n\n```shell\nresource \"rootly_alert_group_order\" \"example\" {\n  alert_group_ids = [\n    rootly_alert_group.database.id,\n    rootly_alert_group.api.id,\n    rootly_alert_group.catch_all.id,\n  ]\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.AlertGroupOrder \" pulumi-lang-dotnet=\"\nrootly.AlertGroupOrder \" pulumi-lang-go=\"\nAlertGroupOrder \" pulumi-lang-python=\"\nAlertGroupOrder \" pulumi-lang-yaml=\"\nrootly.AlertGroupOrder \" pulumi-lang-java=\"\nrootly.AlertGroupOrder \" pulumi-lang-hcl=\"\nrootly_alert_group_order \"\u003e\nrootly.AlertGroupOrder \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command, with the alert group IDs as a comma-separated list.\n\n```sh\n$ pulumi import rootly:index/alertGroupOrder:AlertGroupOrder main a816421c-6ceb-481a-87c4-585e47451f24,0d3c9e2a-4f6b-4c1e-9b7a-2f5e8c1d3a64\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nThe order in state is read from the alert groups' current positions, so the order of the IDs in the import ID does not matter.\n\n",
+            "description": "Sets the order in which alert groups are evaluated. Rootly puts the listed alert groups in the given order while moving as few alert groups as possible: the largest set of listed alert groups already in that order stays where it is, and each other one moves to just after the alert group before it in the list. If several sets are equally large, the one nearest the top stays. If the first listed alert group moves, it goes just before the earliest listed alert group that stays where it is. Alert groups that are not listed, such as ones made in the UI, keep their place relative to the ones that stay. Alert grouping rule ordering must be enabled for the organization. Removing this resource leaves the current order unchanged. A reorder of the listed alert groups made in the Rootly UI shows as a change on the next plan, and the next apply puts them back in the configured order by the same rule, so alert groups that are not listed may end up somewhere else. Moving a listed alert group without changing the order of the listed ones shows no change. List each alert group in only one \u003cspan pulumi-lang-nodejs=\"`rootly.AlertGroupOrder`\" pulumi-lang-dotnet=\"`rootly.AlertGroupOrder`\" pulumi-lang-go=\"`AlertGroupOrder`\" pulumi-lang-python=\"`AlertGroupOrder`\" pulumi-lang-yaml=\"`rootly.AlertGroupOrder`\" pulumi-lang-java=\"`rootly.AlertGroupOrder`\" pulumi-lang-hcl=\"`rootly_alert_group_order`\"\u003e`rootly.AlertGroupOrder`\u003c/span\u003e; two resources that list the same alert group undo each other's order on every apply.\n\n## Example Usage\n\n```shell\nresource \"rootly_alert_group_order\" \"example\" {\n  alert_group_ids = [\n    rootly_alert_group.database.id,\n    rootly_alert_group.api.id,\n    rootly_alert_group.catch_all.id,\n  ]\n}\n```\n\n## Import\n\u003cspan pulumi-lang-nodejs=\"\nrootly.AlertGroupOrder \" pulumi-lang-dotnet=\"\nrootly.AlertGroupOrder \" pulumi-lang-go=\"\nAlertGroupOrder \" pulumi-lang-python=\"\nAlertGroupOrder \" pulumi-lang-yaml=\"\nrootly.AlertGroupOrder \" pulumi-lang-java=\"\nrootly.AlertGroupOrder \" pulumi-lang-hcl=\"\nrootly_alert_group_order \"\u003e\nrootly.AlertGroupOrder \u003c/span\u003ecan be imported using the \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e command, with the alert group IDs as a comma-separated list.\n\n```sh\n$ pulumi import rootly:index/alertGroupOrder:AlertGroupOrder main a816421c-6ceb-481a-87c4-585e47451f24,0d3c9e2a-4f6b-4c1e-9b7a-2f5e8c1d3a64\n```\n\nOr using an \u003cspan pulumi-lang-nodejs=\"`import`\" pulumi-lang-dotnet=\"`Import`\" pulumi-lang-go=\"`import`\" pulumi-lang-python=\"`import`\" pulumi-lang-yaml=\"`import`\" pulumi-lang-java=\"`import`\" pulumi-lang-hcl=\"`import`\"\u003e`import`\u003c/span\u003e block.\n\n\nThe order in state is read from the alert groups' current positions, so the order of the IDs in the import ID does not matter.\n\n",
             "properties": {
                 "alertGroupIds": {
                     "type": "array",
@@ -12571,6 +12616,10 @@
                     "type": "boolean",
                     "description": "Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.\n"
                 },
+                "autoResolve": {
+                    "type": "boolean",
+                    "description": "CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.\n"
+                },
                 "deduplicateAlertsByKey": {
                     "type": "boolean",
                     "description": "Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false\n"
@@ -12637,6 +12686,7 @@
                 "alertTemplateAttributes",
                 "alertUrgencyId",
                 "attachOwnerGroupsToAlerts",
+                "autoResolve",
                 "deduplicateAlertsByKey",
                 "deduplicationKeyPath",
                 "deduplicationKeyRegexp",
@@ -12675,6 +12725,10 @@
                 "attachOwnerGroupsToAlerts": {
                     "type": "boolean",
                     "description": "Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.\n"
+                },
+                "autoResolve": {
+                    "type": "boolean",
+                    "description": "CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.\n"
                 },
                 "deduplicateAlertsByKey": {
                     "type": "boolean",
@@ -12761,6 +12815,10 @@
                     "attachOwnerGroupsToAlerts": {
                         "type": "boolean",
                         "description": "Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.\n"
+                    },
+                    "autoResolve": {
+                        "type": "boolean",
+                        "description": "CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.\n"
                     },
                     "deduplicateAlertsByKey": {
                         "type": "boolean",
@@ -22382,6 +22440,14 @@
                     "type": "boolean",
                     "description": "Allow users to receive notifications via email. Value must be one of true or false\n"
                 },
+                "allowIncidentSubscriptions": {
+                    "type": "boolean",
+                    "description": "Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false\n"
+                },
+                "allowPageSubscriptions": {
+                    "type": "boolean",
+                    "description": "Allow visitors to subscribe to all status page updates. Value must be one of true or false\n"
+                },
                 "allowRssAtomFeeds": {
                     "type": "boolean",
                     "description": "Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false\n"
@@ -22451,6 +22517,10 @@
                     "type": "string",
                     "description": "The color of the header. Eg. \"#0061F2\"\n"
                 },
+                "incidentHistoryWindow": {
+                    "type": "string",
+                    "description": "How far back resolved incidents and completed maintenances are shown. Value must be one of \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`last90Days`\" pulumi-lang-dotnet=\"`Last90Days`\" pulumi-lang-go=\"`last90Days`\" pulumi-lang-python=\"`last_90_days`\" pulumi-lang-yaml=\"`last90Days`\" pulumi-lang-java=\"`last90Days`\" pulumi-lang-hcl=\"`last_90_days`\"\u003e`last90Days`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`last30Days`\" pulumi-lang-dotnet=\"`Last30Days`\" pulumi-lang-go=\"`last30Days`\" pulumi-lang-python=\"`last_30_days`\" pulumi-lang-yaml=\"`last30Days`\" pulumi-lang-java=\"`last30Days`\" pulumi-lang-hcl=\"`last_30_days`\"\u003e`last30Days`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`last7Days`\" pulumi-lang-dotnet=\"`Last7Days`\" pulumi-lang-go=\"`last7Days`\" pulumi-lang-python=\"`last_7_days`\" pulumi-lang-yaml=\"`last7Days`\" pulumi-lang-java=\"`last7Days`\" pulumi-lang-hcl=\"`last_7_days`\"\u003e`last7Days`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e.\n"
+                },
                 "public": {
                     "type": "boolean",
                     "description": "Make the status page accessible to the public. Value must be one of true or false\n"
@@ -22463,6 +22533,29 @@
                     "type": "string",
                     "description": "The public title of the status page\n"
                 },
+                "publicationStatus": {
+                    "type": "string",
+                    "description": "Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of \u003cspan pulumi-lang-nodejs=\"`draft`\" pulumi-lang-dotnet=\"`Draft`\" pulumi-lang-go=\"`draft`\" pulumi-lang-python=\"`draft`\" pulumi-lang-yaml=\"`draft`\" pulumi-lang-java=\"`draft`\" pulumi-lang-hcl=\"`draft`\"\u003e`draft`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`unpublished`\" pulumi-lang-dotnet=\"`Unpublished`\" pulumi-lang-go=\"`unpublished`\" pulumi-lang-python=\"`unpublished`\" pulumi-lang-yaml=\"`unpublished`\" pulumi-lang-java=\"`unpublished`\" pulumi-lang-hcl=\"`unpublished`\"\u003e`unpublished`\u003c/span\u003e.\n"
+                },
+                "resolvedIncidentBannerHours": {
+                    "type": "integer",
+                    "description": "Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.\n"
+                },
+                "samlAccessRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rootly:index/StatusPageSamlAccessRule:StatusPageSamlAccessRule"
+                    },
+                    "description": "Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.\n"
+                },
+                "samlAccessRulesMatch": {
+                    "type": "string",
+                    "description": "Whether all rules or any rule must match. Value must be one of \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\" pulumi-lang-hcl=\"`any`\"\u003e`any`\u003c/span\u003e.\n"
+                },
+                "samlConfigurationId": {
+                    "type": "string",
+                    "description": "ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.\n"
+                },
                 "samlIdpCert": {
                     "type": "string",
                     "description": "SAML IdP certificate\n"
@@ -22470,6 +22563,10 @@
                 "samlIdpCertFingerprint": {
                     "type": "string",
                     "description": "SAML IdP certificate fingerprint\n"
+                },
+                "samlIdpEntityId": {
+                    "type": "string",
+                    "description": "SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.\n"
                 },
                 "samlIdpSloServiceUrl": {
                     "type": "string",
@@ -22537,6 +22634,8 @@
             },
             "required": [
                 "allowEmailSubscribers",
+                "allowIncidentSubscriptions",
+                "allowPageSubscriptions",
                 "allowRssAtomFeeds",
                 "allowSearchEngineIndex",
                 "allowSmsSubscribers",
@@ -22549,11 +22648,18 @@
                 "functionalityIds",
                 "gaTrackingId",
                 "headerColor",
+                "incidentHistoryWindow",
                 "public",
                 "publicDescription",
                 "publicTitle",
+                "publicationStatus",
+                "resolvedIncidentBannerHours",
+                "samlAccessRules",
+                "samlAccessRulesMatch",
+                "samlConfigurationId",
                 "samlIdpCert",
                 "samlIdpCertFingerprint",
+                "samlIdpEntityId",
                 "samlIdpSloServiceUrl",
                 "samlIdpSsoServiceUrl",
                 "samlNameIdentifierFormat",
@@ -22572,6 +22678,14 @@
                 "allowEmailSubscribers": {
                     "type": "boolean",
                     "description": "Allow users to receive notifications via email. Value must be one of true or false\n"
+                },
+                "allowIncidentSubscriptions": {
+                    "type": "boolean",
+                    "description": "Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false\n"
+                },
+                "allowPageSubscriptions": {
+                    "type": "boolean",
+                    "description": "Allow visitors to subscribe to all status page updates. Value must be one of true or false\n"
                 },
                 "allowRssAtomFeeds": {
                     "type": "boolean",
@@ -22635,6 +22749,10 @@
                     "type": "string",
                     "description": "The color of the header. Eg. \"#0061F2\"\n"
                 },
+                "incidentHistoryWindow": {
+                    "type": "string",
+                    "description": "How far back resolved incidents and completed maintenances are shown. Value must be one of \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`last90Days`\" pulumi-lang-dotnet=\"`Last90Days`\" pulumi-lang-go=\"`last90Days`\" pulumi-lang-python=\"`last_90_days`\" pulumi-lang-yaml=\"`last90Days`\" pulumi-lang-java=\"`last90Days`\" pulumi-lang-hcl=\"`last_90_days`\"\u003e`last90Days`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`last30Days`\" pulumi-lang-dotnet=\"`Last30Days`\" pulumi-lang-go=\"`last30Days`\" pulumi-lang-python=\"`last_30_days`\" pulumi-lang-yaml=\"`last30Days`\" pulumi-lang-java=\"`last30Days`\" pulumi-lang-hcl=\"`last_30_days`\"\u003e`last30Days`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`last7Days`\" pulumi-lang-dotnet=\"`Last7Days`\" pulumi-lang-go=\"`last7Days`\" pulumi-lang-python=\"`last_7_days`\" pulumi-lang-yaml=\"`last7Days`\" pulumi-lang-java=\"`last7Days`\" pulumi-lang-hcl=\"`last_7_days`\"\u003e`last7Days`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e.\n"
+                },
                 "public": {
                     "type": "boolean",
                     "description": "Make the status page accessible to the public. Value must be one of true or false\n"
@@ -22647,6 +22765,29 @@
                     "type": "string",
                     "description": "The public title of the status page\n"
                 },
+                "publicationStatus": {
+                    "type": "string",
+                    "description": "Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of \u003cspan pulumi-lang-nodejs=\"`draft`\" pulumi-lang-dotnet=\"`Draft`\" pulumi-lang-go=\"`draft`\" pulumi-lang-python=\"`draft`\" pulumi-lang-yaml=\"`draft`\" pulumi-lang-java=\"`draft`\" pulumi-lang-hcl=\"`draft`\"\u003e`draft`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`unpublished`\" pulumi-lang-dotnet=\"`Unpublished`\" pulumi-lang-go=\"`unpublished`\" pulumi-lang-python=\"`unpublished`\" pulumi-lang-yaml=\"`unpublished`\" pulumi-lang-java=\"`unpublished`\" pulumi-lang-hcl=\"`unpublished`\"\u003e`unpublished`\u003c/span\u003e.\n"
+                },
+                "resolvedIncidentBannerHours": {
+                    "type": "integer",
+                    "description": "Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.\n"
+                },
+                "samlAccessRules": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/rootly:index/StatusPageSamlAccessRule:StatusPageSamlAccessRule"
+                    },
+                    "description": "Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.\n"
+                },
+                "samlAccessRulesMatch": {
+                    "type": "string",
+                    "description": "Whether all rules or any rule must match. Value must be one of \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\" pulumi-lang-hcl=\"`any`\"\u003e`any`\u003c/span\u003e.\n"
+                },
+                "samlConfigurationId": {
+                    "type": "string",
+                    "description": "ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.\n"
+                },
                 "samlIdpCert": {
                     "type": "string",
                     "description": "SAML IdP certificate\n"
@@ -22654,6 +22795,10 @@
                 "samlIdpCertFingerprint": {
                     "type": "string",
                     "description": "SAML IdP certificate fingerprint\n"
+                },
+                "samlIdpEntityId": {
+                    "type": "string",
+                    "description": "SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.\n"
                 },
                 "samlIdpSloServiceUrl": {
                     "type": "string",
@@ -22729,6 +22874,14 @@
                         "type": "boolean",
                         "description": "Allow users to receive notifications via email. Value must be one of true or false\n"
                     },
+                    "allowIncidentSubscriptions": {
+                        "type": "boolean",
+                        "description": "Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false\n"
+                    },
+                    "allowPageSubscriptions": {
+                        "type": "boolean",
+                        "description": "Allow visitors to subscribe to all status page updates. Value must be one of true or false\n"
+                    },
                     "allowRssAtomFeeds": {
                         "type": "boolean",
                         "description": "Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false\n"
@@ -22798,6 +22951,10 @@
                         "type": "string",
                         "description": "The color of the header. Eg. \"#0061F2\"\n"
                     },
+                    "incidentHistoryWindow": {
+                        "type": "string",
+                        "description": "How far back resolved incidents and completed maintenances are shown. Value must be one of \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`last90Days`\" pulumi-lang-dotnet=\"`Last90Days`\" pulumi-lang-go=\"`last90Days`\" pulumi-lang-python=\"`last_90_days`\" pulumi-lang-yaml=\"`last90Days`\" pulumi-lang-java=\"`last90Days`\" pulumi-lang-hcl=\"`last_90_days`\"\u003e`last90Days`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`last30Days`\" pulumi-lang-dotnet=\"`Last30Days`\" pulumi-lang-go=\"`last30Days`\" pulumi-lang-python=\"`last_30_days`\" pulumi-lang-yaml=\"`last30Days`\" pulumi-lang-java=\"`last30Days`\" pulumi-lang-hcl=\"`last_30_days`\"\u003e`last30Days`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`last7Days`\" pulumi-lang-dotnet=\"`Last7Days`\" pulumi-lang-go=\"`last7Days`\" pulumi-lang-python=\"`last_7_days`\" pulumi-lang-yaml=\"`last7Days`\" pulumi-lang-java=\"`last7Days`\" pulumi-lang-hcl=\"`last_7_days`\"\u003e`last7Days`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`none`\" pulumi-lang-dotnet=\"`None`\" pulumi-lang-go=\"`none`\" pulumi-lang-python=\"`none`\" pulumi-lang-yaml=\"`none`\" pulumi-lang-java=\"`none`\" pulumi-lang-hcl=\"`none`\"\u003e`none`\u003c/span\u003e.\n"
+                    },
                     "public": {
                         "type": "boolean",
                         "description": "Make the status page accessible to the public. Value must be one of true or false\n"
@@ -22810,6 +22967,29 @@
                         "type": "string",
                         "description": "The public title of the status page\n"
                     },
+                    "publicationStatus": {
+                        "type": "string",
+                        "description": "Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of \u003cspan pulumi-lang-nodejs=\"`draft`\" pulumi-lang-dotnet=\"`Draft`\" pulumi-lang-go=\"`draft`\" pulumi-lang-python=\"`draft`\" pulumi-lang-yaml=\"`draft`\" pulumi-lang-java=\"`draft`\" pulumi-lang-hcl=\"`draft`\"\u003e`draft`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`active`\" pulumi-lang-dotnet=\"`Active`\" pulumi-lang-go=\"`active`\" pulumi-lang-python=\"`active`\" pulumi-lang-yaml=\"`active`\" pulumi-lang-java=\"`active`\" pulumi-lang-hcl=\"`active`\"\u003e`active`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`unpublished`\" pulumi-lang-dotnet=\"`Unpublished`\" pulumi-lang-go=\"`unpublished`\" pulumi-lang-python=\"`unpublished`\" pulumi-lang-yaml=\"`unpublished`\" pulumi-lang-java=\"`unpublished`\" pulumi-lang-hcl=\"`unpublished`\"\u003e`unpublished`\u003c/span\u003e.\n"
+                    },
+                    "resolvedIncidentBannerHours": {
+                        "type": "integer",
+                        "description": "Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.\n"
+                    },
+                    "samlAccessRules": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/rootly:index/StatusPageSamlAccessRule:StatusPageSamlAccessRule"
+                        },
+                        "description": "Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.\n"
+                    },
+                    "samlAccessRulesMatch": {
+                        "type": "string",
+                        "description": "Whether all rules or any rule must match. Value must be one of \u003cspan pulumi-lang-nodejs=\"`all`\" pulumi-lang-dotnet=\"`All`\" pulumi-lang-go=\"`all`\" pulumi-lang-python=\"`all`\" pulumi-lang-yaml=\"`all`\" pulumi-lang-java=\"`all`\" pulumi-lang-hcl=\"`all`\"\u003e`all`\u003c/span\u003e, \u003cspan pulumi-lang-nodejs=\"`any`\" pulumi-lang-dotnet=\"`Any`\" pulumi-lang-go=\"`any`\" pulumi-lang-python=\"`any`\" pulumi-lang-yaml=\"`any`\" pulumi-lang-java=\"`any`\" pulumi-lang-hcl=\"`any`\"\u003e`any`\u003c/span\u003e.\n"
+                    },
+                    "samlConfigurationId": {
+                        "type": "string",
+                        "description": "ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.\n"
+                    },
                     "samlIdpCert": {
                         "type": "string",
                         "description": "SAML IdP certificate\n"
@@ -22817,6 +22997,10 @@
                     "samlIdpCertFingerprint": {
                         "type": "string",
                         "description": "SAML IdP certificate fingerprint\n"
+                    },
+                    "samlIdpEntityId": {
+                        "type": "string",
+                        "description": "SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.\n"
                     },
                     "samlIdpSloServiceUrl": {
                         "type": "string",
