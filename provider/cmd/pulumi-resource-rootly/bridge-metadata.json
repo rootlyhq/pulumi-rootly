@@ -1103,6 +1103,16 @@
                     "functionality_ids": {
                         "maxItemsOne": false
                     },
+                    "saml_access_rules": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "values": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    },
                     "section_order": {
                         "maxItemsOne": false
                     },
@@ -1346,6 +1356,9 @@
                                             }
                                         }
                                     }
+                                },
+                                "alert_group_statuses": {
+                                    "maxItemsOne": false
                                 },
                                 "alert_labels": {
                                     "maxItemsOne": false

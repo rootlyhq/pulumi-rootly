@@ -36,6 +36,10 @@ type StatusPage struct {
 
 	// Allow users to receive notifications via email. Value must be one of true or false
 	AllowEmailSubscribers pulumi.BoolOutput `pulumi:"allowEmailSubscribers"`
+	// Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+	AllowIncidentSubscriptions pulumi.BoolOutput `pulumi:"allowIncidentSubscriptions"`
+	// Allow visitors to subscribe to all status page updates. Value must be one of true or false
+	AllowPageSubscriptions pulumi.BoolOutput `pulumi:"allowPageSubscriptions"`
 	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
 	AllowRssAtomFeeds pulumi.BoolOutput `pulumi:"allowRssAtomFeeds"`
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
@@ -65,16 +69,30 @@ type StatusPage struct {
 	GaTrackingId pulumi.StringOutput `pulumi:"gaTrackingId"`
 	// The color of the header. Eg. "#0061F2"
 	HeaderColor pulumi.StringOutput `pulumi:"headerColor"`
+	// How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last90Days`, `last30Days`, `last7Days`, `none`.
+	IncidentHistoryWindow pulumi.StringOutput `pulumi:"incidentHistoryWindow"`
 	// Make the status page accessible to the public. Value must be one of true or false
 	Public pulumi.BoolOutput `pulumi:"public"`
 	// The public description of the status page
 	PublicDescription pulumi.StringOutput `pulumi:"publicDescription"`
 	// The public title of the status page
 	PublicTitle pulumi.StringOutput `pulumi:"publicTitle"`
+	// Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+	PublicationStatus pulumi.StringOutput `pulumi:"publicationStatus"`
+	// Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+	ResolvedIncidentBannerHours pulumi.IntOutput `pulumi:"resolvedIncidentBannerHours"`
+	// Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
+	SamlAccessRules StatusPageSamlAccessRuleArrayOutput `pulumi:"samlAccessRules"`
+	// Whether all rules or any rule must match. Value must be one of `all`, `any`.
+	SamlAccessRulesMatch pulumi.StringOutput `pulumi:"samlAccessRulesMatch"`
+	// ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
+	SamlConfigurationId pulumi.StringOutput `pulumi:"samlConfigurationId"`
 	// SAML IdP certificate
 	SamlIdpCert pulumi.StringOutput `pulumi:"samlIdpCert"`
 	// SAML IdP certificate fingerprint
 	SamlIdpCertFingerprint pulumi.StringOutput `pulumi:"samlIdpCertFingerprint"`
+	// SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+	SamlIdpEntityId pulumi.StringOutput `pulumi:"samlIdpEntityId"`
 	// SAML IdP SLO service URL
 	SamlIdpSloServiceUrl pulumi.StringOutput `pulumi:"samlIdpSloServiceUrl"`
 	// SAML IdP SSO service URL
@@ -149,6 +167,10 @@ func GetStatusPage(ctx *pulumi.Context,
 type statusPageState struct {
 	// Allow users to receive notifications via email. Value must be one of true or false
 	AllowEmailSubscribers *bool `pulumi:"allowEmailSubscribers"`
+	// Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+	AllowIncidentSubscriptions *bool `pulumi:"allowIncidentSubscriptions"`
+	// Allow visitors to subscribe to all status page updates. Value must be one of true or false
+	AllowPageSubscriptions *bool `pulumi:"allowPageSubscriptions"`
 	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
 	AllowRssAtomFeeds *bool `pulumi:"allowRssAtomFeeds"`
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
@@ -178,16 +200,30 @@ type statusPageState struct {
 	GaTrackingId *string `pulumi:"gaTrackingId"`
 	// The color of the header. Eg. "#0061F2"
 	HeaderColor *string `pulumi:"headerColor"`
+	// How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last90Days`, `last30Days`, `last7Days`, `none`.
+	IncidentHistoryWindow *string `pulumi:"incidentHistoryWindow"`
 	// Make the status page accessible to the public. Value must be one of true or false
 	Public *bool `pulumi:"public"`
 	// The public description of the status page
 	PublicDescription *string `pulumi:"publicDescription"`
 	// The public title of the status page
 	PublicTitle *string `pulumi:"publicTitle"`
+	// Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+	PublicationStatus *string `pulumi:"publicationStatus"`
+	// Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+	ResolvedIncidentBannerHours *int `pulumi:"resolvedIncidentBannerHours"`
+	// Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
+	SamlAccessRules []StatusPageSamlAccessRule `pulumi:"samlAccessRules"`
+	// Whether all rules or any rule must match. Value must be one of `all`, `any`.
+	SamlAccessRulesMatch *string `pulumi:"samlAccessRulesMatch"`
+	// ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
+	SamlConfigurationId *string `pulumi:"samlConfigurationId"`
 	// SAML IdP certificate
 	SamlIdpCert *string `pulumi:"samlIdpCert"`
 	// SAML IdP certificate fingerprint
 	SamlIdpCertFingerprint *string `pulumi:"samlIdpCertFingerprint"`
+	// SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+	SamlIdpEntityId *string `pulumi:"samlIdpEntityId"`
 	// SAML IdP SLO service URL
 	SamlIdpSloServiceUrl *string `pulumi:"samlIdpSloServiceUrl"`
 	// SAML IdP SSO service URL
@@ -223,6 +259,10 @@ type statusPageState struct {
 type StatusPageState struct {
 	// Allow users to receive notifications via email. Value must be one of true or false
 	AllowEmailSubscribers pulumi.BoolPtrInput
+	// Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+	AllowIncidentSubscriptions pulumi.BoolPtrInput
+	// Allow visitors to subscribe to all status page updates. Value must be one of true or false
+	AllowPageSubscriptions pulumi.BoolPtrInput
 	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
 	AllowRssAtomFeeds pulumi.BoolPtrInput
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
@@ -252,16 +292,30 @@ type StatusPageState struct {
 	GaTrackingId pulumi.StringPtrInput
 	// The color of the header. Eg. "#0061F2"
 	HeaderColor pulumi.StringPtrInput
+	// How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last90Days`, `last30Days`, `last7Days`, `none`.
+	IncidentHistoryWindow pulumi.StringPtrInput
 	// Make the status page accessible to the public. Value must be one of true or false
 	Public pulumi.BoolPtrInput
 	// The public description of the status page
 	PublicDescription pulumi.StringPtrInput
 	// The public title of the status page
 	PublicTitle pulumi.StringPtrInput
+	// Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+	PublicationStatus pulumi.StringPtrInput
+	// Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+	ResolvedIncidentBannerHours pulumi.IntPtrInput
+	// Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
+	SamlAccessRules StatusPageSamlAccessRuleArrayInput
+	// Whether all rules or any rule must match. Value must be one of `all`, `any`.
+	SamlAccessRulesMatch pulumi.StringPtrInput
+	// ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
+	SamlConfigurationId pulumi.StringPtrInput
 	// SAML IdP certificate
 	SamlIdpCert pulumi.StringPtrInput
 	// SAML IdP certificate fingerprint
 	SamlIdpCertFingerprint pulumi.StringPtrInput
+	// SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+	SamlIdpEntityId pulumi.StringPtrInput
 	// SAML IdP SLO service URL
 	SamlIdpSloServiceUrl pulumi.StringPtrInput
 	// SAML IdP SSO service URL
@@ -307,6 +361,10 @@ func StatusPageExists(ctx *pulumi.Context,
 type statusPageArgs struct {
 	// Allow users to receive notifications via email. Value must be one of true or false
 	AllowEmailSubscribers *bool `pulumi:"allowEmailSubscribers"`
+	// Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+	AllowIncidentSubscriptions *bool `pulumi:"allowIncidentSubscriptions"`
+	// Allow visitors to subscribe to all status page updates. Value must be one of true or false
+	AllowPageSubscriptions *bool `pulumi:"allowPageSubscriptions"`
 	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
 	AllowRssAtomFeeds *bool `pulumi:"allowRssAtomFeeds"`
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
@@ -334,16 +392,30 @@ type statusPageArgs struct {
 	GaTrackingId *string `pulumi:"gaTrackingId"`
 	// The color of the header. Eg. "#0061F2"
 	HeaderColor *string `pulumi:"headerColor"`
+	// How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last90Days`, `last30Days`, `last7Days`, `none`.
+	IncidentHistoryWindow *string `pulumi:"incidentHistoryWindow"`
 	// Make the status page accessible to the public. Value must be one of true or false
 	Public *bool `pulumi:"public"`
 	// The public description of the status page
 	PublicDescription *string `pulumi:"publicDescription"`
 	// The public title of the status page
 	PublicTitle *string `pulumi:"publicTitle"`
+	// Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+	PublicationStatus *string `pulumi:"publicationStatus"`
+	// Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+	ResolvedIncidentBannerHours *int `pulumi:"resolvedIncidentBannerHours"`
+	// Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
+	SamlAccessRules []StatusPageSamlAccessRule `pulumi:"samlAccessRules"`
+	// Whether all rules or any rule must match. Value must be one of `all`, `any`.
+	SamlAccessRulesMatch *string `pulumi:"samlAccessRulesMatch"`
+	// ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
+	SamlConfigurationId *string `pulumi:"samlConfigurationId"`
 	// SAML IdP certificate
 	SamlIdpCert *string `pulumi:"samlIdpCert"`
 	// SAML IdP certificate fingerprint
 	SamlIdpCertFingerprint *string `pulumi:"samlIdpCertFingerprint"`
+	// SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+	SamlIdpEntityId *string `pulumi:"samlIdpEntityId"`
 	// SAML IdP SLO service URL
 	SamlIdpSloServiceUrl *string `pulumi:"samlIdpSloServiceUrl"`
 	// SAML IdP SSO service URL
@@ -380,6 +452,10 @@ type statusPageArgs struct {
 type StatusPageArgs struct {
 	// Allow users to receive notifications via email. Value must be one of true or false
 	AllowEmailSubscribers pulumi.BoolPtrInput
+	// Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+	AllowIncidentSubscriptions pulumi.BoolPtrInput
+	// Allow visitors to subscribe to all status page updates. Value must be one of true or false
+	AllowPageSubscriptions pulumi.BoolPtrInput
 	// Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
 	AllowRssAtomFeeds pulumi.BoolPtrInput
 	// Allow search engines to include your public status page in search results. Value must be one of true or false
@@ -407,16 +483,30 @@ type StatusPageArgs struct {
 	GaTrackingId pulumi.StringPtrInput
 	// The color of the header. Eg. "#0061F2"
 	HeaderColor pulumi.StringPtrInput
+	// How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last90Days`, `last30Days`, `last7Days`, `none`.
+	IncidentHistoryWindow pulumi.StringPtrInput
 	// Make the status page accessible to the public. Value must be one of true or false
 	Public pulumi.BoolPtrInput
 	// The public description of the status page
 	PublicDescription pulumi.StringPtrInput
 	// The public title of the status page
 	PublicTitle pulumi.StringPtrInput
+	// Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+	PublicationStatus pulumi.StringPtrInput
+	// Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+	ResolvedIncidentBannerHours pulumi.IntPtrInput
+	// Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
+	SamlAccessRules StatusPageSamlAccessRuleArrayInput
+	// Whether all rules or any rule must match. Value must be one of `all`, `any`.
+	SamlAccessRulesMatch pulumi.StringPtrInput
+	// ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
+	SamlConfigurationId pulumi.StringPtrInput
 	// SAML IdP certificate
 	SamlIdpCert pulumi.StringPtrInput
 	// SAML IdP certificate fingerprint
 	SamlIdpCertFingerprint pulumi.StringPtrInput
+	// SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+	SamlIdpEntityId pulumi.StringPtrInput
 	// SAML IdP SLO service URL
 	SamlIdpSloServiceUrl pulumi.StringPtrInput
 	// SAML IdP SSO service URL
@@ -541,6 +631,16 @@ func (o StatusPageOutput) AllowEmailSubscribers() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.AllowEmailSubscribers }).(pulumi.BoolOutput)
 }
 
+// Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+func (o StatusPageOutput) AllowIncidentSubscriptions() pulumi.BoolOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.AllowIncidentSubscriptions }).(pulumi.BoolOutput)
+}
+
+// Allow visitors to subscribe to all status page updates. Value must be one of true or false
+func (o StatusPageOutput) AllowPageSubscriptions() pulumi.BoolOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.AllowPageSubscriptions }).(pulumi.BoolOutput)
+}
+
 // Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
 func (o StatusPageOutput) AllowRssAtomFeeds() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.AllowRssAtomFeeds }).(pulumi.BoolOutput)
@@ -615,6 +715,11 @@ func (o StatusPageOutput) HeaderColor() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.HeaderColor }).(pulumi.StringOutput)
 }
 
+// How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last90Days`, `last30Days`, `last7Days`, `none`.
+func (o StatusPageOutput) IncidentHistoryWindow() pulumi.StringOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.IncidentHistoryWindow }).(pulumi.StringOutput)
+}
+
 // Make the status page accessible to the public. Value must be one of true or false
 func (o StatusPageOutput) Public() pulumi.BoolOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.BoolOutput { return v.Public }).(pulumi.BoolOutput)
@@ -630,6 +735,31 @@ func (o StatusPageOutput) PublicTitle() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.PublicTitle }).(pulumi.StringOutput)
 }
 
+// Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+func (o StatusPageOutput) PublicationStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.PublicationStatus }).(pulumi.StringOutput)
+}
+
+// Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+func (o StatusPageOutput) ResolvedIncidentBannerHours() pulumi.IntOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.IntOutput { return v.ResolvedIncidentBannerHours }).(pulumi.IntOutput)
+}
+
+// Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
+func (o StatusPageOutput) SamlAccessRules() StatusPageSamlAccessRuleArrayOutput {
+	return o.ApplyT(func(v *StatusPage) StatusPageSamlAccessRuleArrayOutput { return v.SamlAccessRules }).(StatusPageSamlAccessRuleArrayOutput)
+}
+
+// Whether all rules or any rule must match. Value must be one of `all`, `any`.
+func (o StatusPageOutput) SamlAccessRulesMatch() pulumi.StringOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.SamlAccessRulesMatch }).(pulumi.StringOutput)
+}
+
+// ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
+func (o StatusPageOutput) SamlConfigurationId() pulumi.StringOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.SamlConfigurationId }).(pulumi.StringOutput)
+}
+
 // SAML IdP certificate
 func (o StatusPageOutput) SamlIdpCert() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.SamlIdpCert }).(pulumi.StringOutput)
@@ -638,6 +768,11 @@ func (o StatusPageOutput) SamlIdpCert() pulumi.StringOutput {
 // SAML IdP certificate fingerprint
 func (o StatusPageOutput) SamlIdpCertFingerprint() pulumi.StringOutput {
 	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.SamlIdpCertFingerprint }).(pulumi.StringOutput)
+}
+
+// SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+func (o StatusPageOutput) SamlIdpEntityId() pulumi.StringOutput {
+	return o.ApplyT(func(v *StatusPage) pulumi.StringOutput { return v.SamlIdpEntityId }).(pulumi.StringOutput)
 }
 
 // SAML IdP SLO service URL

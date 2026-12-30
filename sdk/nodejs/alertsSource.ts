@@ -98,6 +98,10 @@ export class AlertsSource extends pulumi.CustomResource {
      */
     declare public readonly attachOwnerGroupsToAlerts: pulumi.Output<boolean>;
     /**
+     * CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.
+     */
+    declare public readonly autoResolve: pulumi.Output<boolean>;
+    /**
      * Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false
      */
     declare public readonly deduplicateAlertsByKey: pulumi.Output<boolean>;
@@ -172,6 +176,7 @@ export class AlertsSource extends pulumi.CustomResource {
             resourceInputs["alertTemplateAttributes"] = state?.alertTemplateAttributes;
             resourceInputs["alertUrgencyId"] = state?.alertUrgencyId;
             resourceInputs["attachOwnerGroupsToAlerts"] = state?.attachOwnerGroupsToAlerts;
+            resourceInputs["autoResolve"] = state?.autoResolve;
             resourceInputs["deduplicateAlertsByKey"] = state?.deduplicateAlertsByKey;
             resourceInputs["deduplicationKeyKind"] = state?.deduplicationKeyKind;
             resourceInputs["deduplicationKeyPath"] = state?.deduplicationKeyPath;
@@ -193,6 +198,7 @@ export class AlertsSource extends pulumi.CustomResource {
             resourceInputs["alertTemplateAttributes"] = args?.alertTemplateAttributes;
             resourceInputs["alertUrgencyId"] = args?.alertUrgencyId;
             resourceInputs["attachOwnerGroupsToAlerts"] = args?.attachOwnerGroupsToAlerts;
+            resourceInputs["autoResolve"] = args?.autoResolve;
             resourceInputs["deduplicateAlertsByKey"] = args?.deduplicateAlertsByKey;
             resourceInputs["deduplicationKeyKind"] = args?.deduplicationKeyKind;
             resourceInputs["deduplicationKeyPath"] = args?.deduplicationKeyPath;
@@ -239,6 +245,10 @@ export interface AlertsSourceState {
      * Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
      */
     attachOwnerGroupsToAlerts?: pulumi.Input<boolean | undefined>;
+    /**
+     * CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.
+     */
+    autoResolve?: pulumi.Input<boolean | undefined>;
     /**
      * Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false
      */
@@ -321,6 +331,10 @@ export interface AlertsSourceArgs {
      * Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
      */
     attachOwnerGroupsToAlerts?: pulumi.Input<boolean | undefined>;
+    /**
+     * CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable*attributes.auto*resolve instead.
+     */
+    autoResolve?: pulumi.Input<boolean | undefined>;
     /**
      * Toggle alert deduplication using deduplication key. If enabled, deduplication*key*kind and deduplication*key*path are required.. Value must be one of true or false
      */

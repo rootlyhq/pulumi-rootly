@@ -116,7 +116,10 @@ export class AlertGroup extends pulumi.CustomResource {
      * @deprecated `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
      */
     declare public readonly slug: pulumi.Output<string>;
-    declare public readonly targets: pulumi.Output<outputs.AlertGroupTarget[] | undefined>;
+    /**
+     * When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.
+     */
+    declare public readonly targets: pulumi.Output<outputs.AlertGroupTarget[]>;
     /**
      * Time window for the alert grouping
      */
@@ -223,6 +226,9 @@ export interface AlertGroupState {
      * @deprecated `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
      */
     slug?: pulumi.Input<string | undefined>;
+    /**
+     * When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.
+     */
     targets?: pulumi.Input<pulumi.Input<inputs.AlertGroupTarget>[] | undefined>;
     /**
      * Time window for the alert grouping
@@ -280,6 +286,9 @@ export interface AlertGroupArgs {
      * @deprecated `slug` is derived from `name` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.
      */
     slug?: pulumi.Input<string | undefined>;
+    /**
+     * When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.
+     */
     targets?: pulumi.Input<pulumi.Input<inputs.AlertGroupTarget>[] | undefined>;
     /**
      * Time window for the alert grouping
